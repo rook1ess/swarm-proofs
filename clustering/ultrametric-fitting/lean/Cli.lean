@@ -1,5 +1,6 @@
 module
 public import Swarm.Certificate
+meta import Swarm.Certificate
 
 /- Command line text adapter. The correctness theorems concern the typed
    inputs of fit and certified. Parsing and rendering live outside them. -/
