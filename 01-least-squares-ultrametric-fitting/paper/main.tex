@@ -1,0 +1,446 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage[margin=28mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}\linespread{1.05}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{graphicx,booktabs,enumitem,xcolor,titlesec,caption}
+\definecolor{accent}{HTML}{1F4E8C}
+\usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Least-Squares Ultrametric Fitting within a Constant Factor}}
+\titleformat{\section}{\large\bfseries}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{6pt plus 2pt}{.6em}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb{E}}\newcommand{\R}{\mathbb{R}}\newcommand{\OPT}{\mathrm{OPT}}\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}{\operatorname*{avg}}\newcommand{\lp}{B}\newcommand{\cP}{\mathcal{P}}\newcommand{\dd}{\,\mathrm{d}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+
+\title{\bfseries Least-Squares Ultrametric Fitting\\ within a Constant Factor}
+\author{Tianhao Huang\\[2pt] \normalsize\href{mailto:tianhaohuang44@gmail.com}{\texttt{tianhaohuang44@gmail.com}}\\ \normalsize ORCID: \href{https://orcid.org/0009-0001-1221-3172}{0009-0001-1221-3172}}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Given a dissimilarity $D_{ij}$ for every pair of $n$ points, we ask for the ultrametric $U$ that minimizes $\sum_{i<j}(U_{ij}-D_{ij})^2$. This is the least-squares version of hierarchical clustering, formulated by Cavalli-Sforza and Edwards in 1967. The best known polynomial-time guarantee was a factor of $O(\log n\log\log n)$ (Ailon and Charikar, FOCS~2005). For the sum of absolute errors a constant factor was found in 2021 by Cohen-Addad, Das, Kipouridis, Parotsidis and Thorup, who called a constant factor for least-squares fitting of tree metrics ``a great open problem'' and noted that it suffices to treat ultrametrics. We give a deterministic polynomial-time algorithm whose squared error is at most $800$ times the optimum. It solves the standard linear program over height distributions and then, going up the heights, merges two clusters whenever the average fractional distance between them is at most $1/12$. The same rounding gives a factor of $O(p)$ in the $\ell_p$ norm for every fixed rational $p\ge1$. It gives a factor of $21$ for hierarchical correlation clustering, improving on $25.7846$ (An, Kao, Lee and Lee, FOCS~2025). By a known reduction it also gives a constant factor for least-squares fitting of general tree metrics. We include a proof that, unless $\mathrm{P}=\mathrm{NP}$, neither least-squares problem has a polynomial-time approximation scheme. The bound of $800$ for the rounding algorithm, given an exact solution of the linear program, has been verified in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+A hierarchical clustering of $n$ points is a rooted tree with the points at its leaves. If every internal node carries a height, and heights do not decrease towards the root, then the height at which two points first meet defines a distance $U$ that satisfies
+\[
+U_{ij}\le\max(U_{ik},U_{kj})\qquad\text{for all }i,j,k .
+\]
+Such a $U$, symmetric, nonnegative and zero on the diagonal, is an \emph{ultrametric}, and every ultrametric arises in this way. We allow distinct points at distance zero. Given measured dissimilarities $D$, a natural task is to find the ultrametric closest to $D$. Measuring closeness by the sum of squares gives
+\begin{equation}\label{eq:problem}
+\OPT(D)=\min_{U\text{ ultrametric}}\ \sum_{i<j}(U_{ij}-D_{ij})^2 .
+\end{equation}
+Cavalli-Sforza and Edwards~\cite{CSE67} introduced this problem in 1967 for the reconstruction of evolutionary trees. It is NP-hard~\cite{KM86,Day87}. More generally one can measure the error by $\norm{U-D}_p=\bigl(\sum_{i<j}\abs{U_{ij}-D_{ij}}^p\bigr)^{1/p}$, and one can replace ultrametrics by tree metrics.
+
+For $p=\infty$ an optimal ultrametric can be computed in polynomial time~\cite{FKW95}, and tree metrics can be fitted within a factor of $3$~\cite{ABFPT99}. For finite $p$, Ailon and Charikar~\cite{AC11} obtained a factor of $O\bigl((\log n\log\log n)^{1/p}\bigr)$ in the norm, which is $O(\log n\log\log n)$ for the sum of $p$-th powers. For $p=1$, Cohen-Addad, Das, Kipouridis, Parotsidis and Thorup~\cite{CDKPT24} gave the first constant factor. They noted that nothing better than~\cite{AC11} was known for any other finite $p$, and wrote that finding a constant factor for fitting tree metrics in $\ell_2$, or showing that this is hard, ``is a great open problem''~\cite[Section~10]{CDKPT24}. They also showed that it suffices to solve the problem for ultrametrics. We resolve it.
+
+\begin{theorem}\label{thm:main}
+There is a deterministic polynomial-time algorithm that, given rational numbers $D_{ij}$ for $1\le i<j\le n$, computes an ultrametric $U$ with
+\[
+\sum_{i<j}(U_{ij}-D_{ij})^2\ \le\ 800\,\OPT(D) .
+\]
+The entries of $D$ may be negative. If they are all positive, then $U_{ij}>0$ for all $i\ne j$.
+\end{theorem}
+
+The algorithm is short. A linear program assigns to each pair $e$ a probability distribution on heights, subject to the condition that for every $s$ the numbers $x_s(e)=\Pr(\text{height of }e>s)$ satisfy the triangle inequality. We then process the heights from low to high. At height $s$ we merge two current clusters whenever the average of $x_s$ between them is at most $1/12$, in any order, until no such pair is left. The height at which $i$ and $j$ first share a cluster is $U_{ij}$. In other words, the rounding is average linkage applied to the fractional distances, one height at a time. Figure~\ref{fig:one} shows an example.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{fig/fig1}
+\caption{(a) A noisy input on ten points. Dark means similar. (b,\,c) The algorithm's tree with its optimal heights, and the resulting ultrametric. (d) Squared error of three linkage methods divided by that of the algorithm on $60$ random instances, sorted separately for each method. Every tree, including ours, is given the heights that are optimal for it. Details are in Section~\ref{sec:lean}.}\label{fig:one}
+\end{figure}
+
+\paragraph{Consequences}
+The analysis does not depend on the exponent $2$ in an essential way.
+
+\begin{theorem}\label{thm:lp}
+For every fixed rational $p\ge1$ there is a deterministic polynomial-time algorithm that computes an ultrametric $U$ with $\norm{U-D}_p\le C_p\min_V\norm{V-D}_p$, where the minimum is over ultrametrics $V$ and $C_p=O(p)$ does not depend on $n$. For $p=1$ one can take $C_1=21$.
+\end{theorem}
+
+In \emph{hierarchical correlation clustering} we are given layers $t=1,\dots,\ell$. Layer $t$ has a weight $w_t\ge0$ and labels every pair of points $+$ or $-$. We must output partitions $\cP_1,\dots,\cP_\ell$, each refining the next. The cost of layer $t$ is $w_t$ times the total number of $+$ pairs separated by $\cP_t$ and $-$ pairs joined by $\cP_t$. This problem contains $\ell_1$ ultrametric fitting~\cite{AC11,CDKPT24}, and the best known factor was $25.7846$~\cite{AKLL25}.
+
+\begin{theorem}\label{thm:hcc}
+Hierarchical correlation clustering has a deterministic polynomial-time $21$-approximation algorithm.
+\end{theorem}
+
+For general trees we use the reduction of Agarwala et al.~\cite{ABFPT99} in the form given by Cohen-Addad et al.~\cite[Theorem~25]{CDKPT24}: for integer $p\ge1$ and positive input, an $\alpha$-approximation for $\ell_p$ ultrametric fitting yields a $3\cdot2^{(p-1)/p}\alpha$-approximation for $\ell_p$ fitting by tree pseudometrics, that is, by path distances in trees with nonnegative edge lengths. For $p=2$ and $\alpha=\sqrt{800}$ the factor in the norm is $3\sqrt2\cdot\sqrt{800}=120$.
+
+\begin{corollary}\label{cor:tree}
+For positive rational $D$, least-squares fitting by tree pseudometrics can be approximated in deterministic polynomial time within a factor of $14400$ in the sum of squares.
+\end{corollary}
+
+\noindent If distinct points must be at positive distance, the factor becomes $14400+\eps$ for any fixed $\eps>0$~\cite[Lemma~26]{CDKPT24}.
+
+A constant factor is the best type of guarantee one can expect. APX-hardness is stated for $\ell_1$ and $\ell_2$ in~\cite[Section~1.3]{CDKPT24}, and the proof given there, in Section~9, is for $\ell_1$. We are not aware of a written proof for squared errors when the heights may be arbitrary reals, so we include one.
+
+\begin{theorem}\label{thm:hard}
+There is a constant $\rho>1$ such that, unless $\mathrm{P}=\mathrm{NP}$, no polynomial-time algorithm approximates $\OPT(D)$ within a factor of $\rho$, even when all $D_{ij}\in\{1,2,86\}$. The same holds for fitting by tree pseudometrics, even when all $D_{ij}\in\{1,2,86,88\}$.
+\end{theorem}
+
+\paragraph{Why squares are harder than absolute values}
+For $p=1$ the error splits over heights: $\abs{U_e-D_e}$ is the measure of the set of $s$ at which $U_e$ and $D_e$ lie on different sides. The problem then becomes a sum of single-layer problems that interact only through nesting, and this is how~\cite{AC11,CDKPT24,AKLL25} proceed. For $p=2$ the error is a double integral over pairs of heights,
+\begin{equation}\label{eq:double}
+(c-b)^2=2\iint_{b\le s<t<c}\dd s\dd t ,
+\end{equation}
+so a pair that is separated for too long at many heights costs more than the sum of its single-layer errors. A layer-by-layer charge cannot see this.
+
+\paragraph{Idea of the proof}
+We compare the algorithm with the linear program at two heights $s\le t$ simultaneously. Consider the pairs that the algorithm still separates at height $t$. They form a union of complete blocks $A\times C$, where $A$ and $C$ are clusters at the \emph{lower} height $s$ that were not merged there. On such a block the average of $x_s$ exceeds $1/12$. We show that only a limited part of the block can have $x_s$ much smaller than typical. The reason is that a cluster built by average linkage has a strong property that survives at all higher levels: every function on it that is $1$-Lipschitz with respect to $x_s$ has a small one-sided tail beyond its mean (Lemma~\ref{lem:tree}). A symmetric statement controls the pairs that are merged too early. Integrating both statements against~\eqref{eq:double} shows that, for each sign of the error, at most $3/10$ of the squared discrepancy between $U_e$ and the LP height falls in the extreme third of the probability space. Since the input $D_e$ does not vary over the probability space, a discrepancy of this shape cannot be explained by $\abs{U_e-D_e}$ alone, and the LP must pay a constant fraction of $\sum_e(U_e-D_e)^2$.
+
+An advantage of the average as a merging criterion is that it is inherited. Because $x_s$ decreases in $s$, a merge that was justified at height $s$ remains justified at every $t\ge s$. No cluster cores or repairs between layers are needed, in contrast to~\cite{CDKPT24,AKLL25}. An, Kao, Lee and Lee~\cite{AKLL25} already stressed that average distances across cuts are the central quantity in rounding this linear program.
+
+\paragraph{Related work}
+Harb, Kannan and McGregor~\cite{HKM05} gave earlier $\ell_p$ approximations, and minimizing the number of changed entries ($p=0$) is studied in~\cite{CFLM25,CG24}. Correlation clustering was introduced by Bansal, Blum and Chawla~\cite{BBC04}. Charikar, Guruswami and Wirth~\cite{CGW05} round its linear program by thresholding an average distance to a pivot, and Chawla et al.~\cite{CMSY15} obtained a factor of $2.06$ from the same program. For a single layer, the integrality gap of the stronger cluster linear program was very recently shown to be exactly $4/3$, independently by Azizeddin and Kipouridis~\cite{AK26} and by Garc\'ia-Soriano~\cite{GS26}, and both give polynomial-time algorithms with a factor slightly below $4/3$. These results do not address hierarchies.
+
+\paragraph{Organization}
+Section~\ref{sec:alg} states the algorithm and the rounding theorem. Sections~\ref{sec:tree}--\ref{sec:round} prove it, and Section~\ref{sec:grid} bounds the loss from discretizing the heights and proves Theorem~\ref{thm:main}. Section~\ref{sec:ext} treats other exponents and hierarchical correlation clustering, and Section~\ref{sec:hard} the lower bound. Section~\ref{sec:lean} describes the formal verification and a small experiment.
+
+\section{The algorithm}\label{sec:alg}
+
+Let $X=\{1,\dots,n\}$ with $n\ge2$ and let $E$ be the set of unordered pairs. Throughout,
+\[
+\delta=\tfrac1{12},\qquad a_+=\max(a,0),\qquad a_-=\max(-a,0).
+\]
+
+\paragraph{The linear program}
+Let $L$ be a finite set of nonnegative heights. For $e\in E$ and $h\in L$ there is a variable $q_{e,h}\ge0$, with $\sum_{h\in L}q_{e,h}=1$. We regard $q_{e,\cdot}$ as the distribution of a random height $H_e$ and put, for every real $s$,
+\[
+x_s(e)=\Pr(H_e>s)=\sum_{h\in L,\ h>s}q_{e,h},\qquad x_s(ii)=0 .
+\]
+The constraints are $x_s(ij)\le x_s(ik)+x_s(kj)$ for all $i,j,k\in X$ and $s\in L$. The objective is
+\begin{equation}\label{eq:lp}
+\lp(q)=\sum_{e\in E}\sum_{h\in L}q_{e,h}(h-D_e)^2=\sum_{e\in E}\E(H_e-D_e)^2 .
+\end{equation}
+No joint distribution of the $H_e$ is needed. As a function of $s$, $x_s$ is a step function that is constant between consecutive heights, equals $1$ on $E$ for $s<\min L$, and equals $0$ for $s\ge\max L$. Hence for \emph{every} real $s$ the function $x_s$ is a semimetric (it satisfies the triangle inequality, and distinct points may be at distance zero) with values in $[0,1]$, and $x_t\le x_s$ for $s\le t$. An ultrametric $V$ with values in $L$ gives a feasible point of the same cost: let $H_e=V_e$ with probability one.
+
+\paragraph{The rounding}
+Start with all points in singleton clusters. Process the heights $s\in L$ in increasing order. At height $s$, as long as there are two distinct current clusters $A,C$ with
+\begin{equation}\label{eq:merge}
+\avg_{A\times C}x_s:=\frac1{\abs A\abs C}\sum_{i\in A}\sum_{j\in C}x_s(ij)\le\delta ,
+\end{equation}
+merge them. Ties may be broken arbitrarily. Let $U_{ij}$ be the height at which $i$ and $j$ first belong to the same cluster. At $s=\max L$ we have $x_s=0$, so a single cluster remains and $U$ is well defined.
+
+For real $s\ge0$ let $\cP_s$ be the partition after all heights of $L$ up to $s$ have been processed. The partitions are nested, and $U_e\le s$ if and only if the two endpoints of $e$ lie in the same cluster of $\cP_s$. Therefore $U$ is an ultrametric. The merges inside a cluster $A$ of $\cP_s$ form a binary tree with leaf set $A$. Two subtrees whose leaf sets were merged with each other are called \emph{siblings}, and we identify a subtree with its leaf set. We use only two properties of the algorithm.
+
+\begin{enumerate}[label=(\roman*)]
+\item\label{f:sib} If $S,W$ are siblings inside a cluster of $\cP_s$, then $\avg_{S\times W}x_t\le\delta$ for every $t\ge s$. Indeed~\eqref{eq:merge} held at some height at most $s$, and $x$ only decreases.
+\item\label{f:stop} If $A,C$ are distinct clusters of $\cP_s$ and $s\ge\min L$, then $\avg_{A\times C}x_s>\delta$, since otherwise they would have been merged. The same is trivially true for $s<\min L$.
+\end{enumerate}
+
+\begin{theorem}[Rounding]\label{thm:round}
+For every finite $L\subset[0,\infty)$, every feasible $q$, and every order of the merges,
+\[
+\sum_{e\in E}(U_e-D_e)^2\ \le\ 30\,(13+2\sqrt{42})\,\lp(q)\ \le\ 779\,\lp(q).
+\]
+\end{theorem}
+
+Optimality of $q$ is not used, so an approximately optimal solution of the linear program suffices at a corresponding loss.
+
+\section{Tails of Lipschitz functions on a cluster}\label{sec:tree}
+
+Let $T$ be a binary tree with finite leaf set $A$. Expectations and probabilities over a set of leaves refer to the uniform distribution, and over a product of two sets to two independent uniform points. We say that $f\colon A\to\R$ is \emph{balanced} on $T$ if
+\begin{equation}\label{eq:bal}
+\E_{i\in S,\,j\in W}\abs{f(i)-f(j)}\le\delta\qquad\text{for all siblings }S,W\text{ of }T .
+\end{equation}
+By property~\ref{f:sib}, if $A$ is a cluster of $\cP_s$ and $t\ge s$, then every function on $A$ that is $1$-Lipschitz with respect to $x_t$ is balanced on the merge tree of $A$.
+
+\begin{lemma}\label{lem:tree}
+Let $f$ be balanced on $T$, and let $\mu=\E_Af$. Then
+\begin{align}
+\E_A(f-\mu)_+&\le\delta/2,\label{eq:l1}\\
+\E_A(f-r)_+&\le2\delta\Pr\nolimits_A(f>r)+(\mu-r-\delta)_+\qquad\text{for all }r\in\R.\label{eq:l2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+An ordered pair of distinct leaves $(i,j)$ is separated at a unique node of $T$, so the ordered pairs of distinct leaves are partitioned into the sets $S\times W$ and $W\times S$ over all siblings $S,W$. Averaging~\eqref{eq:bal} with the weights $2\abs S\abs W/\abs A^2$ gives $\E_{i,j\in A}\abs{f(i)-f(j)}\le\delta$. By Jensen's inequality $2\E_A(f-\mu)_+=\E_A\abs{f-\mu}\le\E_{i,j\in A}\abs{f(i)-f(j)}\le\delta$, which is~\eqref{eq:l1}.
+
+For~\eqref{eq:l2} put $g=(f-r)_+$, $\pi=\Pr_A(g>0)$, $a=\E_Ag$ and $b=\E_A(r-f)_+$.
+
+\emph{Case $\pi\le1/2$.} Consider the inclusion-maximal subtrees $S$ with $\Pr_S(g>0)>1/2$. They are disjoint, they contain every leaf with $g>0$, and none of them is $T$ itself. Fix one of them, let $W$ be its sibling, $\kappa=\Pr_S(g>0)$ and $m=\E_S[g\mid g>0]$. By maximality the parent of $S$ has $\Pr(g>0)\le1/2$, and since $\kappa>1/2$ this forces $\Pr_W(g=0)\ge1/2$. For every $u\ge0$,
+\[
+\E_S\abs{g-u}\ \ge\ (1-\kappa)u+\kappa\abs{m-u}\ \ge\ (1-\kappa)m ,
+\]
+because the middle expression, as a function of $u$, is smallest at $u=m$ when $\kappa>1/2$. For $u=0$ the left side equals $\kappa m\ge(1-\kappa)m$. Taking $u=g(j)$ for $j\in W$ and averaging, we see that $\E_{S\times W}\abs{g(i)-g(j)}\ge\frac12\kappa m+\frac12(1-\kappa)m=m/2$. Since $u\mapsto(u-r)_+$ is $1$-Lipschitz, $g$ is balanced, and hence $m\le2\delta$. Summing over the chosen subtrees gives $a\le2\delta\pi$.
+
+\emph{Case $\pi>1/2$.} If $a\le2\delta\pi$ there is nothing to prove, so let $a>2\delta\pi$. Keeping only the pairs of leaves with $f>r$ at one and $f\le r$ at the other,
+\[
+2\bigl[(1-\pi)a+\pi b\bigr]\le\E_{i,j\in A}\abs{f(i)-f(j)}\le\delta .
+\]
+Hence $b\le\frac{\delta}{2\pi}-2\delta(1-\pi)\le2\delta\pi-\delta$, where the last step is equivalent to $\pi\ge1/2$. Since $a-b=\mu-r$, we get $a\le2\delta\pi+\mu-r-\delta$.
+\end{proof}
+
+\section{Tails on a product of two clusters}\label{sec:prod}
+
+Let $A$ and $C$ be the leaf sets of two binary trees, where $C=A$ is allowed, and let $f\colon A\times C\to[0,1]$. Suppose that $f(i,\cdot)$ is balanced for each $i\in A$ and $f(\cdot,j)$ is balanced for each $j\in C$. Let $\mu=\E_{A\times C}f$.
+
+\begin{lemma}\label{lem:prod}
+If $\mu\le11\delta$, then $\E_{A\times C}(f-\frac23)_+\le\frac3{10}\mu$.
+\end{lemma}
+
+\begin{proof}
+Let $m(i)=\E_{j\in C}f(i,j)$. By the triangle inequality $m$ is balanced on $A$, and $\E_Am=\mu$. Write $F(r)=\E(f-r)_+$ and $G(r)=\E_A(m-r)_+$. From $(f-r)_+\le(f-m)_++(m-\mu)_++(\mu-r)_+$ and~\eqref{eq:l1}, applied to each row and to $m$,
+\begin{equation}\label{eq:crude}
+F(r)\le(\mu-r)_++\delta,\qquad G(r)\le(\mu-r)_++\delta/2 .
+\end{equation}
+The functions $F$ and $G$ are continuous and piecewise linear, with $F'(r)=-\Pr(f>r)$ and $G'(r)=-\Pr(m>r)$ except at finitely many points. Applying~\eqref{eq:l2} to each row and averaging over $i$, and then applying~\eqref{eq:l2} to $m$ at $r+\delta$, we obtain
+\[
+F(r)+2\delta F'(r)\le G(r+\delta),\qquad G(r+\delta)+2\delta G'(r+\delta)\le(\mu-r-2\delta)_+ .
+\]
+Let $r\ge r_0\ge\max(0,\mu-2\delta)$ and $v=(r-r_0)/(2\delta)$. On $[r_0,r]$ the last right-hand side vanishes. Integrating the second inequality with the factor $e^{(r-r_0)/(2\delta)}$, and then the first, gives
+\begin{equation}\label{eq:decay}
+G(r+\delta)\le e^{-v}G(r_0+\delta),\qquad F(r)\le e^{-v}\bigl[F(r_0)+v\,G(r_0+\delta)\bigr].
+\end{equation}
+We have to show $F(8\delta)\le\frac3{10}\mu$. There are three ranges.
+
+\emph{Range $0\le\mu\le4\delta$.} Take $r_0=\max(0,\mu-2\delta)\le2\delta$ and $r=8\delta$, so $v\ge3$. Since $f,m\ge0$, both $F(r_0)$ and $G(r_0+\delta)$ are at most $\mu$. As $(1+v)e^{-v}$ is decreasing, $F(8\delta)\le4e^{-3}\mu<\frac3{10}\mu$ if $\mu>0$, and $F(8\delta)=0$ if $\mu=0$.
+
+\emph{Range $4\delta\le\mu\le10\delta$.} By~\eqref{eq:crude}, $F(8\delta)\le(\mu-8\delta)_++\delta$. If $\mu\le8\delta$, this is $\delta\le\mu/4$. If $\mu\ge8\delta$, it is $\mu-7\delta\le\frac3{10}\mu$.
+
+\emph{Range $10\delta\le\mu\le11\delta$.} Let $g=1-f$. It satisfies the same hypotheses and has mean $\nu=1-\mu=12\delta-\mu\in[\delta,2\delta]$. Let $F_g,G_g$ be the corresponding functions. By~\eqref{eq:crude}, $G_g(\delta)\le\nu-\delta/2$. Now~\eqref{eq:decay} for $g$ with $r_0=0$, $r=4\delta$ and $v=2$ gives
+\[
+F_g(4\delta)\le e^{-2}\bigl[\nu+2(\nu-\tfrac\delta2)\bigr]=e^{-2}(3\nu-\delta)\le\tfrac17(3\nu-\delta).
+\]
+Since $f-8\delta=4\delta-g$, we conclude
+\[
+F(8\delta)=\E(4\delta-g)_+=4\delta-\nu+F_g(4\delta)\le4\delta-\nu+\tfrac17(3\nu-\delta)\le\tfrac3{10}(12\delta-\nu)=\tfrac3{10}\mu ,
+\]
+where the last inequality holds because the difference of its two sides is $(19\nu-18\delta)/70\ge0$.
+\end{proof}
+
+\section{Comparing two heights}\label{sec:two}
+
+\begin{lemma}\label{lem:two}
+For all $0\le s\le t$,
+\begin{align}
+\sum_{e:\,U_e>t}\bigl(\tfrac13-x_s(e)\bigr)_+&\le\frac3{10}\sum_{e:\,U_e>t}\bigl(1-x_s(e)\bigr),\label{eq:late}\\
+\sum_{e:\,U_e\le s}\bigl(x_t(e)-\tfrac23\bigr)_+&\le\frac3{10}\sum_{e:\,U_e\le s}x_t(e).\label{eq:early}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For~\eqref{eq:late}, let $A\ne C$ be clusters of $\cP_s$ and let $f=1-x_s$ on $A\times C$. By property~\ref{f:stop}, $\E f<1-\delta=11\delta$. By the triangle inequality for $x_s$, $f$ is $1$-Lipschitz in each coordinate with respect to $x_s$, so its rows and columns are balanced. Lemma~\ref{lem:prod} gives~\eqref{eq:late} with the sums restricted to the pairs between $A$ and $C$. Since $\cP_t$ is coarser than $\cP_s$, the set $\{e:U_e>t\}$ is a disjoint union of such complete blocks. Add the inequalities.
+
+For~\eqref{eq:early}, let $A$ be a cluster of $\cP_s$ and $f=x_t$ on $A\times A$. Its rows and columns are balanced because $t\ge s$. By property~\ref{f:sib} and the partition of ordered pairs in the proof of Lemma~\ref{lem:tree}, $\E f\le\delta$. Lemma~\ref{lem:prod} gives $\sum_{i,j\in A}(x_t(ij)-\frac23)_+\le\frac3{10}\sum_{i,j\in A}x_t(ij)$. The diagonal contributes nothing. Divide by two and add over $A$.
+\end{proof}
+
+\section{Proof of the rounding theorem}\label{sec:round}
+
+\paragraph{Integration over pairs of heights}
+Let $z$ be uniform on $(0,1)$, and let $h_e(z)=\min\{h\in L:\Pr(H_e\le h)\ge z\}$ be the quantile function of $H_e$. Then $h_e(z)$ has the distribution of $H_e$. The set $\{z:h_e(z)\le s\}$ is the interval $(0,1-x_s(e)]$ and $\{z:h_e(z)>t\}$ is the interval $(1-x_t(e),1)$. Let $I_+=(\frac23,1)$ and $I_-=(0,\frac13)$. Then
+\[
+\abs{\{z\in I_+:h_e(z)\le s\}}=\bigl(\tfrac13-x_s(e)\bigr)_+,\qquad
+\abs{\{z\in I_-:h_e(z)>t\}}=\bigl(x_t(e)-\tfrac23\bigr)_+ .
+\]
+Put $Y^+_e(z)=(U_e-h_e(z))_+$ and $Y^-_e(z)=(h_e(z)-U_e)_+$. Multiply~\eqref{eq:late} and~\eqref{eq:early} by $2$ and integrate over $0\le s<t$. For fixed $e$ and $z$, the region $h_e(z)\le s<t<U_e$ contributes $Y_e^+(z)^2$ and the region $U_e\le s<t<h_e(z)$ contributes $Y^-_e(z)^2$, by~\eqref{eq:double}. Therefore
+\begin{equation}\label{eq:third}
+\sum_{e\in E}\int_{I_\pm}Y^\pm_e(z)^2\dd z\ \le\ \frac3{10}\sum_{e\in E}\int_0^1Y^\pm_e(z)^2\dd z .
+\end{equation}
+
+\paragraph{From the LP heights to the input}
+Fix one of the two signs and omit it from the notation. Let $R_e=(U_e-D_e)_+$ for the sign $+$ and $R_e=(D_e-U_e)_+$ for the sign $-$, and let $R=(\sum_eR_e^2)^{1/2}$. Regard $Y$ and $R_e$ as elements of $L^2(E\times(0,1))$, and let $u$ and $v$ be the norms of $Y$ on $E\times I$ and on $E\times((0,1)\setminus I)$. Inequality~\eqref{eq:third} says $7u^2\le3v^2$. Since $R_e$ does not depend on $z$, its norms on the two parts are $R/\sqrt3$ and $R\sqrt{2/3}$. By the reverse triangle inequality on each part, and then by the Cauchy--Schwarz inequality with the unit vector $(\sqrt{7/10},-\sqrt{3/10})$,
+\begin{align*}
+\sum_e\int_0^1\bigl(Y_e(z)-R_e\bigr)^2\dd z
+&\ge\bigl(R/\sqrt3-u\bigr)^2+\bigl(R\sqrt{2/3}-v\bigr)^2\\
+&\ge\Bigl[\sqrt{\tfrac7{10}}\bigl(R/\sqrt3-u\bigr)-\sqrt{\tfrac3{10}}\bigl(R\sqrt{2/3}-v\bigr)\Bigr]^2
+\ \ge\ \Bigl(\sqrt{\tfrac7{30}}-\sqrt{\tfrac15}\Bigr)^2R^2 .
+\end{align*}
+In the last step we used $\sqrt{7/10}\,u\le\sqrt{3/10}\,v$.
+
+It remains to add the two signs without paying for the LP twice. For real numbers $a,b$,
+\begin{equation}\label{eq:signs}
+(a_+-b_+)^2+(a_--b_-)^2\le(a-b)^2 ,
+\end{equation}
+with equality if $ab\ge0$. Take $a=U_e-h_e(z)$ and $b=U_e-D_e$. Then $a_\pm=Y^\pm_e(z)$, the numbers $b_\pm$ are the two values of $R_e$, and $a-b=D_e-h_e(z)$. Summing over $e$ and integrating over $z$ yields
+\[
+\Bigl(\sqrt{\tfrac7{30}}-\sqrt{\tfrac15}\Bigr)^2\sum_e(U_e-D_e)^2\ \le\ \sum_e\int_0^1\bigl(h_e(z)-D_e\bigr)^2\dd z=\lp(q).
+\]
+The constant is $\frac1{30}(\sqrt7-\sqrt6)^2=\bigl(30(13+2\sqrt{42})\bigr)^{-1}$, and $60\sqrt{42}<389$ because $60^2\cdot42=151200<151321=389^2$. This proves Theorem~\ref{thm:round}. \qed
+
+\section{Choosing the heights}\label{sec:grid}
+
+Let $L_0$ be the set of distinct values $\max(D_e,0)$. Divide each interval between consecutive elements of $L_0$ into $20$ equal parts, and let $L$ consist of $L_0$ and all division points. Then $\abs L\le20\binom n2$.
+
+\begin{lemma}\label{lem:grid}
+The linear program with height set $L$ has a feasible solution of cost at most $\frac{40}{39}\OPT(D)$.
+\end{lemma}
+
+\begin{proof}
+A minimizer in~\eqref{eq:problem} exists, because the set of ultrametrics is closed and the objective has bounded sublevel sets. Let $V$ be a minimizer. For $v>0$ let $E_v=\{e:V_e=v\}$. If $E_v\ne\emptyset$, then changing the common value on $E_v$ slightly, up or down, preserves the order of the heights and hence the ultrametric property. By optimality $v$ is the mean of $D$ over $E_v$. In particular $\min L_0\le v\le\max L_0$. If all $D_e$ are positive, the same argument, moving only up, shows that $V$ has no zero entries off the diagonal. Otherwise $0\in L_0$.
+
+Suppose that $v>0$ is a value of $V$ outside $L_0$, and let $l<v<r$ be the neighbouring elements of $L_0$. As $l\ge0$, no $D_e$ lies in $(l,r)$, so $(D_e-l)(D_e-r)\ge0$ for every $e$. Averaging over $E_v$ and using that the mean is $v$,
+\[
+\avg_{e\in E_v}(D_e-v)^2\ \ge\ (v-l)(r-v).
+\]
+Let $\varphi(v)$ be the element of $L$ nearest to $v$, the lower one in case of a tie, and put $\zeta=\min(v-l,r-v)/(r-l)\in(0,\frac12]$. Then
+\[
+\frac{(\varphi(v)-v)^2}{(v-l)(r-v)}\le\frac{\min(\zeta,\frac1{40})^2}{\zeta(1-\zeta)}\le\frac1{39} .
+\]
+Since $\sum_{e\in E_v}(D_e-v)=0$, replacing $v$ by $\varphi(v)$ on $E_v$ increases the squared error by exactly $\abs{E_v}(\varphi(v)-v)^2$, which is at most $\frac1{39}\sum_{e\in E_v}(D_e-v)^2$. Values in $L_0$ do not move. The map $\varphi$ is nondecreasing, so $\varphi(V)$ is an ultrametric with values in $L$ and cost at most $\frac{40}{39}\OPT(D)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The linear program has $O(n^2\abs L)$ variables and $O(n^3\abs L)$ constraints, and its coefficients have polynomial bit length. An exact rational optimal solution can be computed in polynomial time~\cite{Kha80}. The rounding performs at most $n-1$ merges, and each search for a merge evaluates polynomially many rational averages. By Theorem~\ref{thm:round} and Lemma~\ref{lem:grid}, the squared error is at most $779\cdot\frac{40}{39}\OPT(D)\le800\,\OPT(D)$. All values of $U$ lie in $L$. If $D$ is positive, then $\min L>0$ and $U_{ij}>0$ for $i\ne j$. For $n=1$ there is nothing to do.
+\end{proof}
+
+\section{Other exponents and hierarchical correlation clustering}\label{sec:ext}
+
+\subsection{Proof of Theorem~\ref{thm:lp}}
+
+Let $p\ge1$ be real, let $1/p+1/p'=1$, and replace the objective~\eqref{eq:lp} by $\lp_p(q)=\sum_e\E\abs{H_e-D_e}^p$. The rounding does not change, and Lemma~\ref{lem:two} still applies because it does not involve the objective.
+
+\begin{proposition}\label{prop:lp}
+For every feasible $q$ we have $\norm{U-D}_p\le K_p\,\lp_p(q)^{1/p}$, where
+\[
+K_p=\frac{3^{1/p}\,\norm{(1,(3/7)^{1/p})}_{p'}}{1-(6/7)^{1/p}}\ \le\ 21p .
+\]
+\end{proposition}
+
+\begin{proof}
+For $p>1$ integrate~\eqref{eq:late} and~\eqref{eq:early} over $s<t$ with the weight $p(p-1)(t-s)^{p-2}$. Its integral over $b\le s<t<c$ is $(c-b)^p$. For $p=1$ use the two inequalities with $s=t$ and integrate over $s$. In both cases we obtain~\eqref{eq:third} with squares replaced by $p$-th powers. Define $R$, $u$ and $v$ as in Section~\ref{sec:round} with $L^p$ norms, and let $\alpha=(3/7)^{1/p}$, so that $u\le\alpha v$. The norms of $R_e$ on the two parts are $aR$ and $bR$ with $a=3^{-1/p}$ and $b=(2/3)^{1/p}$. By H\"older's inequality and the reverse triangle inequality,
+\[
+(a-\alpha b)R\le(aR-u)-\alpha(bR-v)\le\norm{(1,\alpha)}_{p'}\Bigl(\sum_e\int_0^1\abs{Y_e(z)-R_e}^p\dd z\Bigr)^{1/p} .
+\]
+Here $a-\alpha b=3^{-1/p}\bigl(1-(6/7)^{1/p}\bigr)>0$. Raise this to the power $p$ and add the two signs, using $\abs{a_+-b_+}^p+\abs{a_--b_-}^p\le\abs{a-b}^p$ in place of~\eqref{eq:signs}. This proves the inequality. Finally $1-(6/7)^{1/p}\ge1/(7p)$ by concavity of $u\mapsto u^{1/p}$, and $3^{1/p}\norm{(1,\alpha)}_{p'}\le3^{1/p}2^{1-1/p}=2\,(3/2)^{1/p}\le3$, because $\alpha\le1$.
+\end{proof}
+
+For $p=2$ this is Theorem~\ref{thm:round} again, as $K_2^2=30(13+2\sqrt{42})$. For $p=1$ the norm $\norm{\cdot}_{p'}$ is the maximum norm and $K_1=3\cdot1\cdot7=21$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lp}]
+Take $L=L_0$. Let $V$ be an optimal ultrametric and move each value of $V$ to a nearest element of $L_0$, choosing the lower one in case of a tie. The result is an ultrametric $V'$. For every $e$ we have $\abs{V'_e-V_e}\le\abs{\max(D_e,0)-V_e}\le\abs{D_e-V_e}$, so $\abs{V'_e-D_e}\le2\abs{V_e-D_e}$, and the linear program has a solution with $\lp_p(q)^{1/p}\le2\norm{V-D}_p$. If $p$ is an integer the program is rational. If $p=k/m$ is not an integer, replace every positive objective coefficient $c=\abs{h-D_e}^{p}$ by the smallest power of two that is at least $c$. This power is found by comparing integer powers of rational numbers, its bit length is polynomial for fixed $k$ and $m$, and the objective changes by at most a factor of $2$. Hence $C_p\le2\cdot2^{1/p}K_p\le84p$.
+
+For $p=1$ no factor is lost. Let $V$ be optimal and let $v$ be a value of $V$ strictly between $\min L_0$ and $\max L_0$ that is not in $L_0$. The cost of moving the common value on $E_v$ is linear between the neighbouring elements of $L_0$ and of the set of values of $V$, so it can be moved to one of them without increasing the cost. Each such step reduces the number of distinct values outside $L_0$. Values above $\max L_0$ can be lowered to $\max L_0$ and values below $\min L_0$ raised to $\min L_0$ without increasing the cost. Thus some optimal $V$ has all its values in $L_0$, and $C_1=K_1=21$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:hcc}}
+
+The standard linear program~\cite{AC11,CDKPT24,AKLL25} has a semimetric $x_t\colon E\to[0,1]$ for each layer, with $x_1\ge x_2\ge\dots\ge x_\ell$, and minimizes
+\[
+\sum_{t=1}^\ell w_t\Bigl(\sum_{e\in E_t^+}x_t(e)+\sum_{e\in E_t^-}(1-x_t(e))\Bigr),
+\]
+where $E_t^+$ and $E_t^-$ are the pairs labelled $+$ and $-$ in layer $t$. Solve it, and apply the rounding of Section~\ref{sec:alg} to the layers $t=1,\dots,\ell$ in this order. More than one cluster may remain at the end. Properties~\ref{f:sib} and~\ref{f:stop} hold, and therefore so does Lemma~\ref{lem:two} with $s=t$, if $\{U_e>t\}$ and $\{U_e\le t\}$ are read as the sets of pairs separated and joined by $\cP_t$. We show that in every layer the number of disagreements is at most $21$ times the LP cost of that layer. The weights play no role. Fix $t$ and omit it from the notation.
+
+Let $\Sigma$ be the set of pairs separated by $\cP$, and let $N=\abs{E^+\cap\Sigma}$, $\xi=\sum_{E^+\cap\Sigma}x$ and $\theta=\sum_{E^-\cap\Sigma}(1-x)$. By~\eqref{eq:late},
+\[
+\tfrac N3-\xi\le\sum_{e\in\Sigma}\bigl(\tfrac13-x(e)\bigr)_+\le\tfrac3{10}\bigl(N-\xi+\theta\bigr).
+\]
+Hence $N\le21\xi+9\theta\le21(\xi+\theta)$, and $\xi+\theta$ is the LP cost of the separated pairs. For the pairs joined by $\cP$ the same computation with~\eqref{eq:early}, with $1-x$ in place of $x$ and the two labels exchanged, bounds the number of joined $-$ pairs by $21$ times the LP cost of the joined pairs. \qed
+
+\section{No approximation scheme}\label{sec:hard}
+
+We prove Theorem~\ref{thm:hard} by a reduction from bounded three-dimensional matching. An instance consists of three disjoint sets of $q$ elements each and a family $\mathcal T$ of triples, each with one element from every set, such that every element is in at most three triples. Let $\nu$ be the maximum number of pairwise disjoint triples. Petrank~\cite[Theorem~4.4]{Pet94} showed that there is a constant $\gamma>0$ for which it is NP-hard to distinguish $\nu=q$ from $\nu\le(1-\gamma)q$. (His statement counts the elements that are covered exactly once. A matching of size $\nu$ covers $3\nu$ elements in this way, and instances with parts of unequal size have no perfect matching.) We may assume that every element is in some triple, since otherwise $\nu<q$.
+
+\paragraph{The instance}
+Let $G$ be the graph whose vertices are the $3q$ elements and two \emph{private} vertices for each triple $\tau\in\mathcal T$, and in which the three elements and the two private vertices of $\tau$ form a clique $K_\tau$ on five vertices. Let $\Delta=12$, which bounds the maximum degree, let $\eta=\Delta(\Delta+2)/2=84$, and let $n\le9q$ be the number of vertices. For vertices $i\ne j$ of $G$ define
+\[
+D_{ij}=\begin{cases}1&\text{if }ij\text{ is an edge},\\2+\eta&\text{if }ij\text{ is not an edge and }i,j\text{ have a common neighbour},\\2&\text{otherwise.}\end{cases}
+\]
+We call pairs of the second kind \emph{far}. Let $M$ be the number of edges and $\Phi$ the number of far pairs. Let $\omega$ be the maximum number of edges that can be covered by vertex-disjoint cliques of $G$.
+
+\begin{lemma}\label{lem:omega}
+We have $\omega\le\abs{\mathcal T}+6q+\frac32(q+\nu)$, and $\omega=\abs{\mathcal T}+9q$ if $\nu=q$.
+\end{lemma}
+
+\begin{proof}
+Take a partition of the vertices into cliques that covers $\omega$ edges. All neighbours of a private vertex of $\tau$ lie in $K_\tau$, so every clique that contains one is a subset of $K_\tau$. If the two private vertices of $\tau$ are in different cliques, uniting these cliques gives a clique and covers more edges. So each $\tau$ has exactly one clique containing its private vertices. Let $j_\tau$ be the number of elements in it. A clique without private vertices consists of $j\le3$ elements and covers $\binom j2\le j$ edges. If we move each of its elements to the clique of some triple that contains it, each covers at least two edges there. Hence we may assume that every element is assigned to a triple containing it, and
+\[
+\omega=\max\sum_\tau\binom{2+j_\tau}2=\abs{\mathcal T}+6q+\max\sum_\tau\binom{j_\tau}2 ,
+\]
+where the maximum is over all such assignments. Now $\binom j2\le\frac j2$ for $j\le2$ and $\binom32=\frac32+\frac32$, and the triples with $j_\tau=3$ are disjoint. So the last sum is at most $\frac32q+\frac32\nu$. A perfect matching attains $3q$.
+\end{proof}
+
+\begin{lemma}\label{lem:gapcost}
+Some ultrametric has squared error exactly $M-\omega+\eta^2\Phi$, and every ultrametric has squared error at least $M-\omega+\eta^2\Phi-8\eta^2\Delta^4$.
+\end{lemma}
+
+\begin{proof}
+For the first claim take an optimal clique partition, and let $U=1$ inside the cliques and $U=2$ between them. Now let $U$ be any ultrametric.
+
+\emph{Step 1: heights above $2$.} Let $U'=\min(U,2)$, again an ultrametric. Then
+\[
+\sum(U-D)^2-\sum(U'-D)^2=\int_2^\infty2\sum_{U_e>y}(y-D_e)\dd y .
+\]
+Fix $y>2$ and let the largest class of the partition $\{U\le y\}$ have $n-r$ vertices. At least $rn/4$ pairs are separated. This is clear if the largest class has at least $n/2$ vertices, and otherwise the number is at least $n^2/4$. Every separated far pair has an endpoint outside the largest class, so there are at most $r\Delta^2$ of them. Since $y-D_e\ge y-2$ for all other pairs, the inner sum is at least $r\bigl[(y-2)n/4-\eta\Delta^2\bigr]$. It can be negative only for $y-2<4\eta\Delta^2/n$, and it is never below $-n\eta\Delta^2$. The integral is therefore at least $-8\eta^2\Delta^4$.
+
+\emph{Step 2: heights up to $2$.} We have $\sum(2-D)^2=M+\eta^2\Phi$, and hence
+\[
+\sum(U'-D)^2=M+\eta^2\Phi-\int_0^22\,W(y)\dd y,\qquad W(y)=\sum_{U'_e<y}(y-D_e).
+\]
+For $y\le1$ we have $W(y)\le0$. Let $1<y\le2$. The relation $U'<y$ is an equivalence relation. Suppose its classes contain $k$ edges and $f$ far pairs in total. An edge contributes $y-1$ to $W(y)$, a far pair contributes $y-2-\eta\le-\eta(y-1)$, and any other pair contributes at most $0$. So $W(y)\le(y-1)(k-\eta f)$.
+
+\emph{Step 3: $k-\eta f\le\omega$.} Let $C$ be a connected component of the subgraph of $G$ induced on one of the classes. If $C$ is a clique, it contributes its number of edges. Otherwise every vertex $a$ of $C$ lies on an induced path with three vertices in $C$: if $a$ is adjacent to all other vertices of $C$, take two non-adjacent ones and $a$ between them, and if not, take the first three vertices of a shortest path from $a$ to a non-neighbour. The endpoints of such a path form a far pair inside $C$. A far pair serves at most its two endpoints and their at most $\Delta$ common neighbours. Hence $C$ contains at least $\abs C/(\Delta+2)$ far pairs and at most $\Delta\abs C/2$ edges, and by the choice of $\eta$ its contribution is at most $0$. The components that are cliques are disjoint and cover at most $\omega$ edges.
+
+Steps 2 and 3 give $\int_0^22W\le\omega\int_1^22(y-1)\dd y=\omega$. Together with Step~1 this proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hard} for ultrametrics]
+Let $w=M+\eta^2\Phi-\abs{\mathcal T}-9q$, a number that is easily computed, and $\kappa=8\eta^2\Delta^4$. By the lemmas, $\OPT(D)\le w$ if $\nu=q$, and $\OPT(D)\ge w+\frac32\gamma q-\kappa$ if $\nu\le(1-\gamma)q$. Moreover $M\le10\abs{\mathcal T}\le30q$ and $\Phi\le n\Delta(\Delta-1)/2\le594q$, so $w\le cq$ for a constant $c$. Let $\rho=1+\gamma/c$. If $q>2\kappa/\gamma$, then $\rho w\le w+\gamma q<w+\frac32\gamma q-\kappa$, so a $\rho$-approximation of $\OPT(D)$ distinguishes the two cases. Smaller $q$ can be handled by exhaustive search.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hard} for tree pseudometrics]
+Let $D$ be the instance above, and put $M_0=\eta+4=88$ and $N=n^3$. Add a set $Q$ of $N$ new points at mutual distance $2$ and at distance $M_0$ from all old points. Call the new instance $D^+$.
+
+\emph{The optimum for trees is at most $\OPT(D)$.} Some optimal ultrametric for $D$ has values at most $2+\eta$, because truncating at $\max D$ does not increase the error. Represent it by a tree in which all old points have depth $1+\eta/2$. Join its root by an edge of length $M_0-2-\eta/2>0$ to a new vertex, and attach every point of $Q$ to that vertex by an edge of length $1$. All pairs that involve $Q$ are then fitted exactly.
+
+\emph{Conversely}, let $T$ be a tree pseudometric with squared error $c$ on $D^+$. There is an $r\in Q$ for which $\eps_i=T_{ir}-M_0$ satisfies $\sum_i\eps_i^2\le c/N$, the sum being over the old points. Let $U_{ij}=T_{ij}-\eps_i-\eps_j$ for old $i\ne j$. The four-point condition $T_{ij}+T_{kr}\le\max(T_{ik}+T_{jr},\,T_{jk}+T_{ir})$ becomes $U_{ij}\le\max(U_{ik},U_{jk})$ after subtracting $\eps_i+\eps_j+T_{kr}$ from both sides. Hence $\max(U,0)$ is an ultrametric on the old points, and since $D>0$ the truncation at $0$ does not increase the error. As $\sum_{i<j}(\eps_i+\eps_j)^2\le2n\sum_i\eps_i^2\le2c/n^2$, we get $\sqrt{\OPT(D)}\le\sqrt c\,(1+\sqrt2/n)$.
+
+The two optima thus differ by a factor that tends to $1$, and the constant gap persists for large $n$.
+\end{proof}
+
+\section{Formal verification and a small experiment}\label{sec:lean}
+
+\paragraph{Lean}
+The upper bound has been formalized in Lean~4 (version 4.36.0) with Mathlib. The development has 36 modules and about 4400 lines, contains no \texttt{sorry}, and depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In the formal statements $D$ is an arbitrary real matrix of which only the entries with $i<j$ are read, and ultrametrics are nonnegative, symmetric, zero on the diagonal, and satisfy the strong triangle inequality. The main results are the following.
+\begin{itemize}
+\item \texttt{Fit.approximation}: for \emph{every} exact optimal solution of the linear program of Section~\ref{sec:grid} and \emph{every} legal order of merges, the output $U$ is an ultrametric with $\sum_{i<j}(U_{ij}-D_{ij})^2\le800\sum_{i<j}(V_{ij}-D_{ij})^2$ for all ultrametrics $V$. It is positive off the diagonal if $D$ is.
+\item \texttt{Fit.treefit\_min}: optimal LP solutions, merge sequences and an optimal ultrametric exist, so the statement above is not vacuous.
+\item \texttt{Fit.Rational.fit\_sse}: an executable version in exact rational arithmetic satisfies the same bound. Its reference LP solver uses Fourier--Motzkin elimination and is practical only for very small inputs. \texttt{Fit.Rational.certified\_sound} checks a certificate for an LP solution that was computed elsewhere.
+\end{itemize}
+The formal proof replaces the integrals of Sections~\ref{sec:prod} and~\ref{sec:round} by finite sums. It includes bounds on the size of the linear program and on the bit length of the numbers involved. It does \emph{not} include a proof that the algorithm runs in polynomial time, for which we rely on~\cite{Kha80}. Theorems~\ref{thm:lp}, \ref{thm:hcc} and~\ref{thm:hard} and Corollary~\ref{cor:tree} are not formalized.
+
+\paragraph{Experiment}
+Figure~\ref{fig:one}(d) summarizes a small test, and panels (a)--(c) show one of its instances. Each of the $60$ instances has ten points and a planted tree with four groups. We add Gaussian noise with standard deviation $0.5$ to the planted distances and replace each entry with probability $0.16$ by a uniform value in $[0.3,5]$. Entries below $0.1$ are raised to $0.1$, and all entries are rounded to one decimal. We solved the linear program with $L=L_0$ in floating-point arithmetic. In $59$ of the $60$ instances the rounded solution had the same cost as the linear program, so it was optimal among ultrametrics with values in $L_0$. In the remaining one it was $1.9\%$ above. We then compared trees, giving each tree the heights that minimize its squared error. Average linkage was more than $5\%$ worse than our tree in $20$ instances, complete linkage in $29$ and single linkage in $48$. The largest ratios were $1.87$, $1.87$ and $2.39$. On a few instances a linkage tree was better than ours, by at most $1.7\%$. These instances are far from the worst case, and we do not know how large the true ratio of the algorithm can be.
+
+\section{Questions}
+We did not try to optimize the constant $800$. It would be interesting to know the integrality gap of the linear program for squared errors. The linear program has on the order of $n^5$ constraints in the worst case, so a combinatorial algorithm, or a fast approximate solver for this program, would be needed for large inputs. The weighted problem, in which each pair has its own weight, contains multicut and is a different question~\cite{AC11}.
+
+\paragraph{Use of AI systems}
+This work was carried out with AI systems in a multi-agent environment that was set up and directed by the author. The algorithm and the proof of Theorem~\ref{thm:main} were found by GPT~Astra~6.3 (OpenAI), which also wrote the Lean development and the proof of Theorem~\ref{thm:lp}. Claude Opus~5.6 (Anthropic) checked the proof of Theorem~\ref{thm:main} independently, found the proofs of Theorems~\ref{thm:hcc} and~\ref{thm:hard}, carried out the experiment and drafted the text. The author is responsible for the content.
+
+\paragraph{Code}
+The Lean development and the script for Figure~\ref{fig:one} accompany this paper as ancillary files.
+
+\begin{thebibliography}{CDKPT24}\small\setlength{\itemsep}{2pt}
+\bibitem[ABFPT99]{ABFPT99} R.~Agarwala, V.~Bafna, M.~Farach, M.~Paterson, and M.~Thorup. On the approximability of numerical taxonomy (fitting distances by tree metrics). \emph{SIAM J. Comput.}, 28(3):1073--1085, 1999. \href{https://doi.org/10.1137/S0097539795296334}{doi}.
+\bibitem[AC11]{AC11} N.~Ailon and M.~Charikar. Fitting tree metrics: Hierarchical clustering and phylogeny. \emph{SIAM J. Comput.}, 40(5):1275--1291, 2011. Preliminary version in FOCS 2005. \href{https://doi.org/10.1137/100806886}{doi}.
+\bibitem[AK26]{AK26} S.~Azizeddin and E.~Kipouridis. Correlation clustering beyond the integrality gap of the cluster LP. Preprint, 2026. \href{https://arxiv.org/abs/2612.40007}{arXiv:2612.40007}.
+\bibitem[AKLL25]{AKLL25} H.-C.~An, M.-J.~Kao, C.~Lee, and M.-T.~Lee. Handling LP-rounding for hierarchical clustering and fitting distances by ultrametrics. In \emph{Proc.\ 66th IEEE Symposium on Foundations of Computer Science (FOCS)}, pages 1144--1169, 2025. \href{https://arxiv.org/abs/2504.06700}{arXiv:2504.06700}.
+\bibitem[BBC04]{BBC04} N.~Bansal, A.~Blum, and S.~Chawla. Correlation clustering. \emph{Machine Learning}, 56(1--3):89--113, 2004. \href{https://doi.org/10.1023/B:MACH.0000033116.57574.95}{doi}.
+\bibitem[CDKPT24]{CDKPT24} V.~Cohen-Addad, D.~Das, E.~Kipouridis, N.~Parotsidis, and M.~Thorup. Fitting distances by tree metrics minimizing the total error within a constant factor. \emph{J. ACM}, 71(2):1--41, 2024. Preliminary version in FOCS 2021. Section and theorem numbers refer to \href{https://arxiv.org/abs/2110.02807}{arXiv:2110.02807}.
+\bibitem[CFLM25]{CFLM25} V.~Cohen-Addad, C.~Fan, E.~Lee, and A.~de~Mesmay. Fitting metrics and ultrametrics with minimum disagreements. \emph{SIAM J. Comput.}, 54(1):92--133, 2025. \href{https://doi.org/10.1137/22M1520190}{doi}.
+\bibitem[CG24]{CG24} M.~Charikar and R.~Gao. Improved approximations for ultrametric violation distance. In \emph{Proc.\ 35th ACM-SIAM Symposium on Discrete Algorithms (SODA)}, 2024. \href{https://arxiv.org/abs/2311.04533}{arXiv:2311.04533}.
+\bibitem[CGW05]{CGW05} M.~Charikar, V.~Guruswami, and A.~Wirth. Clustering with qualitative information. \emph{J. Comput. System Sci.}, 71(3):360--383, 2005. \href{https://doi.org/10.1016/j.jcss.2004.10.012}{doi}.
+\bibitem[CMSY15]{CMSY15} S.~Chawla, K.~Makarychev, T.~Schramm, and G.~Yaroslavtsev. Near optimal LP rounding algorithm for correlation clustering on complete and complete $k$-partite graphs. In \emph{Proc.\ 47th ACM Symposium on Theory of Computing (STOC)}, pages 219--228, 2015. \href{https://doi.org/10.1145/2746539.2746604}{doi}.
+\bibitem[CSE67]{CSE67} L.~L.~Cavalli-Sforza and A.~W.~F.~Edwards. Phylogenetic analysis: Models and estimation procedures. \emph{Evolution}, 21(3):550--570, 1967. \href{https://doi.org/10.1111/j.1558-5646.1967.tb03411.x}{doi}.
+\bibitem[Day87]{Day87} W.~H.~E.~Day. Computational complexity of inferring phylogenies from dissimilarity matrices. \emph{Bull. Math. Biol.}, 49(4):461--467, 1987. \href{https://doi.org/10.1007/BF02458863}{doi}.
+\bibitem[FKW95]{FKW95} M.~Farach, S.~Kannan, and T.~Warnow. A robust model for finding optimal evolutionary trees. \emph{Algorithmica}, 13(1--2):155--179, 1995. \href{https://doi.org/10.1007/BF01188585}{doi}.
+\bibitem[GS26]{GS26} D.~Garc\'ia-Soriano. Correlation clustering and the limits of linear programming. Preprint, 2026. \href{https://hexagonmath.org/abs/2612.07721}{hexagon:2612.07721}.
+\bibitem[HKM05]{HKM05} B.~Harb, S.~Kannan, and A.~McGregor. Approximating the best-fit tree under $L_p$ norms. In \emph{Proc.\ APPROX-RANDOM}, volume 3624 of \emph{Lecture Notes in Computer Science}, pages 123--133, 2005. \href{https://doi.org/10.1007/11538462_11}{doi}.
+\bibitem[Kha80]{Kha80} L.~G.~Khachiyan. Polynomial algorithms in linear programming. \emph{USSR Comput. Math. Math. Phys.}, 20(1):53--72, 1980. \href{https://doi.org/10.1016/0041-5553(80)90061-0}{doi}.
+\bibitem[KM86]{KM86} M.~K\v{r}iv\'anek and J.~Mor\'avek. NP-hard problems in hierarchical-tree clustering. \emph{Acta Inform.}, 23(3):311--323, 1986. \href{https://doi.org/10.1007/BF00289116}{doi}.
+\bibitem[Pet94]{Pet94} E.~Petrank. The hardness of approximation: Gap location. \emph{Comput. Complexity}, 4(2):133--157, 1994. \href{https://doi.org/10.1007/BF01202286}{doi}.
+\end{thebibliography}
+\end{document}

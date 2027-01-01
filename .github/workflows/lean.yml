@@ -1,0 +1,34 @@
+name: Lean
+
+on:
+  push:
+    paths: ["**/lean/**", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["**/lean/**", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ${{ matrix.paper }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        paper: [01-least-squares-ultrametric-fitting]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          lake-package-directory: ${{ matrix.paper }}/lean
+      - name: Check axioms
+        working-directory: ${{ matrix.paper }}/lean
+        run: |
+          lake env lean Audit.lean > audit.txt
+          grep -c "depends on axioms" audit.txt
+          allowed='^(propext|Classical\.choice|Quot\.sound)$'
+          if tr '\n' ' ' < audit.txt | grep -oE 'depends on axioms: \[[^]]*\]' \
+            | sed 's/.*\[//; s/\]//' | tr ',' '\n' | tr -d ' ' | grep -vE "$allowed"; then
+            echo "Unexpected axiom"; exit 1
+          fi
