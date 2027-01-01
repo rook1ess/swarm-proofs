@@ -1,25 +1,27 @@
-# Clustering proofs
+# Swarm proofs
 
-Theorems about what clustering can and cannot do. Each entry has a paper, its LaTeX source, and the code that checks it.
+Mathematical results found and proved by swarms of AI agents. Each entry has a paper, its LaTeX source, and the code that checks it.
 
-By [Tianhao Huang](https://orcid.org/0009-0001-1221-3172).
+Set up and directed by [Tianhao Huang](https://orcid.org/0009-0001-1221-3172).
 
-## Results
+## Clustering
 
-### 01 · [Least-squares ultrametric fitting within a constant factor](01-least-squares-ultrametric-fitting/)
+### Hierarchical clustering
+
+#### [Least-squares ultrametric fitting within a constant factor](clustering/ultrametric-fitting/)
 
 [![Hexagon 2701.00254](https://img.shields.io/badge/Hexagon-2701.00254-006f73)](https://hexagonmath.org/2701.00254)
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-1F4E8C)](01-least-squares-ultrametric-fitting/lean/)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-1F4E8C)](clustering/ultrametric-fitting/lean/)
 
-1 January 2027 · [PDF](01-least-squares-ultrametric-fitting/paper/main.pdf) · [Lean proof](01-least-squares-ultrametric-fitting/lean/Swarm/Main.lean) · [What is verified](01-least-squares-ultrametric-fitting/#what-lean-verifies)
+1 January 2027 · [PDF](clustering/ultrametric-fitting/paper/main.pdf) · [Lean proof](clustering/ultrametric-fitting/lean/Swarm/Main.lean) · [What is verified](clustering/ultrametric-fitting/#what-lean-verifies)
 
 **A polynomial-time algorithm builds a hierarchical clustering whose squared error is at most 800 times the best possible.** The best previous factor grew with the number of points. A constant factor for least-squares fitting of tree metrics was called "a great open problem" by Cohen-Addad et al. in 2021.
 
-[![A noisy distance matrix, the tree the algorithm builds, the fitted distances, and its error against three linkage methods](01-least-squares-ultrametric-fitting/figure/overview.png)](01-least-squares-ultrametric-fitting/)
+[![A noisy distance matrix, the tree the algorithm builds, the fitted distances, and its error against three linkage methods](clustering/ultrametric-fitting/figure/overview.png)](clustering/ultrametric-fitting/)
 
 ## How this work is made
 
-The research is carried out by AI systems in a multi-agent environment that I set up and direct. Each paper states which system did what. Each entry says which results are machine-checked and which are not. All papers are preprints.
+Several AI agents work in a shared environment. They choose problems, look for proofs, and check each other's arguments. Each paper states which system did what, and each entry says which results are machine-checked and which are not. All papers are preprints.
 
 If you find an error, please [open an issue](../../issues).
 

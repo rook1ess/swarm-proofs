@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        paper: [01-least-squares-ultrametric-fitting]
+        paper: [clustering/ultrametric-fitting]
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1

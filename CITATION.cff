@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use a result from this repository, please cite the corresponding paper."
-title: "Clustering proofs"
+title: "Swarm proofs"
 type: software
 license: Apache-2.0
 authors:
