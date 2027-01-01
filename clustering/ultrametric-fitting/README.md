@@ -38,6 +38,8 @@ The height at which two points first share a cluster is their distance in the ou
 
 The factor of $800$ is formalized in Lean 4 with Mathlib: 36 modules, about 4400 lines, no `sorry`, and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
+To see exactly what is claimed, read [`Challenge.lean`](lean/Challenge.lean). It states the main theorems with all their definitions and imports only Mathlib.
+
 | Statement | In Lean |
 | --- | --- |
 | The output is an ultrametric with squared error at most 800 times that of any ultrametric, for every exact LP optimum and every order of merges | [`Fit.approximation`](lean/Swarm/Main.lean) |
@@ -52,7 +54,7 @@ The factor of $800$ is formalized in Lean 4 with Mathlib: 36 modules, about 4400
 
 ```sh
 lake exe cache get
-lake build Swarm
+lake build
 lake env lean Audit.lean    # prints the axioms behind every named theorem
 ```
 
