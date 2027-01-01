@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Fit.approximation", "Fit.treefit_min"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

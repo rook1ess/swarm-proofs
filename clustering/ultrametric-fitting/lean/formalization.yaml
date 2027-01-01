@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Least-squares ultrametric fitting within a factor of 800"
+  description: >-
+    Given a real number for every pair of points in a finite set, least-squares
+    ultrametric fitting asks for the ultrametric with the smallest sum of squared
+    differences to the input. This is the least-squares form of hierarchical
+    clustering and it is NP-hard. The formalization analyses an algorithm that
+    solves a linear program over merge heights and then merges clusters, height by
+    height, whenever their average fractional distance is at most 1/12. It proves
+    that for every exact optimum of the linear program and every order of legal
+    merges, the output is an ultrametric whose squared error is at most 800 times
+    that of any ultrametric. It also proves that such outputs and a best ultrametric
+    always exist. Polynomial running time is not formalized.
+  authors:
+    - "Tianhao Huang"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tianhao Huang"
+
+classification:
+  arxiv: [cs.DS]
+  msc2020: [68W25, 62H30]
+
+sources:
+  - title: "Least-Squares Ultrametric Fitting within a Constant Factor"
+    authors:
+      - "Tianhao Huang"
+    id: "hexagon:2701.00254v1"
+    type: paper
+    location: "https://hexagonmath.org/2701.00254v1"
+    relationship: formalizes
+    note: >-
+      Preprint of 1 January 2027, not peer reviewed. The formalization covers the
+      rounding theorem and the factor of 800 in Theorem 1.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Fitting distances by tree metrics minimizing the total error within a constant factor"
+    authors:
+      - "Vincent Cohen-Addad"
+      - "Debarati Das"
+      - "Evangelos Kipouridis"
+      - "Nikos Parotsidis"
+      - "Mikkel Thorup"
+    id: "arXiv:2110.02807"
+    type: paper
+    location: "J. ACM 71(2), 2024"
+    relationship: background
+    note: >-
+      Proves a constant factor for the sum of absolute errors and asks for a constant
+      factor for least squares.
+  - title: "Fitting tree metrics: Hierarchical clustering and phylogeny"
+    authors:
+      - "Nir Ailon"
+      - "Moses Charikar"
+    id: "doi:10.1137/100806886"
+    type: paper
+    location: "SIAM J. Comput. 40(5), 2011"
+    relationship: background
+    note: >-
+      Introduces the linear programming approach and proves the earlier factor of
+      O(log n log log n) for the sum of squares.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the linear program over a finite set of heights, the merging
+    procedure with arbitrary tie breaking, the loss from restricting the heights to a
+    finite set, and the resulting factor of 800 for arbitrary real input. Also an
+    executable version in exact rational arithmetic, a checker for linear programming
+    certificates, and bounds on the size of the linear program. Not formalized:
+    polynomial running time, other exponents, tree metrics, hierarchical correlation
+    clustering, and the hardness result, all of which are treated in the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["GPT Astra 6.3 (OpenAI)"]
+      framework: "Codex"
+      tool_setup: >-
+        The model found the algorithm and the proof, and wrote the whole Lean
+        development, starting from its own informal proof.
+      cost:
+        wall_time: "under one hour for the Lean development"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Checked the informal proof independently, drafted the paper, and wrote
+        Challenge.lean, this file and the README.
+  spend_usd: "subscription-based"
+  notes: >-
+    The work was done by AI agents in an environment set up and directed by the author.
+
+fidelity:
+  divergences: >-
+    The formal proof replaces the integrals in the paper by finite sums. The formal
+    statement allows arbitrary real input, while Theorem 1 of the paper assumes rational
+    input because it also claims polynomial running time.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude Opus 5.6 (informal proof and statement)"
+  notes: >-
+    The author understands parts of the argument. No other person has reviewed the
+    formalization.
+
+alignment:
+  namespace: "Fit"
+  statements:
+    - source: "Theorem 1, apart from the running time"
+      lean: "Fit.approximation"
+      module: "Swarm.Main"
+      status: "proved"
+      note: "Holds for every exact optimum of the linear program and every order of merges."
+    - source: "Theorem 1, existence"
+      lean: "Fit.treefit_min"
+      module: "Swarm.Main"
+      status: "proved"
+      note: "Outputs and a best ultrametric exist, so the previous statement is not vacuous."
+
+acknowledgements: "Lean 4 and Mathlib."

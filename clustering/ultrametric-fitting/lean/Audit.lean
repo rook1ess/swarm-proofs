@@ -1,5 +1,6 @@
-import Swarm.Work
-import Swarm.Certificate
+module
+public import Swarm.Work
+public import Swarm.Certificate
 
 /- Interface, then all explicitly named theorems in Swarm/*.lean. -/
 #print Fit.edges

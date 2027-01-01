@@ -1,6 +1,6 @@
 name = "base"
 version = "0.1.0"
-defaultTargets = ["Swarm"]
+defaultTargets = ["Swarm", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -15,3 +15,9 @@ rev = "v4.36.0"
 [[lean_lib]]
 name = "Swarm"
 globs = ["Swarm.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,4 +1,5 @@
-import Swarm.Certificate
+module
+public import Swarm.Certificate
 
 /- Command line text adapter. The correctness theorems concern the typed
    inputs of fit and certified. Parsing and rendering live outside them. -/
@@ -91,7 +92,7 @@ def run (mode : String) (body : String) : E String := do
 
 end Runner
 
-def main (args : List String) : IO UInt32 := do
+public def main (args : List String) : IO UInt32 := do
   let [mode,path] := args | do
     IO.eprintln "usage: lake env lean --run Cli.lean solve|grid|check FILE"
     return 2

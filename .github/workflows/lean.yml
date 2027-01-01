@@ -32,3 +32,12 @@ jobs:
             | sed 's/.*\[//; s/\]//' | tr ',' '\n' | tr -d ' ' | grep -vE "$allowed"; then
             echo "Unexpected axiom"; exit 1
           fi
+      - name: Run the command line examples
+        if: matrix.paper == 'clustering/ultrametric-fitting'
+        working-directory: ${{ matrix.paper }}/lean
+        run: |
+          lake env lean --run Cli.lean solve examples/two.txt
+          lake env lean --run Cli.lean check examples/certified.txt
+          if lake env lean --run Cli.lean check examples/rejected.txt; then
+            echo "A certificate that should fail was accepted"; exit 1
+          fi
