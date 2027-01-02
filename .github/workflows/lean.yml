@@ -2,6 +2,7 @@ name: Lean
 
 on:
   push:
+    branches: ["**"]    # not for tags, such as those that Palomar asks for
     paths: ["**/lean/**", ".github/workflows/lean.yml"]
   pull_request:
     paths: ["**/lean/**", ".github/workflows/lean.yml"]
@@ -14,9 +15,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        paper: [clustering/ultrametric-fitting]
+        paper: [clustering/ultrametric-fitting, networks/visible-partition]
     steps:
       - uses: actions/checkout@v5
+      - name: Free disk space for the larger build
+        if: matrix.paper == 'networks/visible-partition'
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false

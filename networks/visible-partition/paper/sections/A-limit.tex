@@ -1,0 +1,145 @@
+\section{The limit theorem}\label{app:limit}
+
+We prove $\lim_nf_n(t,y)=F(t,y)$ and Lemma~\ref{lem:trade}. From Sections~\ref{sec:partitions} and \ref{sec:finite} we use
+only Lemma~\ref{lem:halfline}, the estimates of \S\ref{subsec:delete}--\ref{subsec:compress} (from the proof of Lemma~\ref{lem:X} everything
+before the last sentence) and inequality \eqref{eq:forward}. Their proofs do not depend on the limit theorem. By
+the equicontinuity noted after Lemma~\ref{lem:deriv}, pointwise convergence suffices.
+
+\subsection{Layered networks}\label{subsec:layers}
+
+Let $\mathsf Z\ge1$ and consider layers $z=1,\dots,\mathsf Z$ of $n$ vertices each, with independent labels of law $p$. For a type $b$ and a tuple
+$\bm z=(z_1,\dots,z_{k_b})$ of layers let $a_b(\bm z)\ge0$ be a coefficient. Given the labels, each tuple $I$ of distinct vertices with $i_j$ in
+layer $z_j$ carries an independent count with mean $n^{1-k_b}a_b(\bm z)W_b(\sigma_I)$; in the null model the mean is $n^{1-k_b}a_b(\bm z)$.
+The vertices of layer $z$ receive marks with a field $y_z$. Let $f_n^{\rm lay}$ be the divergence from the null model divided by $n$, not by
+$n\mathsf Z$. For $\mathsf Z=1$ and $a_b=tc_bn^{k_b}/(n)_{k_b}=tc_b(1+O(1/n))$ this is the network of Section~\ref{sec:formula}.
+
+To every field we add $s\,\nse$ with a common $s\in[0,d]$, where $d>0$ is fixed. Let $\muh_z$ be the empirical law of the posterior vectors in layer
+$z$, let $\mub_z=\E\muh_z$, and for laws $\rho_1,\dots,\rho_{k_b}$ on $\Delta$ put
+$\mathsf I_b(\rho_1,\dots,\rho_{k_b})=\int\Lambda(W_b)\,d\rho_1\cdots d\rho_{k_b}$.
+
+\begin{lemma}\label{lem:decouple}
+Let $\mathsf Z$, $d$ and bounds for the coefficients and fields be fixed. The logarithm $\ell_n$ of the likelihood ratio satisfies
+\begin{equation}\label{eq:varn}
+  \Var\ell_n\le Cn .
+\end{equation}
+As $n\to\infty$, uniformly in the coefficients and fields,
+\begin{equation}\label{eq:decouple}
+  \int_0^d\E\,W_1(\muh_z,\mub_z)\,ds\to0,\qquad
+  \int_0^d\Big|\frac{\partial f_n^{\rm lay}}{\partial a_b(\bm z)}-\mathsf I_b(\mub_{z_1},\dots,\mub_{z_{k_b}})\Big|ds\to0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Order the vertices and generate the data from independent blocks, one for each vertex: block $i$ contains the label of $i$ and the randomness from which, given all labels, its marks and the
+counts of all tuples with smallest element $i$ are produced. The logarithm $\ell_n^{-i}$ of the likelihood ratio after deletion of $i$ and its relations does not depend on block $i$, and
+$|\ell_n-\ell_n^{-i}|\le C(1+k_i)$, where $k_i$ is the number of relations and marks of $i$. The Efron--Stein inequality gives \eqref{eq:varn}.
+
+Let $\Er$ be the sum \eqref{eq:Edef} over the vertices of all layers, divided by $n^2$. The proof of Lemma~\ref{lem:second} uses only marks, so
+$n\,\E\Er\le C\partial_s^2f_n^{\rm lay}$, and $n\,\E\Er$ bounds the second derivative for an additional field in one layer. Since $\partial_sf_n^{\rm lay}$ is bounded,
+\begin{equation}\label{eq:Eint}
+  \int_0^d\E\Er\,ds\le C/n .
+\end{equation}
+Let $h\in\Bx$ and add to layer $z$ marks with field $u\delta_h$. By \eqref{eq:forward} the increment $\Delta\ell$ of the logarithm of the likelihood ratio has conditional mean at least
+$nu\,\Lambda_h(\muh_z)$ given the old data, and its variance is $O(n)$ by \eqref{eq:varn}. Its mean is $n$ times the increment of $f_n^{\rm lay}$, hence at most
+$nu\,\big(\Lambda_h(\mub_z)+\int_0^u\partial^2\!f_n^{\rm lay}\,dv\big)$, with second derivatives in the direction of the new field. So the positive part of
+$\Lambda_h(\muh_z)-\Lambda_h(\mub_z)$ has mean at most $C/(u\sqrt n)+\int_0^u\partial^2\!f_n^{\rm lay}dv$, and the variable is centred. Integrate over $s$ and use \eqref{eq:Eint} for each $v$:
+\[
+  \int_0^d\E\,|\Lambda_h(\muh_z)-\Lambda_h(\mub_z)|\,ds\le C\Big(\frac1{u\sqrt n}+u\Big),
+\]
+and take $u=n^{-1/4}$. The mean vector of $\muh_z$ differs from $p$ by $O(n^{-1/2})$ in $L^2$. Since the means and the probes $\Lambda_h$ with $h$ near $\one$ determine a law on
+$\Delta$, the first claim in \eqref{eq:decouple} follows by compactness.
+
+As in \eqref{eq:d2} the derivative in $a_b(\bm z)$ is the average of $\E\,\Lambda(\bra{W_b(\sigma_I)})$ over the tuples $I$ with layers $\bm z$, up to $O(1/n)$. Lemma~\ref{lem:slots} holds for
+indices in prescribed layers: if at least two factors are centred, apply the Cauchy--Schwarz inequality to two of the averages over a layer and bound the others. So the derivative equals
+$\E\,\mathsf I_b(\muh_{z_1},\dots,\muh_{z_{k_b}})$ up to $C((\E\Er)^{1/2}+1/n)$, and we use \eqref{eq:Eint} and the first claim.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Let $m^{(0)}_z=\delta_p$ and let $m^{(j+1)}_z$ be the law of the posterior vector of a vertex in layer $z$ that receives marks with its field and, for every $b$, every slot $i$ and
+every $\bm z$ with $z_i=z$, Poisson messages with intensity $a_b(\bm z)$ through slot $i$ of a relation of type $b$ whose other members report independently with the laws
+$m^{(j)}_{z_r}$, $r\ne i$. Then every weak limit point $\mu$ of $\mub_z$ as $n\to\infty$ satisfies $m_z^{(j)}\pe\mu$ for all $j$.
+\end{lemma}
+
+\begin{proof}
+Explore the relations and marks around a vertex of layer $z$ up to distance $j$. The number of explored vertices is tight, the label frequencies of the unexplored vertices tend to $p$, and a
+vertex is met twice with probability $O(1/n)$. Hence the joint law of the label of the root and the neighbourhood, without the other labels, converges in total variation to that of a multi-type
+Poisson tree. In the tree each child reports the posterior vector computed from its own subtree, so the posterior law of the root is $m_z^{(j)}$. The posterior vector given all data
+has a larger law than the one given the neighbourhood.
+\end{proof}
+
+\subsection{Upper bound}
+
+Apply Lemma~\ref{lem:decouple} to one layer, with the field $y+s\nse$. Let $X_n(s)$ be the quantity \eqref{eq:Xdef} at $(t,y+s\nse)$. Since $\kappa_n\le C\,\partial_s^2f_n$ by Lemma~\ref{lem:second}, we have
+$\int_0^dX_n(s)^2ds\to0$. In the proof of Lemma~\ref{lem:X} it was shown, before the limit theorem was used, that
+$\limsup_n\mathsf G_n(s)\le\Phi_{t,y+s\nse}(\mu)$ for
+\[
+  \mathsf G_n(s)=n f_n(t,y+s\nse)-(n-1)f_{n-1}(t,y+s\nse)
+\]
+along any sequence for which $X_n(s)\to0$ and $\mub_n\to\mu$; by \eqref{eq:X} the limit $\mu$ is then a fixed point, so the right side is at most $F(t,y+s\nse)$. Every subsequence contains a further one along
+which $X_n(s)\to0$ for almost all $s$. Since $\mathsf G_n$ is bounded, Fatou's lemma gives
+\[
+  \limsup_n\frac1d\int_0^d\mathsf G_n(s)\,ds\le\sup_{0\le s\le d}F(t,y+s\nse).
+\]
+The sum of $\mathsf G_j(s)$ over $j\le n$ is $nf_n(t,y+s\nse)$ up to a constant, and $f_n$ is non-decreasing in $s$. So $\limsup_nf_n(t,y)$ is bounded by the same supremum. Let $d\downarrow0$. Limit points of
+maximisers at $y+s\nse$ are fixed points at $y$, and $\Phi$ is continuous; hence $\limsup_nf_n(t,y)\le F(t,y)$.
+
+\subsection{Lower bound}\label{subsec:lower}
+
+Let $\alpha\in\Mx_{t,y}$, and let $(m_z)_{z\in\Z}$ and $\mu_w$ be as in Section~\ref{sec:partitions}. Put
+\[
+  C_b(\bm z)=c_b\sum_{x\in\Z}\prod_{j=1}^{k_b}J(z_j-x)\qquad(\bm z\in\Z^{k_b}),
+\]
+and call $\bm z$ \emph{interior} if $1\le z_j\le\mathsf Z$ for all $j$. For $0\le a\le t$ let $\mathcal N_a$ be the layered network with the following relations and marks.
+\begin{itemize}
+\item Relations have the coefficients $a\,C_b(\bm z)$ for interior $\bm z$.
+\item For every $b$, every $\bm z$ and every slot $j$ with $1\le z_j\le\mathsf Z$ the vertices of layer $z_j$ receive marks that imitate messages through slot $j$ from members reporting independently with the laws
+  $m_{z_i}$, $i\ne j$. Their intensity is $(t-a)C_b(\bm z)$ if $\bm z$ is interior, and $t\,C_b(\bm z)$ otherwise.
+\item All vertices receive marks with field $y+s\nse$.
+\end{itemize}
+So relations are gradually exchanged for marks that report the profile $m$, and relations that would leave the system are always replaced. Let $\mathsf g_n(a)$ be $f_n^{\rm lay}$ for $\mathcal N_a$, averaged over $s\in[0,d]$.
+
+At $a=0$ there are no relations, the field in layer $z$ is $y+tM_z[m]+s\nse$, and
+\begin{equation}\label{eq:gzero}
+  \mathsf g_n(0)\ge\sum_{z=1}^{\mathsf Z}\psi\big(y+tM_z[m]\big).
+\end{equation}
+By \eqref{eq:decouple}, $\mathsf g_n'(a)$ is, up to an error that tends to zero uniformly in $a$, the average over $s$ of
+\begin{equation}\label{eq:brackets}
+  \sum_b\sum_{\bm z\text{ interior}}C_b(\bm z)\Big[\mathsf I_b(\mub_{z_1},\dots,\mub_{z_{k_b}})
+   -\sum_j\mathsf I_b(m_{z_1},\dots,\mub_{z_j}\text{ in slot }j,\dots,m_{z_{k_b}})\Big].
+\end{equation}
+For all $a$ and $s$, every limit point of $\mub_z$ dominates $m_z$. To see this, compare the recursion in Lemma~\ref{lem:local} with the iteration that defines the profile $m$: by induction the message law at layer $z$ after $j$ steps is at least
+$m_z^{(j)}$, because both the real messages and the imitated ones can be degraded to messages from members with the laws $m_{z_i}^{(j)}$, and the marks $s\nse$ can be ignored. Now increase the arguments of
+$\mathsf I_b(m_{z_1},\dots,m_{z_{k_b}})$ to the limits of the $\mub_{z_j}$ one after the other. By Lemma~\ref{lem:mixed} each increment is at least the increment that one obtains when all other arguments are equal to the $m_{z_i}$. Hence
+the limit inferior of the bracket in \eqref{eq:brackets} is at least $-(k_b-1)\,\mathsf I_b(m_{z_1},\dots,m_{z_{k_b}})$. Since $\Lambda\ge0$ we may add all tuples $\bm z$ that have a centre $x$ in
+$\{2-w,\dots,\mathsf Z\}$. Together with \eqref{eq:gzero} and Fatou's lemma,
+\begin{equation}\label{eq:laylower}
+  \liminf_n\mathsf g_n(t)\ \ge\ \sum_{z=1}^{\mathsf Z}\psi\big(y+tM_z[m]\big)-t\sum_{x=2-w}^{\mathsf Z}H^*(m[x]).
+\end{equation}
+
+On the other hand $\mathcal N_t$ is almost a collection of $\mathsf Z$ independent copies of the original network:
+\begin{equation}\label{eq:layupper}
+  \mathsf g_n(t)\le\mathsf Z\,f_n(t,y)+C(w+\mathsf Zd)+o(1)\qquad(n\to\infty),
+\end{equation}
+with $C$ independent of $\mathsf Z$, $w$ and $d$. Indeed, in $\mathcal N_t$ imitated messages occur only in the $2w$ layers closest to the ends; removing them changes $f_n^{\rm lay}$ by $O(w)$. Next close the layers to a cycle: replacing $C_b$ by the
+coefficients $C_b^{\rm per}$ defined by the same formula with $x,z_j\in\Z/\mathsf Z$ adds relations of total intensity $O(w)$. Finally interpolate linearly between $C_b^{\rm per}(\bm z)$ and
+$C_b^{\rm ind}(\bm z)=c_b\one_{\{z_1=\dots=z_{k_b}\}}$. All these coefficients are invariant under rotations of the cycle, so all $\mub_z$ coincide, and the sums over $\bm z$ of $C_b^{\rm per}$ and $C_b^{\rm ind}$ are both $\mathsf Zc_b$. By
+\eqref{eq:decouple} the derivative of $f_n^{\rm lay}$ along the interpolation tends to zero in $L^1(ds)$. For $C_b^{\rm ind}$ the layers are independent copies of the original network, up to factors $1+O(1/n)$ in the coefficients, which change $f_n^{\rm lay}$ by
+$O(1/n)$, and up to the field $s\nse$, which changes it by $O(\mathsf Zd)$.
+
+Divide \eqref{eq:laylower} and \eqref{eq:layupper} by $\mathsf Z$ and let $\mathsf Z\to\infty$. As $m_z\to\mu_w$, we get $\liminf_nf_n(t,y)\ge\Phi_{t,y}(\mu_w)-Cd$. Let $d\downarrow0$ and then $w\to\infty$; by Lemma~\ref{lem:halfline}
+$\Phi_{t,y}(\mu_w)\to\Phi_{t,y}(\alpha)=F(t,y)$. This completes the proof of Theorem~\ref{thm:limit}.\qed
+
+\subsection{Proof of Lemma~\ref{lem:trade}}\label{subsec:trade}
+
+Let $0\le a\le t$, $y'=y+(t-a)M(\mu_w)$ and let $\gamma\ge0$ be a further field. Add $\gamma$ to all layers of $\mathcal N_a$ and take $s=0$. We claim that
+\begin{equation}\label{eq:laylimit}
+  \lim_{\mathsf Z\to\infty}\lim_{n\to\infty}\mathsf Z^{-1}f_n^{\rm lay}=F(a,y'+\gamma),
+\end{equation}
+where the inner limit is to be read as limit superior or limit inferior. The field of imitated messages in layer $z$ converges weakly to $(t-a)M(\mu_w)$ as the distance of $z$ to both ends tends to infinity. Since the derivative of $f_n^{\rm lay}$ in the field of one layer
+is a bounded and uniformly Lipschitz function on $\Bx$, we may replace all fields by $y'+\gamma$ at a cost that is $o(1)$ per layer as $\mathsf Z\to\infty$. The remaining steps are those in the proof of \eqref{eq:layupper}, now as equalities: closing the layers to a cycle costs
+$O(w/\mathsf Z)$ per layer, and the interpolation to independent layers costs $o(1)$ as $n\to\infty$ after adding a field $s\nse$, $s\in[0,d]$, whose effect is $O(d)$ per layer. For independent layers apply Theorem~\ref{thm:limit}.
+
+Take $\gamma=r\,\mathfrak m$ with $r>0$ and a probability measure $\mathfrak m=\sum_i\mathfrak m_i\delta_{h_i}$ as in Proposition~\ref{prop:canonical}(iv), and let $\rho=\mathsf Z^{-1}\sum_z\mub_z$ for this network. The derivative of $\mathsf Z^{-1}f_n^{\rm lay}$ in the direction $\delta_{h_i}$, applied to all
+layers, is $\Lambda_{h_i}(\rho)$. It lies between backward and forward difference quotients, whose limits are those of $F(a,\,\cdot\,)$ at $y'+r\mathfrak m$ by \eqref{eq:laylimit}. So the last part of the proof of Proposition~\ref{prop:canonical} applies without change, and $\rho\to\xi(a,y')$ when
+successively $n\to\infty$, $\mathsf Z\to\infty$ and $r\downarrow0$. On the other hand the limit points of $\mub_z$ as $n\to\infty$ dominate $m_z$, as shown after \eqref{eq:brackets}. Hence the limit points of $\rho$ dominate $\mathsf Z^{-1}\sum_{z\le\mathsf Z}m_z$, which converges to $\mu_w$ as $\mathsf Z\to\infty$. This
+proves $\xi(a,y')\succeq\mu_w$.\qed

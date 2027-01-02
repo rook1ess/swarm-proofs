@@ -1,0 +1,166 @@
+\section{The rate \texorpdfstring{$n^{-1/2}$}{} for the parameters of the quotient}\label{sec:rootn}
+
+The estimates $\hat p$ and $\hat D$ of Theorem~\ref{thm:soft} are consistent, but their error is governed by the unspecified
+speed at which $V_i$ approaches the left canonical law. We now use the vectors $V_i$ only to tell classes apart, and measure the
+parameters on relations that were not used to compute them. Notation is as in Section~\ref{sec:learning}: the density is absorbed
+in the tables $D_b$, and $\J,\Pj,\bar p,\bar D_b,m$ refer to $\V_{1-}$.
+
+\begin{theorem}\label{thm:rootn}
+There is a sequence of deterministic maps, depending only on $n$, which assign to a network an integer $\hat m$, a probability vector
+$\hat p$ and tables $\hat D_b$ such that for every fixed model $\P(\hat m=m)\to1$ and, after a suitable permutation of the classes,
+\begin{equation}\label{eq:rootn}
+  \max_A|\hat p_A-\bar p_A|+\max_{b,\bm A}|\hat D_b(\bm A)-\bar D_b(\bm A)|=O_{\P}(n^{-1/2}).
+\end{equation}
+Conversely, for fixed $p$, $c_b$ and $W_b$ with $\Types\ne\emptyset$, and for any sequence of estimators, the set of densities $t>0$ at
+which the left side of \eqref{eq:rootn} is $o_{\P}(n^{-1/2})$ is countable.
+\end{theorem}
+
+Why is a further idea needed? Suppose we classify the vertices by means of their hidden stars. Labels in the same class have slightly
+different star intensities, because the vectors $V_i$ are only approximately what they should be, and these differences vanish at an
+unknown rate. For pair interactions one can average over the label at one end point and use that the partition is equitable. For
+relations of three or more vertices this leaves errors that are products of deviations at the other end points, as the following
+example shows. Let four labels of equal probability have classes $A=(0,0,1,1)$, let $f=(-1,1,-1,1)$ and
+$W_{abc}=4+A_a+A_b+A_c+\frac12(f_af_b+f_bf_c+f_cf_a)$. Averaged over the correct proportions in the class at one end point, but with
+proportions $(\frac34,\frac14)$ at the two others, the entry with all classes $0$ becomes $4+\frac18$ instead of $4$. We avoid
+such errors by measuring the star intensities at \emph{all} end points of a relation simultaneously and estimating the joint
+distribution of these numbers.
+
+\begin{proof}[Proof of the upper bound for a randomised estimator]
+\step{Three batches.} Estimate the number of classes on the whole network. For $j=1,\dots,\lfloor\log_2n\rfloor$ let $\delta=2^{-j}$ and
+split the relations independently into a training batch with probability $s=1-\delta$, a \emph{star batch} and a \emph{final batch},
+each with probability $\delta/2$. In the star batch choose for each relation one of its slots uniformly as the centre. Take the
+smallest $j$ for which Theorem~\ref{thm:soft}, applied to the training batch, returns the same number of classes as for the whole
+network; if there is none, return a single class and tables that vanish. Since $\V_{s-}=\V_{1-}$ for $s<1$ close to $1$, there is a smallest $j_*$ with this property, and it is selected with
+probability tending to one. We analyse the procedure with the fixed value $j_*$, without conditioning on its selection. Given the
+labels the three batches are independent.
+
+Training returns vectors $V_i\in\Delta_m$ and tables $\tilde D_b$ that approximate $s\bar D_b$. Let
+$\hat{\mathsf C}=n^{-1}\sum_iV_iV_i\T$, $\mathsf M_a=n^{-1}\sum_{i:\sigma_i=a}V_i\T$, and let $\mathsf M$ be the $q\times m$ matrix
+with rows $\mathsf M_a$. By \eqref{eq:soft}, after a permutation of the classes, $\hat{\mathsf C}$ converges to a positive definite
+matrix and $\mathsf M-\J\hat{\mathsf C}=o_{\P}(1)$. Hence
+\[
+  \bm d_a=\Big(\frac{\delta}{2k_b}D_b(e_a\text{ in slot }j,\mathsf M,\dots,\mathsf M)\Big)_{b,j},\qquad
+  \tilde{\bm d}_A=\Big(\frac{\delta}{2k_bs}\tilde D_b(e_A\text{ in slot }j,\hat{\mathsf C},\dots,\hat{\mathsf C})\Big)_{b,j}
+\]
+satisfy $\max_{a\in A}|\bm d_a-\tilde{\bm d}_A|=o_{\P}(1)$, and the limits of the $\tilde{\bm d}_A$ are distinct for distinct classes, as
+after \eqref{eq:dA}. On a grid of mesh $1/n$ in the unit cube choose $\eta$ maximising
+$\min_{A\ne A'}|\eta\cdot(\tilde{\bm d}_A-\tilde{\bm d}_{A'})|$ (if $m=1$, any $\eta$), and put $x_a=\eta\cdot\bm d_a$, $\tilde x_A=\eta\cdot\tilde{\bm d}_A$.
+There is a constant $\epsilon>0$ such that with probability tending to one
+\begin{equation}\label{eq:clusters}
+  \min_{A\ne A'}|\tilde x_A-\tilde x_{A'}|>10\epsilon,\qquad\max_A\max_{a\in A}|x_a-\tilde x_A|<\epsilon .
+\end{equation}
+The estimator does not need to know $\epsilon$ or the numbers $x_a$. So we have $q$ unknown numbers $x_a$ in $m$ separated clusters; the
+distances within a cluster tend to zero at an unknown rate.
+
+\step{Moments.} For a relation $e$ of the star batch with centre $i$ in slot $j$ let $\mathsf w(e)\in[0,1]$ be the scalar product of
+$\eta_{b,j}$ with the tensor product of the vectors $V_l$ of the other members. Put $\mathsf F_{i0}=1$ and
+\[
+  \mathsf F_{i\alpha}=\sum_{e_1,\dots,e_\alpha}\ \prod_{r=1}^\alpha\mathsf w(e_r),
+\]
+where the sum is over ordered $\alpha$-tuples of distinct relations with centre $i$. Given the labels and the training batch, the stars of
+different centres are independent, and by the formula for factorial moments of Poisson processes
+$\E\mathsf F_{i\alpha}=(x_i^\circ)^\alpha$ with $x_i^\circ=x_{\sigma_i}+O(1/n)$; the error comes from the exclusion of repeated vertices. With the
+counts $Y_{b,I}$ of the final batch define
+\begin{equation}\label{eq:empmoments}
+  \hat{\mathsf S}_\alpha=\frac1n\sum_i\mathsf F_{i\alpha},\qquad
+  \hat{\mathsf T}_{b,\bm\alpha}=\frac{2}{\delta n}\sum_{I=(i_1,\dots,i_k)}Y_{b,I}\prod_{j=1}^{k}\mathsf F_{i_j\alpha_j}.
+\end{equation}
+Here $\bm\alpha=(\alpha_1,\dots,\alpha_k)$ is a multi-index. These numbers estimate the moments $\mathsf S_\alpha$ and $\mathsf T_{b,\bm\alpha}$ of the discrete measures
+\begin{equation}\label{eq:target}
+  \mathsf S=\sum_ap_a\delta_{x_a},\qquad
+  \mathsf T_b=\sum_{a_1,\dots,a_k}D_b(a_1,\dots,a_k)\prod_jp_{a_j}\ \delta_{(x_{a_1},\dots,x_{a_k})}.
+\end{equation}
+Measure the error in all moments with $\alpha$, respectively all $\alpha_j$, at most $\lfloor\log_2n\rfloor$ by
+\[
+  \mathcal D_n=\sum_\alpha\frac{2^{-\alpha}}{\alpha!}|\hat{\mathsf S}_\alpha-\mathsf S_\alpha|
+   +\sum_b\sum_{\bm\alpha}\prod_j\frac{2^{-\alpha_j}}{\alpha_j!}\,|\hat{\mathsf T}_{b,\bm\alpha}-\mathsf T_{b,\bm\alpha}|.
+\]
+We claim that
+\begin{equation}\label{eq:momrate}
+  \mathcal D_n=O_{\P}(n^{-1/2}).
+\end{equation}
+Let $N_i$ be the size of the star of $i$. Then $\mathsf F_{i\alpha}\le\alpha!\,2^{N_i}$, and $N_i$ has bounded exponential moments. So the
+standard deviation of $\hat{\mathsf S}_\alpha$ is at most $C\alpha!/\sqrt n$. For $\hat{\mathsf T}_{b,\bm\alpha}$ first fix the stars; the variance of the
+Poisson sum has expectation at most $C\prod_j(\alpha_j!)^2/n$. Its conditional mean is an average, over tuples $I$, of products of
+$\mathsf F_{i_j\alpha_j}$. The products for disjoint tuples are independent, and only a fraction $O(1/n)$ of all pairs of tuples
+intersect, so its variance has the same bound. This takes into account that one star may enter many relations. Finally, replacing
+$x_i^\circ$ by $x_{\sigma_i}$, tuples of distinct vertices by arbitrary tuples, and label frequencies by $p$ costs at most
+$C^{1+|\bm\alpha|}(1+|\bm\alpha|)(1/n+|\hat p^{\rm lab}-p|)$ with the label frequencies $\hat p^{\rm lab}$. All these bounds are summable
+against the weights, which proves \eqref{eq:momrate}.
+
+\step{Fitting.} For $1\le K,H'\le\lfloor\log_2n\rfloor$ consider measures
+\[
+  \mathsf S'=\sum_lu_l\,\delta_{z_l},\qquad
+  \mathsf T'_b=\sum_{l_1,\dots,l_k}v_{b,l_1\dots l_k}\,\delta_{(z_{l_1},\dots,z_{l_k})}
+\]
+with $K$ common nodes $z_l\in[0,H']$ and weights in $[0,H']$, all coordinates on a grid of mesh $n^{-2}$. Among all $K$, $H'$, nodes
+and weights choose a minimiser of
+\begin{equation}\label{eq:criterion}
+  K+H'+\lfloor\sqrt n\rfloor\,\mathcal D_n\big((\hat{\mathsf S},\hat{\mathsf T}),(\mathsf S',\mathsf T')\big),
+\end{equation}
+where $\mathcal D_n(\cdot,\cdot)$ is the above distance with the moments of $(\mathsf S',\mathsf T')$ in place of the true ones. The true
+measures \eqref{eq:target}, rounded to the grid, have $K=q$ and bounded $H'$, so the minimum is $O_{\P}(1)$. Therefore
+$K+H'=O_{\P}(1)$, and the distance between the fitted and the true moments is $O_{\P}(n^{-1/2})$. Assign every node $z_l$ to the nearest
+$\tilde x_A$ and add up the weights:
+\[
+  \hat p_A=\sum_{z_l\to A}u_l,\qquad\hat t_{b,\bm A}=\sum_{z_{l_1}\to A_1,\dots,z_{l_k}\to A_k}v_{b,l_1\dots l_k}.
+\]
+
+\step{Collisions inside a cluster do not matter.} We show that
+\begin{equation}\label{eq:massrate}
+  \hat p_A=\bar p_A+O_{\P}(n^{-1/2}),\qquad
+  \hat t_{b,\bm A}=\bar D_b(\bm A)\prod_j\bar p_{A_j}+O_{\P}(n^{-1/2}).
+\end{equation}
+Given a tolerated probability of failure, we may assume that $K+H'$ is at most a constant and that \eqref{eq:clusters} holds. Then the
+fitted and the true measures integrate every polynomial of bounded degree with bounded coefficients to the same value up to
+$O_{\P}(n^{-1/2})$; the polynomial may depend on the data and on the labels. Apply this to $\prod_a(x-x_a)^2$, in one variable or in one of
+the coordinates of $\mathsf T_b$. The true integral is zero, and at a node whose distance from all $\tilde x_A$ exceeds $2\epsilon$ the
+polynomial is at least $\epsilon^{2q}$. Since weights are non-negative, such nodes carry a mass $O_{\P}(n^{-1/2})$. Now let $\chi_A$ be a smooth
+function that is $1$ within distance $2\epsilon$ of $\tilde x_A$ and $0$ within distance $2\epsilon$ of the other centres. Interpolate it by
+Newton's formula at all $x_a$ and at all fitted nodes within $2\epsilon$ of some centre, listing each point once. Divided differences are
+derivatives at intermediate points divided by factorials, so the degree and the coefficients of the interpolating polynomial $Q_A$ are
+bounded, \emph{independently of the distances between nodes in the same cluster}. We have $Q_A(x_a)=\one_{\{a\in A\}}$, and $Q_A$ is the
+indicator of the assignment to $A$ at the inner nodes and bounded at the others. So
+\[
+  \hat p_A=\int Q_A\,d\mathsf S'+O_{\P}(n^{-1/2})=\int Q_A\,d\mathsf S+O_{\P}(n^{-1/2})=\sum_{a\in A}p_a+O_{\P}(n^{-1/2}),
+\]
+and with the products $\prod_jQ_{A_j}(x_j)$ we get the second statement in \eqref{eq:massrate}, because by definition of the
+quotient
+\[
+  \sum_{a_1\in A_1,\dots,a_k\in A_k}D_b(a_1,\dots,a_k)\prod_jp_{a_j}=\bar D_b(\bm A)\prod_j\bar p_{A_j} .
+\]
+Equitability is not used here. Normalise $\hat p$ and divide.
+\end{proof}
+
+\begin{proof}[Derandomisation]
+For each network consider all outcomes of the random choices with their probabilities. If the relations are unordered sets, the order in
+which the members of each relation are listed is one of these choices. Define the distance between two outputs as $1$ if
+the numbers of classes differ, and otherwise as the minimum over permutations of the left side of \eqref{eq:rootn}, with the two
+outputs inserted, truncated at $1$. Return an output that is the centre of a ball of minimal radius with conditional probability at
+least $2/3$. If more than $2/3$ of the conditional probability lies within $r$ of the truth, then the minimal radius is at most $2r$,
+the ball meets the $r$-neighbourhood of the truth, and its centre is within $3r$ of the truth. Use \eqref{eq:rootn} for the randomised
+estimator and Markov's inequality with $r=C/\sqrt n$.
+\end{proof}
+
+If the outputs of Theorems~\ref{thm:soft} and \ref{thm:rootn} are needed together, as in Theorem~\ref{thm:learning}, permute the classes
+of the second output so that its distance from the first estimate of $(\bar p,\bar D)$ is minimal; if the two numbers of classes differ, return a
+single class. Consider the permutation that is right for the $V_i$ in \eqref{eq:soft}. After the alignment it differs from one that is right
+for \eqref{eq:rootn} by an automorphism of $(\bar p,\bar D)$, with probability tending to one, since all other permutations are at a
+positive distance. As \eqref{eq:rootn} does not change under automorphisms, \eqref{eq:soft} and \eqref{eq:rootn} hold for the same
+permutation.
+
+\begin{proof}[Proof of the converse]
+On a ray of densities the quotient determines
+\[
+  \sum_b\bar D_b(\bar p,\dots,\bar p)=t\,\varkappa,\qquad\varkappa=\sum_bc_bW_b(p,\dots,p)>0 .
+\]
+An estimator with error $o_{\P}(n^{-1/2})$ at $t$ yields an estimator $\hat\tau_n$ of $t\varkappa$ with the same property. Let $\mathcal K$ be
+a compact interval of positive densities. Given the labels, the divergence of the network of density $t$ from that of density $s$ is at
+most $Cn(t-s)^2$ for $s,t\in\mathcal K$. Choose $h>0$ such that the total variation distance is at most $\frac13$ when
+$\sqrt n|t-s|\le h$. For $N\in\N$ let $E_N$ be the set of all $t\in\mathcal K$ with
+$\P_t(|\hat\tau_n-t\varkappa|\le h\varkappa/(8\sqrt n))\ge0.9$ for all $n\ge N$. If $E_N$ were infinite it would contain two points
+$s\ne t$ so close that $n=\lfloor h^2/(t-s)^2\rfloor\ge N$. Then $\frac h2\le\sqrt n|t-s|\le h$, the two events
+$|\hat\tau_n-t\varkappa|\le h\varkappa/(8\sqrt n)$ and $|\hat\tau_n-s\varkappa|\le h\varkappa/(8\sqrt n)$ are disjoint, and the total
+variation distance is at least $0.8$, a contradiction. All exceptional densities in $\mathcal K$ lie in $\bigcup_NE_N$. Let
+$\mathcal K$ run through countably many intervals.
+\end{proof}

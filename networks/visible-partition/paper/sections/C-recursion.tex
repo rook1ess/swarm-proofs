@@ -1,0 +1,85 @@
+\section{Computing \texorpdfstring{$F$}{F} and the thresholds}\label{app:recursion}
+
+The definition \eqref{eq:F} involves fixed points in an infinite-dimensional space. We show that $F(T,y)$ is the limit of values that are obtained by finitely many finite-dimensional minimisations, with an explicit error. For symmetric models this yields intervals of
+prescribed length that contain the threshold $t_*$. No claim of efficiency is made.
+
+\subsection{A finite recursion}
+
+Let $\varepsilon>0$, let $w_1,\dots,w_m$ be an $\varepsilon$-net of $\Bx$ for the maximum norm, and let $\mathcal Q$ be the set of all probability laws supported on a finite $\varepsilon$-net of $\Delta$ for the norm $|\cdot|$; their means are not restricted. Put
+\begin{gather*}
+  B_0=\max_{[l,L]}\Lambda,\quad L_0=\max(|\log l|,|\log L|),\quad B_*=\Big(1+R+\sum_bc_b\Big)B_0,\quad E=2R(1+L)L_0\,\varepsilon,\\
+  \mathsf A(v)=\min_{\alpha\in\mathcal Q}\Big\{H(\alpha)+R\max\big(0,\max_j(v_j-\Lambda_{w_j}(\alpha))\big)\Big\}\qquad(v\in\R^m).
+\end{gather*}
+Let $T>0$, $\delta=T/N$ with $N\in\N$, and for $x\in R\delta\,\Z_{\ge0}^m$ define $u_0(x)=\psi\big(y+\sum_jx_j\delta_{w_j}\big)$ and
+\begin{equation}\label{eq:recursion}
+  u_{i+1}(x)=\min_{\alpha\in\mathcal Q}\Big[\delta H(\alpha)+\max_{0\le j\le m}\big\{u_i(x+R\delta b_j)-R\delta\,\Lambda_{w_j}(\alpha)\big\}\Big],
+\end{equation}
+where $b_1,\dots,b_m$ are the unit vectors, $b_0=0$, and $\Lambda_{w_0}:=0$.
+
+\begin{theorem}\label{thm:recursion}
+$\displaystyle|F(T,y)-u_N(0)|\le TE+\Big((1+R^2)T+\tfrac12(m+1)B_*^2\Big)\sqrt\delta .$
+\end{theorem}
+
+\begin{proof}
+\step{The function $\mathsf A$.} It is non-decreasing in each variable. For every probability law $\mu$ on $\Delta$,
+\begin{equation}\label{eq:Aclose}
+  \big|\mathsf A\big((\Lambda_{w_j}(\mu))_j\big)-H(\mu)\big|\le E .
+\end{equation}
+Indeed, replacing the slots of a relation one after the other we can write $H(\mu)-H(\alpha)=\int\Lambda_w(\mu-\alpha)\,\mathsf N(dw)$ with a positive measure $\mathsf N$ on $\Bx$ of mass $R$, and $w\mapsto\Lambda_w(\mu-\alpha)$ has Lipschitz constant $2L_0$; this gives the lower bound for $\mathsf A$.
+For the upper bound take for $\alpha$ the law obtained from $\mu$ by moving each point to the net, which changes $H$ by at most $RLL_0\varepsilon$ and each probe by at most $LL_0\varepsilon$.
+
+One step of \eqref{eq:recursion} is $u_{i+1}=u_i+\delta\,\mathsf A((\nabla_ju_i)_j)$ with forward difference quotients of step $R\delta$. The map $u_i\mapsto u_{i+1}$ is monotone and commutes with translations and with the addition of constants, so all increments of $u_i$ in a positive direction $h$ lie between $0$ and
+$B_0|h|$, as for $u_0$. Hence $0\le u_{i+1}-u_i\le\delta B_*$.
+
+\step{Upper bound for $F$.} Let $\eta=\sqrt\delta$ and $r=(1+R^2)\sqrt\delta$. Write $y_x=y+\sum_jx_j\delta_{w_j}$. Maximise
+\begin{equation}\label{eq:doubling-upper}
+  F(t,y_x)-u_i(z)-(E+r)t-\frac{(t-i\delta)^2+|x-z|_2^2}{2\eta}
+\end{equation}
+over $0\le t\le T$, $x\in[0,\infty)^m$, $0\le i\le N$ and $z\in R\delta\,\Z_{\ge0}^m$ with $|z|\le(N-i)R\delta$. The maximum is attained, because $F$ grows at most linearly. Suppose first that $t>0$ and $i>0$ at a maximum point, and put $p_t=(t-i\delta)/\eta$, $p=(x-z)/\eta$. Let $\mu=\xi(t,y_x)$. Moving $t$ to the left and using \eqref{eq:supportt},
+we get $E+r+p_t\le H(\mu)$; moving $x$ in positive directions and using Proposition~\ref{prop:canonical}(ii), $p_j\ge\Lambda_{w_j}(\mu)$. By \eqref{eq:Aclose}, $p_t+r\le\mathsf A(p)$. On the other hand, a comparison with the point $(i-1,z+R\delta b_j)$ gives
+\[
+  u_{i-1}(z+R\delta b_j)\ge u_i(z)-\delta p_t+R\delta p_j-\frac{(1+R^2)\delta^2}{2\eta}\qquad(0\le j\le m,\ p_0:=0),
+\]
+and inserting this in \eqref{eq:recursion} we find $p_t\ge\mathsf A(p)-\frac r2$, a contradiction. So $t=0$ or $i=0$ at every maximum point. Since $F(t,y_x)\le u_0(x)+tB_*$, $u_i\ge u_0$, and by the bounds for the increments of $u_0$, the maximum is at most $\frac12(m+1)B_*^2\eta$. Consider the point
+$t=T$, $i=N$, $x=z=0$.
+
+\step{Lower bound for $F$.} Here we use finite networks, since $F$ need not be differentiable. For $a_0>0$ let $v_n(t,x)$ be the average of $f_n(t,y_x+s\nse)$ over $s\in[0,a_0]$ and $\bar\mu$ the average of the laws $\mub_n$. By \eqref{eq:decouple}, by the inequality $\mathcal J\ge0$ in Corollary~\ref{cor:chain} and by \eqref{eq:Aclose},
+\[
+  \partial_tv_n\ge H(\bar\mu)-e_n\ge\mathsf A\big((\partial_{x_j}v_n)_j\big)-E-e_n
+\]
+on bounded sets, with $e_n\to0$. Maximise $u_i(z)-v_n(t,x)-(E+r+e_n)t-\big((t-i\delta)^2+|x-z|_2^2\big)/(2\eta)$. At a maximum point with $t>0$, $i>0$ put $p_t=(i\delta-t)/\eta$, $p=(z-x)/\eta$. Now $\partial_{x_j}v_n\ge p_j$ and $\partial_tv_n\le p_t-E-r-e_n$, so $p_t\ge\mathsf A(p)+r$, while the comparison of grid points gives
+$p_t\le\mathsf A(p)+\frac r2$. The boundary is treated as before. Let $n\to\infty$ and $a_0\downarrow0$.
+\end{proof}
+
+If $y$ has finite support, $u_0$ is a sum over Poisson variables and can be computed with an explicit error, which is not amplified by the recursion.
+
+\subsection{An interval for the threshold of a symmetric model}
+
+For the model \eqref{eq:samecolour} let $L$ be the largest entry of the tables $W_r$, $D_0=\sum_r\frac{r-1}rd_r\lambda_r^2$, and
+\[
+  M_3=\sum_{r\ge3}\frac{d_r\lambda_r^2}r\binom r3\big(q^{2r-2}+2q^{r+1/2}\big),\qquad C_3=q^2+\frac{2M_3}{q^2D_{\rm KS}} .
+\]
+
+\begin{proposition}\label{prop:bracket}
+\begin{enumerate}
+\item If $F(s)>0$ and $s<t_{\rm KS}$, then for $v\ge s$
+\[
+  F(v)\ge F(s)+\mathsf c(s)\,(v-s),\qquad\mathsf c(s)=\frac{q^2D_0}{2L}\Big(\frac{1-sD_{\rm KS}}{C_3}\Big)^2 .
+\]
+\item Let $N\ge2$, $\Delta_N=1/(ND_{\rm KS})$ and $e=q^2D_0\Delta_N/(8LC_3^2N^2)$. Let $\hat F_j$ be numbers with $|\hat F_j-F(j\Delta_N)|\le e$ for $1\le j<N$, and let $j_0$ be the smallest $j$ with $\hat F_j>e$, or $j_0=N$ if there is none. Then
+\[
+  \max(0,j_0-2)\,\Delta_N\le t_*\le j_0\,\Delta_N .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) This is Lemma~\ref{lem:slope} with explicit constants. For several arities the exponent there contains $s\,\mathsf Q(R)$ with $\mathsf Q(R)=\sum_r\frac{d_r\lambda_r^2}r\mathsf Q_r(R)$, see \eqref{eq:BRdef}. With $Y=R-R^0$ we have
+\[
+  \mathsf Q(R)\le\frac{q^2D_{\rm KS}}2\norm{\Pi Y\Pi}^2+M_3\norm Y^3,\qquad D(R\,\Vert\,R^0)\ge\frac{q^2\norm Y^2}{2(1+q^2\norm Y)},
+\]
+by Taylor's formula and by $\Lambda(x)\ge(x-1)^2/(2\max(1,x))$. So $s\,\mathsf Q(R)\le D(R\,\Vert\,R^0)$ if $\norm Y\le(1-sD_{\rm KS})/C_3$. As in the proof of Lemma~\ref{lem:slope} the overlap matrix $R$ lies outside this ball with probability tending to one, and $\partial_tf_n\ge\frac{q^2D_0}{2L}\E\norm Y^2-O(\frac1n)$ by
+\eqref{eq:d2} and the inequality before \eqref{eq:BR}. Use convexity.
+
+(ii) If $\hat F_{j_0}>e$, then $F(j_0\Delta_N)>0$ and $t_*\le j_0\Delta_N$; if there is no such index use $t_*\le t_{\rm KS}=N\Delta_N$. Suppose $t_*<(j_0-2)\Delta_N$ and let $j=j_0-1$. For $s\in(t_*,(j-1)\Delta_N)$ we have $1-sD_{\rm KS}\ge2/N$, so by (i) $F(j\Delta_N)\ge\mathsf c(s)\Delta_N\ge16e$, and $\hat F_j>e$, a contradiction.
+\end{proof}

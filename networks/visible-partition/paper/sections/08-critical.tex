@@ -1,0 +1,308 @@
+\section{Critical densities}\label{sec:critical}
+
+Let $t>0$. If $\V_{t-}\ne\V_t$, a network of density exactly $t$ need not resemble either of the two
+canonical laws $\xi_{t-}$ and $\xi_t$; its empirical message law may fluctuate between them. We therefore study networks of
+density $t-A/\sqrt n$ and $t+A/\sqrt n$. By Theorem~\ref{thm:rate} and convexity the energy of the message law is close to
+$H(\xi_{t-})$ on one side and to $H(\xi_t)$ on the other, when $A$ is large, and Lemma~\ref{lem:gap} identifies the laws
+from their energies. The laws of the networks at these densities have bounded likelihood ratios in $L^2$ with respect to the
+one at $t$, so statements of positive probability can be carried back. The results of this section hold for every $t>0$, but they
+are of interest mainly if $\V_{t-}\ne\V_t$.
+
+There is one obstacle. In a symmetric model the posterior vector of a single vertex given the network alone is
+uninformative, because the names of the classes are not determined. We break this symmetry with a small number of marks, of
+which an estimator cannot dispose. In \S\ref{subsec:hide}--\ref{subsec:align} we show that marks simulated by the
+estimator serve the same purpose.
+
+Throughout this section networks are Poisson networks; simple networks are treated at the end of Appendix~\ref{app:simple}.
+
+\subsection{Posteriors with few marks}
+
+Let $r_n\to t$. Consider a network of density $r_n$ and, in addition, marks $\mathcal Z$ with field $z\nse$, where $z$ is
+uniform on $[n^{-3/4},2n^{-3/4}]$ and known. Let $U_i$ be the posterior vectors given the network, $z$ and $\mathcal Z$, and
+$\muh_n$ their empirical law. As in Lemma~\ref{lem:train}, with $z_0=n^{-3/4}$, we have $\E\Er(\bra\cdot)\le Cn^{-1/4}$,
+and \eqref{eq:lln} holds for all weights that depend on these data and on independent randomness.
+
+\begin{lemma}\label{lem:sandwich}
+Every limit in distribution $\mu$ of the random laws $\muh_n$ satisfies almost surely
+\begin{equation}\label{eq:sandwich}
+  K_{t,0}\,\mu=\mu,\qquad\xi_{t-}\pe\mu\pe\xi_t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integrating the second derivative in $z$ shows that the quantity $\beta_n$ of Lemma~\ref{lem:delete}, with $\zeta_0=\nse$, has
+average $O((nz_0)^{-1/2})=O(n^{-1/8})$. So Lemma~\ref{lem:delete}(iii) gives $K_{t,0}\mu=\mu$; the mean of $\mu$ is $p$ by the
+law of large numbers.
+
+\step{Upper bound.} Add marks of the same kind so that the total field is $z'\nse$ with $z'$ uniform on $[x_n,2x_n]$, where
+$x_n\downarrow0$ slowly. Let $U_i'$ be the new posterior vectors and $\muh_n'$ their empirical law. For fixed small $x$ the
+argument leading to \eqref{eq:lowprobe} and \eqref{eq:highprobe}, with increments $c_*x\,\delta_h$ and $\sqrt x\,\delta_h$
+and without hidden stars, gives
+\[
+  \Lambda_h(\xi_t)-o(1)\le\E\Lambda_h(\muh_n')\le\frac{F(t,\sqrt x\,\delta_h)-F(t,0)}{\sqrt x}+C\sqrt x+o(1)
+\]
+as $n\to\infty$. By Proposition~\ref{prop:canonical}(ii) the right side tends to $\Lambda_h(\xi_t)$ as $x\downarrow0$. As in
+Lemma~\ref{lem:train}, the upper bound can be applied to the random law $\muh_n'$, so $\muh_n'\to\xi_t$ in probability if
+$x_n\to0$ slowly enough. For bounded continuous $g$ apply \eqref{eq:lln} with the weights $g(U_i)$ to both sets of data and
+subtract:
+\[
+  \frac1n\sum_ig(U_i)(U_i'-U_i)\to0\quad\text{in probability.}
+\]
+A joint limit of the empirical laws of $(U_i,U_i')$ is therefore a martingale coupling of $\mu$ and $\xi_t$.
+
+\step{Lower bound.} Fix $a<t$ and keep each relation with probability $a/r_n$. Apply the estimator of
+Theorem~\ref{thm:soft} to the resulting network of density $a$, and for each of the finitely many assignments of class names
+lift $V_i$ to $\tilde V_i=\J V_i\in\Delta$ with the lift belonging to $\V_{a-}$. By \eqref{eq:soft}, for at least one assignment
+the joint empirical law of $(\tilde V_i,\sigma_i)$ is close to
+\begin{equation}\label{eq:jointV}
+  \xi_{a-}(dv)\,v_b\qquad(v\in\Delta,\ b\in[q]).
+\end{equation}
+The marks $\mathcal Z$ allow us to select it. If $N_{ij}$ is the number of marks of type $j$ at $i$ and
+$\mathsf q_{aj}=w^{(j)}_a/q$ their rates, then
+$(nz)^{-1}\sum_{i,j}N_{ij}(\mathsf q^{-1})_{jb}\,\delta_{\tilde V_i}$ is an unbiased estimator of the joint empirical law, with
+variance $O((nz)^{-1})\to0$ for each test function. Choose the assignment for which it is closest to \eqref{eq:jointV}. The
+weights $g(\tilde V_i)$ are functions of the data and of independent randomness, so \eqref{eq:lln} gives
+\[
+  \frac1n\sum_ig(\tilde V_i)(U_i-e_{\sigma_i})\to0,\qquad\text{while}\qquad
+  \frac1n\sum_ig(\tilde V_i)(e_{\sigma_i}-\tilde V_i)\to0
+\]
+by \eqref{eq:jointV}. A joint limit of the empirical laws of $(\tilde V_i,U_i)$ is a martingale coupling of $\xi_{a-}$ and $\mu$.
+Let $a\uparrow t$ along a countable sequence.
+\end{proof}
+
+\begin{lemma}\label{lem:sides}
+Let $\dist$ be a metric for weak convergence on $\Pp$. For every $\delta>0$ there is a $C_\delta$ such that for all $A\ge1$
+\begin{align*}
+  \limsup_n\P\big(\dist(\muh_n,\xi_{t-})\ge\delta\big)&\le C_\delta/A&&\text{if }r_n=t-A/\sqrt n,\\
+  \limsup_n\P\big(\dist(\muh_n,\xi_t)\ge\delta\big)&\le C_\delta/A&&\text{if }r_n=t+A/\sqrt n.
+\end{align*}
+If $r_n\to t$ and $\sqrt n(r_n-t)\to-\infty$, respectively $+\infty$, then $\muh_n$ converges in probability to $\xi_{t-}$,
+respectively to $\xi_t$.
+\end{lemma}
+
+\begin{proof}
+Let $\bar f_n(r)$ be the divergence per vertex of the network of density $r$ together with $\mathcal Z$, averaged over $z$. It is
+convex in $r$, and $|\bar f_n-F|\le C/\sqrt n$ near $t$ by Theorem~\ref{thm:rate}, since the marks contribute $O(n^{-3/4})$. By
+\eqref{eq:d2} and Lemma~\ref{lem:slots}, $\bar f_n'(r_n)=\E H(\muh_n)+o(1)$. Comparing slopes with secants ending at $t$,
+\begin{equation}\label{eq:secants}
+\begin{split}
+  \limsup_n\E H(\muh_n)&\le\partial^-F(t)+\frac{2C}A=H(\xi_{t-})+\frac{2C}A\qquad(r_n=t-A/\sqrt n),\\
+  \liminf_n\E H(\muh_n)&\ge\partial^+F(t)-\frac{2C}A=H(\xi_t)-\frac{2C}A\qquad(r_n=t+A/\sqrt n).
+\end{split}
+\end{equation}
+The set of laws satisfying \eqref{eq:sandwich} is compact, and on it $H(\mu)>H(\xi_{t-})$ unless $\mu=\xi_{t-}$, by
+Lemma~\ref{lem:gap}. So there is an $\epsilon(\delta)>0$ with $H(\mu)\ge H(\xi_{t-})+\epsilon(\delta)$ for all $\mu$ in this set at
+distance at least $\delta$ from $\xi_{t-}$. Markov's inequality gives the first claim; the second is the same. If
+$\sqrt n|r_n-t|\to\infty$ the error terms in \eqref{eq:secants} tend to zero.
+\end{proof}
+
+\subsection{Impossibility}\label{subsec:impossible}
+
+\begin{lemma}\label{lem:transfer}
+Let $\P_r$ be the joint law of the labels and the Poisson network of density $r$. Then
+\begin{equation}\label{eq:L2}
+  \int\Big(\frac{d\P_r}{d\P_s}\Big)^2d\P_s\le\exp\Big\{\frac{n(r-s)^2}{s}\sum_bc_b\max W_b\Big\}.
+\end{equation}
+So if $s_n$ tends to a positive limit, $\sqrt n(r_n-s_n)$ is bounded and $\P_{s_n}(E_n)$ is bounded below, then so is $\P_{r_n}(E_n)$.
+\end{lemma}
+
+\begin{proof}
+Given the labels, the counts are independent Poisson variables with means $r\lambda$ and $s\lambda$, and the second moment of the
+density of $\Pois(r\lambda)$ with respect to $\Pois(s\lambda)$ is $\exp\{(r-s)^2\lambda/s\}$. Sum over all tuples. The last claim
+follows from the Cauchy--Schwarz inequality with the roles of $r$ and $s$ exchanged.
+\end{proof}
+
+\begin{proposition}\label{prop:impossible}
+Let $\sum_ap_af(a)=0$ and $t_n\to t$.
+\begin{enumerate}
+\item If $f$ has mean zero on every class of $\V_t$, then $\sup_x\E_{t_n}S_n(x)\to0$.
+\item Let $f$ have mean zero on every class of $\V_{t-}$ and let $\eps>0$. If $\sqrt n(t_n-t)\to-\infty$, then
+  $\sup_x\P_{t_n}(S_n(x)>\eps)\to0$. If $\sqrt n(t_n-t)$ is bounded, then $\limsup_n\sup_x\P_{t_n}(S_n(x)>\eps)<1$.
+\end{enumerate}
+Here the suprema are over all scores, which may depend on the model and on additional independent randomness. The statements
+remain true if $S_n(x)$ is replaced by the maximum over a bounded number of scores $x$ and of functions $f$ with the stated property.
+\end{proposition}
+
+\begin{proof}
+For each $n$ let $x$ be a score for which the supremum is almost attained. It is a function of the network, so by \eqref{eq:lln}
+\[
+  S_n(x)\le\int|f\cdot u|\,\muh_n(du)+o_{\P}(1).
+\]
+In (i) we have $f\cdot u=0$ for $\xi_t$-almost all $u$, because $u=\J\Pj u$ for the partition $\V_t$. By convexity of
+$u\mapsto|f\cdot u|$ and \eqref{eq:sandwich} the same is true for every limit $\mu$ of $\muh_n$. So the integral tends to zero in
+probability, and $S_n$ is bounded. In (ii) we have $\int|f\cdot u|\,d\xi_{t-}=0$. By Lemma~\ref{lem:sides} the integral tends to
+zero if $\sqrt n(t_n-t)\to-\infty$, and for $r_n=t-A/\sqrt n$ with a fixed large $A$ we get
+$\liminf_n\P_{r_n}(S_n(x)\le\eps)\ge\frac12$ for every sequence of scores. By Lemma~\ref{lem:transfer} the probability of failure
+is bounded below also at $t_n$ if $\sqrt n(t_n-t)$ is bounded. For a bounded number of pairs $(x,f)$ the integrals refer to the same
+law $\muh_n$, so all of them are small at the same time.
+\end{proof}
+
+\subsection{Hiding fewer than \texorpdfstring{$\sqrt n$}{root n} stars}\label{subsec:hide}
+
+We now turn to the positive results at and to the right of $t$. Let $f$ have a non-zero mean on some class of $\V_t$. An estimator
+that could see the marks $\mathcal Z$ would use the posterior vectors $U_i$. We show that it can use instead posterior vectors
+computed from simulated marks. To compare the two, we need observations that neither of them has used, and these must be
+concealed in a network of the original law.
+
+Fix $\gamma>0$ and let
+\begin{equation}\label{eq:bias}
+  \mathsf b_a=\sum_{b,j}c_b\,W_b(p,\dots,e_a\text{ in slot }j,\dots,p),\qquad\omega_a=e^{\gamma\mathsf b_a},\qquad
+  M=\lfloor n^{3/8}\rfloor .
+\end{equation}
+To a network of density $r_n$ add the following. Given the labels, choose successively $M$ distinct centres, each with probability
+proportional to $\omega_{\sigma_i}$ among the remaining vertices. For each centre $i$, each $b$ and each slot $j$ add independent
+relations in which $i$ fills slot $j$, with null rate $\gamma c_b$, uniformly random other members and true likelihood ratio $W_b$.
+Let $J'$ be uniform in $\{1,\dots,M\}$, and let $\mathcal H_1$ consist of the network, the first $J'-1$ centres with their added
+stars, $J'$, and $z$.
+
+\begin{lemma}\label{lem:hide}
+From a network of density $r_n$ alone one can produce, using independent randomness, a random object $\mathcal H_1'$ whose
+underlying network, with the added relations included, is the given one, and such that the joint laws of
+$(\mathcal H_1',\sigma,\mathcal Z)$ and $(\mathcal H_1,\sigma,\mathcal Z)$ have total variation distance $o(1)$.
+\end{lemma}
+
+\begin{proof}
+Fix the labels and $J'=j+1$. Let $S$ be the set of the first $j$ centres and $k_S(I)$ the number of members of $I$ in $S$. With the
+added relations included, the count at $(b,I)$ has mean
+\begin{equation}\label{eq:merged}
+  \frac{nc_bW_b(\sigma_I)}{(n)_{k_b}}\big(r_n+\gamma k_S(I)\big).
+\end{equation}
+Average over $S$ and compare with the original network. With an independent copy $T$ of $S$, the second moment of the density is
+\[
+  \E_{S,T}\exp\Big\{\sum_{b,I}\frac{\gamma^2nc_bW_b(\sigma_I)}{r_n(n)_{k_b}}k_S(I)k_T(I)\Big\}
+  \le e^{Cj^2/n}\,\E_{S,T}\,e^{C|S\cap T|}=1+O(M^2/n).
+\]
+Equal slots contribute multiples of $|S\cap T|$ and different slots at most $Cj^2/n$; given $S$, each centre of $T$ lies in
+$S$ with probability at most $Cj/n$. So including the added relations changes the joint law of the labels and the network by
+$o(1)$ in total variation.
+
+It remains to recover the centres and their stars. Given the labels and the merged network $G'$, the ordered list of centres has
+probability proportional to
+\[
+  \prod_{h\le j}\frac{\omega_{\sigma_{i_h}}}{\sum_{i\ne i_1,\dots,i_{h-1}}\omega_{\sigma_i}}\;
+  \exp\Big\{-\gamma\sum_{i\in S}\mathsf b_i^{(n)}\Big\}\prod_{b,I}\Big(1+\frac{\gamma k_S(I)}{r_n}\Big)^{G'_{b,I}},
+\]
+where $\mathsf b_i^{(n)}$ is the sum in \eqref{eq:bias} with averages over tuples of other vertices in place of averages over $p$.
+Since $|\mathsf b_i^{(n)}-\mathsf b_{\sigma_i}|\le C(|\hat p-p|+1/n)$, with $\hat p$ the label frequencies, the logarithm of the first
+two factors is constant up to $O(M|\hat p-p|+M^2/n)=o_{\P}(1)$. This is the reason for the choice of $\omega$. So we may sample the
+list with probability proportional to the last product alone, which depends only on $G'$. Given the list, each relation at $I$ is
+assigned to the original network or to one of the centres among its members with probabilities proportional to $r_n$ and
+$\gamma$; this does not involve the labels. The marks are conditionally independent of everything given the labels.
+\end{proof}
+
+Total variation distance $\delta$ between joint laws bounds the mean total variation distance of conditional laws by $2\delta$. So
+statements about posteriors given $\mathcal H_1$ and $\mathcal Z$, including those about samples from these posteriors, may be
+proved in either experiment. In particular \eqref{eq:lln}, \eqref{eq:sandwich} and Lemma~\ref{lem:sides} hold for $\mathcal H_1$ in
+place of the network.
+
+\subsection{Two posteriors agree on visible classes}\label{subsec:align}
+
+Given $\mathcal H_1$, let $\mathcal Z'$ be sampled from the conditional law of $\mathcal Z$, independently of $\mathcal Z$, of the labels
+and of all other data. Let $U_i=U_i(\mathcal H_1,\mathcal Z)$ be the posterior vectors given $(\mathcal H_1,\mathcal Z)$, and let
+$U_i'=U_i(\mathcal H_1,\mathcal Z')$ be the same functions with $\mathcal Z'$ in place of $\mathcal Z$. So $U_i'$ is what the posterior would
+be if $\mathcal Z'$ were the true marks. Let $\lambda$ be a limit in distribution of the joint empirical law of the pairs $(U_i,U_i')$.
+
+\begin{lemma}\label{lem:align}
+If both marginals of $\lambda$ equal $\xi_t$ almost surely, then almost surely there is a permutation $\varpi$ of the classes of $\V_t$
+with $\Pj u'=\varpi\,\Pj u$ for $\lambda$-almost all $(u,u')$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal D$ be the next centre $i_{J'}$ with its added star. By the chain rule and the choice of $J'$, the mutual information
+between $\mathcal D$ and $\mathcal Z$ given $\mathcal H_1$ is at most the mutual information between $\mathcal Z$ and all data divided by
+$M$, hence at most $2n^{1/4}\log q/M=o(1)$. So the predictive law of $\mathcal D$ given $(\mathcal H_1,\mathcal Z)$ differs by $o(1)$ in mean
+total variation from the one given $\mathcal H_1$ alone. Since $(\mathcal H_1,\mathcal Z')$ has the same law as $(\mathcal H_1,\mathcal Z)$, this
+is also true if $\mathcal Z'$ is inserted for $\mathcal Z$ in the first law. So the two predictive laws differ by $o(1)$.
+
+Compare the generating functions of the star on the event that the next centre is $i$. These events are disjoint for different $i$, so
+the sum over $i$ of the absolute differences is at most twice the total variation distance. Given the first posterior, the centre is
+$i$ with probability close to $\sum_a\omega_aU_{i,a}\big/(n\,\omega\cdot p)$. Use weights
+$x_{b,j,\bm l}=\eta_{b,j}\cdot\bigotimes_l(U_l,U_l')$ on the other members, with small non-negative arrays $\eta_{b,j}$. As in the proof of
+Lemma~\ref{lem:passes} the labels of the members may be replaced by their posterior vectors. In the limit we get, for
+$\lambda$-almost all $(u,u')$ and all $\eta$,
+\begin{equation}\label{eq:twoexp}
+  \sum_a\omega_au_a\,e^{-\gamma\,\eta\cdot\bm d_a}=\sum_a\omega_au'_a\,e^{-\gamma\,\eta\cdot\bm d'_a},
+\end{equation}
+where
+\begin{equation}\label{eq:dalign}
+  \bm d_a=\Big(c_b\int W_b(u_1,\dots,e_a\text{ in slot }j,\dots)\bigotimes_{l\ne j}(u_l,u'_l)\,
+      \prod_{l\ne j}\lambda(du_l,du'_l)\Big)_{b,j}
+\end{equation}
+and $\bm d'_a$ is the same with $W_b$ evaluated at the vectors $u'_l$. Equation \eqref{eq:twoexp} is a closed condition, and by
+Lemma~\ref{lem:hide} it also holds when $\mathcal H_1$ is produced from a network.
+
+Under both marginals $u=\J\Pj u$ for the partition $\V_t$. The components of $\bm d_a$ with all leaves in the first block are
+$c_b\bar W_b(e_A,\mathsf C,\dots,\mathsf C)$ for $a\in A$, lifted to labels, with $\mathsf C=\int(\Pj u)(\Pj u)\T d\xi_t$; as after
+\eqref{eq:dA}, they distinguish exactly the classes of $\V_t$. The same is true for $\bm d'_a$. Moreover, if $\bm d_a=\bm d'_{a'}$, then
+summing all leaf coordinates over the first block gives $\mathsf b_a=\mathsf b_{a'}$, hence $\omega_a=\omega_{a'}$; in particular
+$\omega$ is constant on classes. By the linear independence of exponentials, the two sides of \eqref{eq:twoexp} define the same measure on
+exponents. Since
+$\int u_a\,d\lambda=p_a>0$, there is a bijection $\varpi$ of classes such that $\bm d_a=\bm d'_{a'}$ for $a\in A$, $a'\in\varpi(A)$, and
+$(\Pj u')_{\varpi(A)}=(\Pj u)_A$.
+\end{proof}
+
+\begin{proposition}\label{prop:possible}
+Let $f$ have a non-zero mean on some class of $\V_t$, and let $t_n\to t$. There is an $\eps_0>0$ such that for $0<\eps\le\eps_0$
+\begin{align*}
+  \lim_n\,\sup_x\P_{t_n}(S_n(x)>\eps)&=1&&\text{if }\sqrt n(t_n-t)\to+\infty,\\
+  \liminf_n\,\sup_x\P_{t_n}(S_n(x)>\eps)&>0&&\text{if }\sqrt n(t_n-t)\text{ is bounded.}
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Let $\bar f_A$ be the class means of $f$ for $\V_t$, let $\mathsf C$ be as above, choose $d\in[0,1]^{|\V_t|}$ with
+$b_*=\min_\varpi|d\cdot\varpi(\mathsf C\bar f)|>0$, and let $\eps_0<b_*$. The estimator knows the model. From the network it
+produces $\mathcal H_1'$, which contains $z$, by Lemma~\ref{lem:hide}, samples $\mathcal Z'$ from the conditional law given $\mathcal H_1'$, and
+returns $x_i=d\cdot\Pj U_i'$. The marks $\mathcal Z$ are used in the analysis only. By \eqref{eq:lln} for the first posterior, with the weights
+$\Pj U_i'$,
+\[
+  \frac1n\sum_if(\sigma_i)\,\Pj U_i'=\frac1n\sum_i(f\cdot U_i)\,\Pj U_i'+o_{\P}(1).
+\]
+Suppose that the joint empirical law of $(U_i,U_i')$ has a limit whose marginals equal $\xi_t$. By Lemma~\ref{lem:align} the limit of the
+right side is $\varpi(\mathsf C\bar f)$ for some $\varpi$, and $S_n(x)$ has a limit of size at least $b_*$.
+
+If $\sqrt n(t_n-t)\to\infty$, Lemma~\ref{lem:sides} shows that both marginals converge to $\xi_t$, and the first claim follows. Next
+we claim that
+\[
+  \lim_{A\to\infty}\limsup_{n\to\infty}\P_{t+A/\sqrt n}\big(S_n(x)\le\eps\big)=0 .
+\]
+If not, there are $A_j\to\infty$ and $n_j\to\infty$ with $A_j/\sqrt{n_j}\to0$ along which the probability of failure is bounded below. But
+then $\sqrt{n_j}(t+A_j/\sqrt{n_j}-t)\to\infty$, and the first claim, which holds along subsequences, gives a contradiction. So for a
+fixed large $A$ the probability of success at $t+A/\sqrt n$ is at least $\frac12$ for large $n$. By Lemma~\ref{lem:transfer} it is bounded
+below at every $t_n$ with $\sqrt n(t_n-t)$ bounded. For each $n$ the independent randomness of the estimator can be fixed without
+decreasing the probability of success.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:recovery} and \ref{thm:window}]
+For Poisson networks, part (a) of Theorem~\ref{thm:recovery} was proved in Section~\ref{sec:learning}; parts (b) and (c) are
+Propositions~\ref{prop:impossible} and \ref{prop:possible} with $t_n=t$. Theorem~\ref{thm:window}(i) is Theorem~\ref{thm:rate}
+together with \eqref{eq:mutual}, and (ii) is contained in the two propositions. The transfer to simple networks is
+Lemma~\ref{lem:simple}.
+\end{proof}
+
+We record two consequences. First, for $a\ne a'$ and $f=\one_a/p_a-\one_{a'}/p_{a'}$ the number $S_n(x)$ is, up to $o_{\P}(1)$, the absolute
+difference of the mean scores of the vertices with label $a$ and with label $a'$. This $f$ has mean zero on every class that contains
+both or none of the two labels. So two labels can be told apart with probability tending to one if and only if they lie in different
+classes of $\V_{t-}$, that is, if and only if $t>T_{aa'}$ in \eqref{eq:Tpair}; and they can be told apart with probability bounded away
+from zero if and only if they lie in different classes of $\V_t$.
+
+Second, what is not visible at $t$ itself emerges continuously above $t$.
+
+\begin{corollary}\label{cor:continuous}
+Let $t>0$ and let $f$ have mean zero on every class of $\V_t$. Then
+\[
+  \lim_{s\downarrow t}\,\limsup_{n\to\infty}\,\sup_x\E_sS_n(x)=0 ,
+\]
+where $\E_s$ refers to the network of density $s$ and the suprema are over all scores, which may depend on the model and on $s$.
+\end{corollary}
+
+\begin{proof}
+Fix $s>t$, and for each $n$ let $x$ be a score for which the supremum is almost attained. As in the proof of
+Proposition~\ref{prop:impossible}, now at the density $s$, \eqref{eq:lln}, \eqref{eq:sandwich} and convexity give
+\[
+  S_n(x)\le\int|f\cdot u|\,\xi_s(du)+o_{\P}(1).
+\]
+As $S_n$ is bounded, the upper limit in the statement is at most this integral. When $s\downarrow t$ the integral tends to
+$\int|f\cdot u|\,\xi_t(du)=0$, because the canonical law is right-continuous (Proposition~\ref{prop:canonical}(i)). The bound
+passes to simple networks by Lemma~\ref{lem:simple}(iv).
+\end{proof}

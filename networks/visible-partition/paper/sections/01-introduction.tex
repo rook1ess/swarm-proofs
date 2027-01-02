@@ -1,0 +1,285 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+
+A large network is observed once. Its vertices belong to hidden groups, and the chance that several vertices are related depends on the groups to which they belong. The network is sparse: a vertex takes part in a bounded number of relations on average, so many vertices carry no information at all, and no method can classify all vertices
+correctly. Which groups can be recognised at all? How can they be found when not even their number is known? Why is a finer division impossible? And what happens at the critical densities, where the answer changes?
+
+For graphs these questions have been studied since the predictions of Decelle, Krzakala, Moore and Zdeborov\'a \cite{DKMZ11}, mostly for models in which all vertices have the same expected degree and nothing at all is visible below a single threshold. In general some groups are visible at every density, for instance because their degrees differ, and they are divided
+further, step by step, as the density increases. For hierarchies of communities and for small communities such successive transitions have been described in the physics literature \cite{PS24,LP26}, but a general description of the visible groups was not known. The behaviour at a critical density was known only for some models whose threshold is the Kesten--Stigum value, most of
+them symmetric; there nothing is recovered \cite{MNS15,MSS23,OpenAI3}. For the symmetric block model with at least three communities the optimal accuracy at every density, critical or not, was found independently by Q.~Gu \cite{Gu27}.
+
+We answer the four questions for all models with finitely many labels, finitely many types of relations among any numbers of vertices, and positive probabilities. We assume no symmetry, and nothing about the degrees or the signs of the interactions.
+
+In short, the answers are as follows. The visible groups are the classes of a partition of the labels, the coarsest one whose classes can be merged without changing the relative entropy per vertex of the network, a number for which there is a formula. One estimator, which knows nothing about the model, finds these groups, their sizes and the intensities of the relations between them, with an error of the optimal order
+$n^{-1/2}$. Outside finitely many critical densities, labels in the same group cannot be told apart even with a small probability; for graphs the whole network is then contiguous to one in which the labels of each group are merged. At a critical density a second partition, finer than or equal to the first, describes what can be recognised with positive probability. If it is strictly finer, the passage from one partition to the other takes place in a window of width $n^{-1/2}$. If the two are equal, as for
+two symmetric communities, nothing new can be recognised at the critical density itself, and the finer groups emerge continuously above it. For the symmetric block model with at least five communities, assortative or not, the critical density lies strictly below the Kesten--Stigum value, and at this density recovery succeeds with a probability that stays away from $0$ and
+from $1$.
+
+\subsection{The model and its quotients}\label{subsec:model}
+
+Labels $\sigma_1,\dots,\sigma_n$ are drawn independently from $[q]=\{1,\dots,q\}$ with a law $p$, $p_a>0$. There is a finite non-empty set $\Types$ of types of relations. A type $b$ has an arity $k_b\ge2$ and a symmetric table $B_b:[q]^{k_b}\to(0,\infty)$. Given the labels, every set $I$ of $k_b$ vertices is joined by a relation of type $b$ with probability
+\begin{equation}\label{eq:model}
+  t\,B_b(\sigma_I)\Big/\binom{n-1}{k_b-1},
+\end{equation}
+independently for all types and sets; here $n$ is so large that these numbers are at most one. The number $t>0$ is the \emph{density}, and $\theta=(p,(B_b)_{b\in\Types})$ is the \emph{model}. We observe the relations with their types, but not the labels. If there is one type and its arity is two, the network is a sparse graph with edge probabilities $tB_{\sigma_i\sigma_j}/(n-1)$, that is, a stochastic
+block model. The \emph{null model} is the network in which all tables are equal to one.
+
+A partition $\mathcal P$ of $[q]$ is \emph{equitable} if the labels of a class cannot be distinguished by mean values: for every $b$ and all classes $A_2,\dots,A_{k_b}$ the conditional expectation
+\[
+  \E\big[B_b(a,\sigma_2,\dots,\sigma_{k_b})\mid\sigma_2\in A_2,\dots,\sigma_{k_b}\in A_{k_b}\big]
+\]
+depends on the label $a$ only through its class. For graphs, partitions that are externally equitable in expectation, a weaker condition that leaves the edges inside a group free, were used in \cite{SLP23} to define hierarchies of communities. Given an equitable partition we can merge the labels of each class. The \emph{quotient} $\theta/\mathcal P$ is the model whose labels are the classes, with the probabilities $\bar p_A=\sum_{a\in A}p_a$ and the tables $\bar B_b(A_1,\dots,A_{k_b})=\E[B_b(\sigma_1,\dots,\sigma_{k_b})\mid\sigma_j\in A_j\text{ for all }j]$. The partition into
+single labels is equitable. There is a coarsest equitable partition $\mathcal P_0$; it has one class if and only if for every type all labels have the same expected degree. Two labels $a,a'$ are \emph{twins} if $B_b(a,a_2,\dots,a_{k_b})=B_b(a',a_2,\dots,a_{k_b})$ for all $b$ and all $a_2,\dots,a_{k_b}$, and $\Tw$ denotes the partition into classes of twins. We say that $\mathcal P$ is \emph{finer than or equal to} $\mathcal P'$, and
+write $\mathcal P\le\mathcal P'$, if every class of $\mathcal P$ is contained in a class of $\mathcal P'$.
+
+Whether the labels of a class can be merged without loss is decided by the relative entropy per vertex
+\[
+  F_\theta(t)=\lim_{n\to\infty}\frac1n\,D\big(\text{network of density }t\,\big\Vert\,\text{null model}\big).
+\]
+The limit exists, and it is given by a formula: $F_\theta(t)$ is the largest value of an explicit functional, the Bethe potential, on the set of solutions of the equation of belief propagation (Theorem~\ref{thm:limit}; for graphs see \eqref{eq:pairF}). The function $F_\theta$ is convex, and $F_{\theta/\mathcal P}\le F_\theta$ for every equitable $\mathcal P$.
+
+\needlines{9}
+\subsection{The visible partitions}
+
+\begin{theorem}\label{thm:partition}
+Let $\theta$ be a model.
+\begin{enumerate}
+\item For every $t>0$ there is a coarsest partition among the equitable partitions $\mathcal P$ with $F_{\theta/\mathcal P}(t)=F_\theta(t)$. We call it $\V_{t-}$. Among those for which the right derivatives $F'_{\theta/\mathcal P}(t+)$ and $F'_\theta(t+)$ agree as well there is also a coarsest one, which we call $\V_t$.
+\item The partitions become finer as the density increases: for $0<s<t$
+\begin{equation}\label{eq:chainV}
+  \V_t\le\V_{t-}\le\V_s\le\V_{s-},
+\end{equation}
+and $\V_{t-}=\V_s$ if $s<t$ is close to $t$. For small $t$ both partitions equal $\mathcal P_0$, and for large $t$ both equal $\Tw$. So they change at most $|\Tw|-|\mathcal P_0|$ times, where $|\mathcal P|$ is the number of classes of $\mathcal P$.
+\end{enumerate}
+\end{theorem}
+
+A density $t$ is called a \emph{splitting density} if $\V_s$ is not constant for $s$ near $t$. As we shall see now, $\V_{t-}$ consists of the groups that are visible with high probability, and $\V_t$ of those that are visible with positive probability.
+
+\begin{example}\label{ex:four}
+Let $q=4$, write the labels as pairs of signs $(x_1,x_2)$ with equal probabilities, and let $B=(1+\frac12x_1y_1)(1+\frac14x_2y_2)$. All vertices have the same expected degree $t$. By Proposition~\ref{prop:doubling} there are two splitting densities, $4$ and $16$; see Figure~\ref{fig:four}. At density $10$ one can find two communities with relative
+intensities $\frac32$ and $\frac12$. That each of them is a union of two cannot be seen: by Theorem~\ref{thm:contig} no test distinguishes the network from one with two communities with error probabilities tending to zero.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\newcommand{\cell}[5]{\fill[ink!#5!white] (#1,#2) rectangle ++(#3,#3); \node[text=\ifnum#5>45 white\else black\fi] at ($(#1,#2)+(0.5*#3,0.5*#3)$) {$#4$};}
+\draw[-{Latex[length=2.4mm]},thick] (-0.2,0)--(14.0,0) node[right,font=\small]{$t$};
+\foreach \x/\l in {4.2/4,8.9/16}{\draw[thick] (\x,.13)--(\x,-.13) node[below,font=\small]{$\l$};}
+\node[font=\small] at (2.0,-.42){one class};
+\node[font=\small] at (6.55,-.42){two classes};
+\node[font=\small] at (11.4,-.42){four classes};
+\begin{scope}[shift={(0.3,.5)}]\cell{0}{0}{3.4}{1}{36}\end{scope}
+\begin{scope}[shift={(4.85,.5)}]
+ \cell{0}{1.7}{1.7}{1.5}{58}\cell{1.7}{1.7}{1.7}{0.5}{15}\cell{0}{0}{1.7}{0.5}{15}\cell{1.7}{0}{1.7}{1.5}{58}
+ \draw[white,line width=.8pt](1.7,0)--(1.7,3.4)(0,1.7)--(3.4,1.7);\end{scope}
+\begin{scope}[shift={(9.7,.5)}]
+ \foreach \r/\a/\b/\c/\d in {0/1.875/1.125/0.625/0.375, 1/1.125/1.875/0.375/0.625, 2/0.625/0.375/1.875/1.125, 3/0.375/0.625/1.125/1.875}{
+  \foreach \v [count=\k from 0] in {\a,\b,\c,\d}{
+   \pgfmathsetmacro{\sh}{int(4+38*\v)}
+   \fill[ink!\sh!white] ({.85*\k},{2.55-.85*\r}) rectangle ++(.85,.85);
+   \pgfmathparse{\sh>52?1:0}
+   \ifnum\pgfmathresult=1 \node[text=white] at ({.85*\k+.425},{2.975-.85*\r}){$\v$};\else \node at ({.85*\k+.425},{2.975-.85*\r}){$\v$};\fi}}
+ \foreach \z in {.85,1.7,2.55}{\draw[white,line width=.6pt](\z,0)--(\z,3.4)(0,\z)--(3.4,\z);}
+\end{scope}
+\end{tikzpicture}
+\caption{The visible quotient of the model in Example~\ref{ex:four}. The squares show the relative intensities of edges between the visible classes, which an estimator finds from one network without knowing the model. The coarser description is valid at the splitting densities $4$ and $16$ themselves.}
+\label{fig:four}
+\end{figure}
+
+\begin{example}\label{ex:triples}
+Relations among three vertices can hide their information from every pair of members. Take $q=4$ equally likely labels, the functions $f=(-1,1,0,0)$ and $g=(-1,-1,1,1)$ on them, and one type of triples with the table
+$2+\frac12[f(x)g(y)g(z)+g(x)f(y)g(z)+g(x)g(y)f(z)]$. The mean over one of the arguments is constant. So the label of one partner of a vertex says nothing about the vertex, and there is no Kesten--Stigum threshold. Nevertheless the classes $\{1\},\{2\},\{3,4\}$ become visible, all at the same density: these are the classes of twins, and every equitable partition that does
+not separate them has a constant quotient.
+\end{example}
+
+\subsection{Recovery, learning, and the critical window}
+
+A \emph{score} is a function of the network, possibly randomised, with values in $[-1,1]^n$. For a function $f$ on the labels with $\sum_ap_af(a)=0$ we measure the success of a score by
+\[
+  S_n(x)=\Big|\frac1n\sum_{i=1}^nx_i\,f(\sigma_i)\Big| .
+\]
+For instance, $f=\one_a/p_a-\one_{a'}/p_{a'}$ compares the mean scores of the vertices with labels $a$ and $a'$. The mean of $f$ on a class $A$ is $\bar p_A^{-1}\sum_{a\in A}p_af(a)$.
+
+\begin{theorem}[Recovery]\label{thm:recovery}
+Let $\theta$ be a model and $t>0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $f$ has a non-zero mean on some class of $\V_{t-}$, there are scores with $\P(S_n(x)>\eps)\to1$ for some $\eps>0$.
+\item If $f$ has mean zero on all classes of $\V_{t-}$, but not on all classes of $\V_t$, then for all small $\eps>0$
+\[
+  0<\liminf_n\,\sup_x\P(S_n(x)>\eps)\le\limsup_n\,\sup_x\P(S_n(x)>\eps)<1 .
+\]
+\item If $f$ has mean zero on all classes of $\V_t$, then $\sup_x\E S_n(x)\to0$.
+\end{enumerate}
+The suprema are over all scores, which may depend on the model.
+\end{theorem}
+
+So two labels can be told apart with probability tending to one if and only if they lie in different classes of $\V_{t-}$. Every pair of labels has its own threshold, and so has every direction $f$. We call the quotient $\theta/\V_{t-}$ the \emph{visible quotient}. It can be learned from one network.
+
+\begin{theorem}[Learning]\label{thm:learning}
+There is a sequence of deterministic maps, depending only on $n$, that assign to every network on $n$ vertices a number $\hat m$, a probability vector $\hat p$ on $[\hat m]$, tables $\hat D_b$ on $[\hat m]^{k_b}$ and vectors $V_1,\dots,V_n$ in the simplex $\Delta_{\hat m}$, such that the following holds for every model and every density $t>0$.
+\begin{enumerate}
+\item The number $\hat m$ equals the number of classes of $\V_{t-}$ with probability tending to one, and, after a permutation of the classes,
+\[
+  \max_A|\hat p_A-\bar p_A|+\max_{b,\bm A}\big|\hat D_b(\bm A)-t\bar B_b(\bm A)\big|=O_{\P}(n^{-1/2}).
+\]
+This rate cannot be improved: for every sequence of estimators and every $\theta$, the error is $o_{\P}(n^{-1/2})$ for at most countably many densities $t$.
+\item There is a law $\nu$ on the simplex such that, for the same permutation as in \textup{(i)}, every class $A$, every label $a\in A$ and every continuous $g$
+\[
+  \frac1n\sum_{i=1}^n\one_{\{\sigma_i=a\}}\,g(V_i)\longrightarrow\frac{p_a}{\bar p_A}\int v_A\,g(v)\,\nu(dv)\qquad\text{in probability.}
+\]
+\end{enumerate}
+\end{theorem}
+
+Here the number of labels, their probabilities, the tables and the density are all unknown. Part (ii) says that $V_i$ behaves like the vector of the posterior probabilities of the classes for the vertex $i$. Rounding the $V_i$ classifies vertices with an accuracy that is optimal, even among estimators that know the model, for all but countably many densities
+(Theorem~\ref{thm:accuracy}). What cannot be estimated is the number of labels: at every given density, every model has refinements with more labels, no two of them twins, whose networks are contiguous to those of the model (Proposition~\ref{prop:refine}).
+
+The last general theorem compares finite networks with their limit, also near a critical density. Let $h_\theta=\sum_bk_b^{-1}\E\Lambda(B_b(\sigma_1,\dots,\sigma_{k_b}))$ with $\Lambda(x)=x\log x-x+1$.
+
+\begin{theorem}[Finite networks and the critical window]\label{thm:window}
+\begin{enumerate}
+\item Uniformly for $t$ in compact sets,
+\[
+  \frac1nD(\text{network}\,\Vert\,\text{null model})=F_\theta(t)+O(n^{-1/2}),\qquad
+  \frac1nI(\sigma;\text{network})=t\,h_\theta-F_\theta(t)+O(n^{-1/2}).
+\]
+\item Let $f$ be as in Theorem~\ref{thm:recovery}\textup{(b)} at the density $t$, let $t_n\to t$ and $b_n=\sqrt n\,(t_n-t)$. For small $\eps>0$ the optimal probability $\sup_x\P_{t_n}(S_n(x)>\eps)$ tends to $0$ if $b_n\to-\infty$ and to $1$ if $b_n\to+\infty$. It stays away from $0$ and $1$ if $b_n$ is bounded.
+\end{enumerate}
+\end{theorem}
+
+At a splitting density $t$ three partitions meet. Let $\V_{t+}$ be the common value of $\V_s$ for $s>t$ close to $t$; then $\V_{t+}\le\V_t\le\V_{t-}$ by \eqref{eq:chainV}. The outer two describe what is visible just above and just below $t$, and $\V_t$ decides what happens at $t$ itself. Part (ii) of the theorem applies only if $\V_t\ne\V_{t-}$. What is not visible at $t$ itself emerges continuously above $t$; see Corollary~\ref{cor:continuous}. The recovery threshold of the symmetric
+block model (\S\ref{subsec:sbm}) shows both extreme cases. For at most three communities $\V_t=\V_{t-}$ there: nothing is recovered at the threshold, and the communities emerge continuously above it. For at least five communities $\V_t=\V_{t+}$: at the threshold itself the communities are recovered with a probability that stays away from $0$ and from $1$.
+
+\subsection{The symmetric block model}\label{subsec:sbm}
+
+Consider a graph with $q$ equally likely communities, mean degree $d$, and edge probabilities
+\begin{equation}\label{eq:sbm}
+  \frac d{n-1}\Big(1+\lambda\big(q\one_{\{\sigma_i=\sigma_j\}}-1\big)\Big),\qquad-\frac1{q-1}<\lambda<1,\quad\lambda\ne0 .
+\end{equation}
+For $\lambda>0$ the communities are assortative. Let $A_n$ be the largest fraction of vertices, over all permutations of the names, that a labelling classifies correctly; the trivial value is $\frac1q$. \emph{Weak recovery} means $A_n\ge\frac1q+\eta$ with a fixed $\eta>0$. Efficient algorithms achieve this if $d\lambda^2>1$, above the Kesten--Stigum
+threshold \cite{Mas14,MNS18,BLM18,AS18}. Decelle, Krzakala, Moore and Zdeborov\'a \cite{DKMZ11} predicted that for many communities it is possible at lower degrees; in \cite[Conjecture~1.2]{MSS23} this is stated for $q\ge5$ and some $\lambda$.
+
+\needlines{14}
+\begin{theorem}\label{thm:sbm}
+For every $q\ge2$ and $\lambda$ as above there is a number $d_*=d_*(q,\lambda)\in(0,\lambda^{-2}]$ such that weak recovery succeeds with probability tending to one if $d>d_*$, and $A_n\to\frac1q$ in probability for every estimator if $d<d_*$. It is the infimum of all $d$ for which the equation of belief propagation has a non-trivial solution with non-negative Bethe potential.
+Moreover:
+\begin{enumerate}
+\item If $q\ge5$, then $d_*<\lambda^{-2}$ for every $\lambda$, and at $d=d_*$ the optimal probability of $A_n\ge\frac1q+\eta$ is bounded away from $0$ and from $1$ for all small $\eta>0$.
+\item If $q\le3$, or if $q=4$ and $\lambda>0$, then $d_*=\lambda^{-2}$, and $A_n\to\frac1q$ in probability for every estimator also at $d=d_*$. If $q=4$ and $\lambda<0$, the same is true for small $|\lambda|$, whereas $d_*<\lambda^{-2}$ for some $\lambda$; see Table~\ref{tab:sbm}.
+\item We have $d_*\ge1/|\lambda|$. As $\lambda\to0$ from either side, $\lambda^2d_*(q,\lambda)\to\tau_q$, where $\tau_q$ is given by a maximisation over one real variable, and $0<\tau_q<1$ for $q\ge5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+communities & threshold & at $d=d_*$ & source\\
+\midrule
+$q=2$ & $d_*=\lambda^{-2}$ & nothing recovered & \cite{MNS15,Mas14,MNS18}\\
+$q=3$ & $d_*=\lambda^{-2}$ & nothing recovered & \cite{OpenAI3}; large $d$: \cite{MSS23}\\
+$q=4$, $\lambda>0$ & $d_*=\lambda^{-2}$ & nothing recovered & \cite{OpenAI4}; large $d$: \cite{MSS23}\\
+$q=4$, $\lambda<0$ & $d_*=\lambda^{-2}$ if $\lambda^{-2}\ge d_0$ & nothing recovered & \cite{MSS23}\\
+ & $d_*<\lambda^{-2}$ for some $\lambda$ & probability in $(0,1)$ & \cite{AS18}; Theorem~\ref{thm:recovery}\\
+$q\ge5$ & $d_*<\lambda^{-2}$ for all $\lambda$ & probability in $(0,1)$ & Theorem~\ref{thm:sbm}; see also \cite{Gu27}\\
+\bottomrule
+\end{tabular}
+\caption{Weak recovery in the symmetric block model. For $q=3$ see \cite[Corollary~1.2]{OpenAI3}. For $q=4$, $\lambda>0$ the cited theorem concerns reconstruction on trees, and the passage to networks is \cite[Theorem~2.1]{MSS23} or Proposition~\ref{prop:trees}. For $q=3,4$ and $\lambda>0$ see also \cite{Shm26}. The manuscripts \cite{OpenAI3,OpenAI4,Shm26} have not been refereed; for large $d$ they are not needed.}
+\label{tab:sbm}
+\end{table}
+
+Numerically $\tau_5\approx0.982$, $\tau_{10}\approx0.781$, $\tau_{20}\approx0.537$ and $\tau_{100}\approx0.175$. The analogous theorem holds for communities of equal size (Theorem~\ref{thm:balanced}).
+
+For $\lambda<0$ the recovery threshold had been determined in \cite[Theorem~1.3]{COKPZ18}, by a formula that can be written as a maximum over fixed points. For $\lambda>0$ the description of $d_*$ by fixed points was found independently in \cite{Eri26}, without the critical density. Recovery below the Kesten--Stigum threshold was known for $q\ge11$ and all $\lambda<0$, and for some
+parameters with $5\le q\le10$, $\lambda<0$ and with $q\ge11$, $\lambda>0$ \cite{AS18,BMNN16}; a recent manuscript treats $q\ge5$, $\lambda>0$ and sufficiently large degrees \cite{ITC26}. Statement (i) confirms the prediction for all $q\ge5$ and every $\lambda$. The inequality $d_*<\lambda^{-2}$ was proved independently by Q.~Gu \cite{Gu27}, also for both signs of $\lambda$, together with the fact that the limit of the optimal expected accuracy at $d=d_*$ exceeds $\frac1q$.
+The bound $d_*\ge1/|\lambda|$ in (iii) is not new and not the best one known; see \S\ref{subsec:trees}.
+
+For $q\ge5$ and $\lambda>0$ Theorem~\ref{thm:sbm}, except for the variational characterisation of $\tau_q$, has been verified in the proof assistant Lean~4. So have the main parts of Theorems~\ref{thm:partition}, \ref{thm:recovery}--\ref{thm:window} and \ref{thm:contig}
+for graphs with one type of edge; see Remark~\ref{rem:lean} for the exact scope.
+
+\subsection{What is new in the proofs}\label{subsec:ideas}
+
+The starting point is standard. The vector of posterior probabilities of the labels of a typical vertex has a law $\mu$ on the simplex; in the limit it is a fixed point of belief propagation, and $F$ is the maximum of the Bethe potential over fixed points. The difficulties begin when there are several maximisers, as is the case at a splitting density of the kind in
+Theorem~\ref{thm:recovery}(b), or when one asks how far a finite network is from its limit.
+
+\step{Laws that are not ordered.} Fixed points are usually compared in the order of experiments: $\mu$ is below $\nu$ if an observation of the first kind is a randomised function of one of the second kind. Ordered fixed points are easy to separate, because the energy is strictly convex between them. But the laws of finite networks at a critical density and the limiting laws
+are in general not ordered. First-order conditions give only an inequality between the values of certain convex functionals. Section~\ref{sec:paths} shows that this is enough. The difference $\eta$ of two such laws with equal energy and equal potential satisfies
+\[
+  \iint\Lambda(u\T Mv)\,\eta(du)\,\eta(dv)=0
+\]
+for every matrix $M$ that describes a path of the recursion. Long products of positive matrices are nearly of rank one, so that each identity alone is weak. We apply it to a path followed by its reversal. Then $M=NDN\T$ with a positive diagonal matrix $D$, the quadratic part of the identity becomes a sum of squares, and a power of the small distance from rank one is gained. This gain beats the growth of the number of paths, which
+is controlled by a stability property of laws that are limits of finite networks. For the symmetric block model Q.~Gu \cite{Gu27} independently found another way to separate two maximisers that are not ordered. It does not even need an inequality between the functionals; it compares the network with one that consists of two populations, and it uses that for pairs the energy is a quadratic form and that
+the fixed points of this model have a large support. The argument with palindromes needs neither property and applies to all tables and arities; see the end of \S\ref{subsec:equal}.
+
+\step{The error $n^{-1/2}$.} Two consequences of this separation are used in Section~\ref{sec:finite} to compare the divergence of a finite network with $F$. At the point where a suitably penalised difference is largest, the two laws are shown to be close, and then the penalty cannot be balanced. The comparison allows the smoothing width to vary, because a fixed width would lose a power of $n$. The
+exponent $\frac12$ is essential: $n^{-1/2}$ is also the scale on which the network law changes with the density. So a network at a critical density can be compared with networks slightly to the left and slightly to the right, which resemble the limits from the left and from the right. This gives all statements about critical densities.
+
+\step{The smallest maximiser.} Why does the visible partition depend on the given density only? We show that among all maximisers there is a smallest one in the order of experiments, and that it is the limit of the laws at lower densities (Theorem~\ref{thm:least}). The proof couples copies of the network along a half-line and uses a given maximiser as its boundary condition.
+
+\step{Counting classes by prediction.} To learn the quotient we hide a few relations and predict them from the rest. For a given vertex the prediction is a mixture over its unknown label, and labels in the same class contribute the same component. So the number of visible classes is the number of components of this mixture. A model with fewer components is rejected, and one with more is never
+needed (Section~\ref{sec:learning}).
+
+\subsection{Further results}
+
+The symmetric block model is a special case of models with relations of several arities. For each $r$ in a finite set of arities let sets of $r$ vertices be joined with probability $t\,d_r\big(1+\lambda_r(q^{r-1}\one_{\{\text{all labels agree}\}}-1)\big)/\binom{n-1}{r-1}$, where $d_r>0$, $-1/(q^{r-1}-1)<\lambda_r<1$ and the signs of the $\lambda_r$ may differ, and let $D_{\rm KS}=\sum_r(r-1)d_r\lambda_r^2>0$.
+
+\begin{theorem}\label{thm:higher}
+\begin{enumerate}
+\item There is a number $t_*$ with $\big(\sum_r(r-1)d_r|\lambda_r|\big)^{-1}\le t_*\le1/D_{\rm KS}$ such that weak recovery succeeds with probability tending to one if $t>t_*$, and $A_n\to\frac1q$ in probability for every estimator if $t<t_*$. If $t_*<1/D_{\rm KS}$, then at $t=t_*$ the optimal probability of weak recovery is bounded away from $0$ and $1$. We have $t_*<1/D_{\rm KS}$ if $q\ge5$, and also if $q=4$ and $\lambda_r\ne0$ for some $r\ge3$.
+\item Let $r$ be the only arity, $d_r=1$ and $\lambda_r=\lambda$. As $\lambda\to0$, $\lambda^2t_*$ converges to a number $\tau_{q,r}\le\frac1{r-1}$, which is given by a maximisation over one real variable. Equality $\tau_{q,r}=\frac1{r-1}$ holds if and only if $r=2$ and $q\le4$, or $r=3$ and $q\le3$, or $4\le r\le6$ and $q=2$. For fixed $q$ and $r\to\infty$
+\[
+  \tau_{q,r}\sim\frac{2r\log q}{q^{r-1}-1}.
+\]
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:recovery} concerns labels. Could the network show in some other way that the visible classes are divided further? For graphs it can do so only at a splitting density, and only if the division is visible immediately above it, that is, if it is a division into classes of $\V_{t+}$.
+
+\begin{theorem}\label{thm:contig}
+Let all relations be pairs and let $t>0$. Let $\mathbf P_n$ be the law of the network of density $t$ for the model $\theta$, without labels, and $\mathbf Q_n$ the corresponding law for the quotient $\theta/\V_{t+}$. Then $D(\mathbf P_n\,\Vert\,\mathbf Q_n)=O(1)$, and the two sequences are mutually contiguous: if the probabilities of a sequence of events tend to zero under one of them, they do so under the other.
+\end{theorem}
+
+If $t$ is not a splitting density, then $\V_{t+}=\V_{t-}$ and $\mathbf Q_n$ belongs to the visible quotient. So at such a density no test distinguishes the network from that of its visible quotient with error probabilities tending to zero, and every parameter that can be estimated consistently in all models is a function of the visible quotient. At a splitting density one cannot in general replace $\V_{t+}$ by $\V_{t-}$, as the
+example in \S\ref{subsec:cycles} shows. If nothing is visible and the quotient is the homogeneous graph, contiguity is a theorem of Mossel, Sly and Sohn \cite{MSS25}. The new case is that in which some groups are visible and others are not. The proof exchanges edges for observations at vertices that carry exactly the same messages.
+
+\subsection{Related work}\label{subsec:related}
+
+\step{Block models.} Stochastic block models were introduced in \cite{HLL83}. The sparse regime became a mathematical subject with the predictions of \cite{DKMZ11}; Abbe \cite{Abb18} surveys the development. For two communities the threshold was determined in \cite{MNS15,Mas14,MNS18}. For general models efficient recovery above the Kesten--Stigum threshold is due to
+\cite{BLM18,AS18}. Recovery below it by inefficient methods was shown in \cite{NN14} for two communities of unequal size and in \cite{AS18,BMNN16} for communities of equal size. The survey \cite{Abb18} lists the exact information-theoretic threshold for more than two communities and the learning of general sparse models among the open problems, and Le and Levina \cite{LL22} ask for the exact condition under which the number of communities can be
+estimated. Theorems~\ref{thm:partition}--\ref{thm:learning} answer these questions when all probabilities are positive, without regard to computing time. In particular the estimator $\hat m$ returns the number of communities, with probability tending to one, if and only if $\V_{t-}$ separates all labels. For graphs one cannot do better outside splitting densities: by
+Theorem~\ref{thm:contig}, an estimator that is consistent for the visible quotient returns the number of visible classes also for the model itself.
+
+Models with several thresholds were studied in physics. Schaub, Li and Peel \cite{SLP23} define hierarchies of communities by nested partitions that are externally equitable in expectation. Kawamoto and Kabashima \cite{KK17} derive the detectability threshold of general modular patterns from the linear stability of belief propagation. Peel and Schaub \cite{PS24} and Li and Peel \cite{LP26} use the further eigenvalues of the matrix of mean degrees to predict when the
+levels of a hierarchy, or the members of a group of small communities, can be told apart. These thresholds are of Kesten--Stigum type and concern efficient algorithms. Above them the corresponding differences between labels are visible in the sense of Theorem~\ref{thm:recovery}, by Proposition~\ref{prop:KSgeneral}. They may be visible earlier, because $\V_{t-}$ describes what is possible without regard to computing time.
+
+\step{Formulas for the mutual information.} For disassortative models and a class of random factor graphs Coja-Oghlan, Krzakala, Perkins and Zdeborov\'a \cite{COKPZ18} proved the variational formula by interpolation and determined the recovery threshold; contiguity below it is due to \cite{COEJ18}; see also \cite{COHK21,PP22}. The assortative case resisted this method. An approach by reduction to trees was
+developed in \cite{ACGP21}. It led to the formula for two equal communities \cite{YP24} and, where the fixed point is unique, for $q$ communities \cite{GuP23a}. Dominguez and Mourrat \cite{DM24,DM26} studied the problem with Hamilton--Jacobi equations. Mossel, Sly and Sohn \cite{MSS25} showed that weak recovery, testing and the mutual information have the same threshold, away from the critical point, in a large class of models in which nothing is visible below it. For large degrees the formulas become finite-dimensional \cite{DAM17,LM19,RMV19}, and the phase diagram was
+described in \cite{LKZ17,RTSZ19}. Our proof of the lower bound uses spatial coupling, which was developed in coding theory \cite{KRU11} and turned into a proof technique in \cite{GMU16}. The idea of adding a small amount of information at the vertices goes back at least to \cite{Mon08}.
+
+\step{Reconstruction on trees.} The Kesten--Stigum bound \cite{KS66} is sharp for reconstruction on trees with two symmetric states \cite{BRZ95,EKPS00}. For more states see \cite{MM06,Sly11,MSS23,GuP23a,GuP23c}. For $q\ge5$ states it is not sharp \cite{Sly11}; for Galton--Watson trees and both signs of $\lambda$ this is \cite[Theorem~1.13]{MSS23}. Recovery in the network requires reconstruction on the tree, but in general more than that; so this supports Theorem~\ref{thm:sbm}(i) but does not imply it. Recently the bound was shown to be
+sharp for the symmetric channel with three states \cite{OpenAI3} and for the ferromagnetic channel with four states \cite{OpenAI4}, for all Poisson trees and including the critical case; see also \cite{OpenAIcap}, and \cite{Shm26} for the ferromagnetic channels with three and four states on all Galton--Watson trees whose offspring has a finite mean. We use these theorems for the entries of Table~\ref{tab:sbm} with $q=3$ and $q=4$; they are recent manuscripts that have not yet been refereed, but for large degrees the entries follow from \cite{MSS23}.
+
+\step{Hypergraphs.} The Kesten--Stigum threshold for hypergraphs appears in \cite{ACKZ15}, and efficient algorithms above it in \cite{PZ21,SZ24}, for several arities in \cite{FSZ26}. For two communities Y.~Gu and Polyanskiy \cite{GuP23b}, Y.~Gu and Pandey \cite{GP24} and Y.~Gu \cite{Gu26} studied when it is sharp. Theorem~\ref{thm:higher}(ii) determines the order of the threshold for many vertices, where the bounds
+of \cite{GP24} for $q=2$ differed by a factor of order $r$.
+
+\step{Independent work.} Several recent manuscripts overlap with parts of this paper. We claim no priority for the statements that they contain.
+
+Erichsen \cite{Eri26} proves the formula for the mutual information, that is Theorem~\ref{thm:limit}, for one type of relations of any arity, with an arbitrary label law, a table that need not be symmetric and may contain zeros, and additional observations at the vertices. That paper also contains the sign of the mixed
+differences (Lemma~\ref{lem:mixed}), the monotonicity of the potential along ordered iterations (Lemma~\ref{lem:ascent}), the one-sided bounds that follow from it, the maximiser that is largest for all probes (the first statement of Proposition~\ref{prop:canonical}), and for symmetric models the equivalence of uniqueness and differentiability. Together with \cite{MSS25} it identifies
+the threshold $d_*$ of the symmetric block model; the critical density is left open. We keep our own proof of the formula, because its construction is needed again for Theorem~\ref{thm:least}; for relations among more than two vertices we learned the short route through Lemmas~\ref{lem:mixed} and \ref{lem:ascent} from \cite{Eri26}.
+
+Q.~Gu \cite{Gu27} starts from this formula and studies the symmetric block model with $q\ge3$ communities. The main theorem gives the limit of the optimal expected accuracy at every density. If several fixed points maximise the Bethe potential, one of them is selected by a Gaussian process, and the limit is the mean accuracy of the selected law. Where the maximiser is unique, this agrees with Theorem~\ref{thm:accuracy}. For $q\ge5$ and both signs of $\lambda$ the paper also proves
+$0<d_*<\lambda^{-2}$, and then the limit exceeds $\frac1q$ at $d=d_*$. This is Theorem~\ref{thm:sbm}(i), with the expected accuracy in place of the probability of success. The limit is more precise than our statements about the critical density, which give only bounds. The paper also contains, for this model, the first estimate of Theorem~\ref{thm:window}(i), a limit formula for the mean of the logarithm of
+the likelihood ratio in the window $t+b/\sqrt n$, and the separation of maximisers mentioned in \S\ref{subsec:ideas}. It does not treat models without symmetry, relations among more than two vertices, estimators that do not know the model, or contiguity. The two papers were written independently; \cite{Gu27} was made public first.
+
+The Information Theory Collaboration \cite{ITC26} proves that for $q\ge5$ and $\lambda>0$ weak recovery is possible below the Kesten--Stigum threshold if the degree is sufficiently large, with explicit values of $\lambda^2d$, and with explicit degrees for $q=9,10$. It gives corresponding results for hypergraphs with $q\ge4$ and $r=3$ and with $q\ge3$ and $4\le r\le6$; the case $q=r=3$ is left open. The
+manuscript also shows that nothing can be recovered if $(r-1)\lambda d\le1$. This is also contained in Proposition~\ref{prop:trees}(ii); for graphs there are earlier sources, see the remarks after that proposition.
+
+\subsection{Organisation and conventions}
+
+Section~\ref{sec:formula} defines the potential, the limit formula and the canonical law. Sections~\ref{sec:ordered} and \ref{sec:paths} compare laws that are ordered and laws that are not. Section~\ref{sec:partitions} proves Theorem~\ref{thm:partition}, and Section~\ref{sec:finite} the error bound $O(n^{-1/2})$. Theorem~\ref{thm:learning} is proved in Sections~\ref{sec:learning}
+and \ref{sec:rootn}, Theorems~\ref{thm:recovery} and \ref{thm:window} in Sections~\ref{sec:learning} and \ref{sec:critical}. Section~\ref{sec:limits} discusses accuracy, the Kesten--Stigum bound for general graphs, examples and refinements. Symmetric models are treated in Section~\ref{sec:symmetric}, their limit for large degrees in Section~\ref{sec:dense}, and Theorem~\ref{thm:contig} in Section~\ref{sec:contiguity}. The
+appendices contain the proof of the limit formula, the passage from multigraphs to simple networks, a finite recursion that computes $F$ and the thresholds with explicit error bounds, a computer-assisted inequality that is used only for $q=r=3$, and the estimate of correlations inside classes that is used in Section~\ref{sec:contiguity}.
+
+Logarithms are natural, $D(\cdot\Vert\cdot)$ is the relative entropy, also called divergence, and $I$ the mutual information. For a vector $|v|=\sum_i|v_i|$, and $|v|_2$ is the Euclidean norm. $C$ and $c$ denote positive constants that may change from line to line. Unless stated otherwise they depend only on the model and on bounds for the density.

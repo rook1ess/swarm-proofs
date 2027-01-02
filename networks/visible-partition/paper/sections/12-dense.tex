@@ -1,0 +1,235 @@
+\section{Large degrees}\label{sec:dense}
+
+When the degrees are large and the relations weak, the messages become Gaussian and the threshold is given by a maximisation over one real variable. This leads to an explicit classification of the models whose
+threshold equals the Kesten--Stigum value. We consider a single arity $r\ge2$ and $q\ge2$ communities, write $d$ for the density and $F_\lambda(d)$, $d_*(q,r,\lambda)$ for the function $F$ and the threshold $t_*$ of the model \eqref{eq:samecolour} with $d_r=1$, $\lambda_r=\lambda$.
+We let $\lambda\to0$ from either side; the number $n$ of vertices has tended to infinity before.
+
+\subsection{The Gaussian limit}
+
+For $0\le x\le1$ let
+\begin{equation}\label{eq:Pr}
+  P_r(x)=\frac{(1+(q-1)x)^r+(q-1)(1-x)^r}q-1,\qquad\rho=\rho_\tau(x)=\frac{\tau\,P_r'(x)}{r(q-1)} .
+\end{equation}
+Let $g=(g_1,\dots,g_q)$ be a centred Gaussian vector with $\E g_ag_b=\rho(q\one_{\{a=b\}}-1)$, and
+\begin{equation}\label{eq:psiG}
+  \psi_G(\rho)=\E\Lambda\Big(\frac1q\sum_ae^{g_a-(q-1)\rho/2}\Big),\qquad
+  \mathcal F(\tau)=\max_{0\le x\le1}\Big[\psi_G(\rho)-\frac\tau{2r}\big(xP_r'(x)-P_r(x)\big)\Big] .
+\end{equation}
+So $\psi_G$ is the divergence of a Gaussian observation of the label with signal strength $\rho$. Put $\tau_{q,r}=\inf\{\tau>0:\mathcal F(\tau)>0\}$. For $r=2$ we have $P_2(x)=(q-1)x^2$ and $\rho=\tau x$, and the bracket is
+$\psi_G(\tau x)-\frac{q-1}4\tau x^2$. In this case \eqref{eq:psiG} is, for symmetric overlaps, the formula of \cite{LM19} for the corresponding Gaussian model; for block models whose degrees tend to infinity slowly with $n$ such a formula was proved in \cite{RMV19}. That $\tau_{q,2}<1$ for $q\ge5$ was predicted by an analysis of the same function in \cite{LKZ17}. For $r\ge3$ compare the formulas for spiked tensors in \cite{LMLKZ17}.
+
+\begin{theorem}\label{thm:dense}
+For bounded $\tau$ we have $|F_\lambda(\tau/\lambda^2)-\mathcal F(\tau)|\le C|\lambda|$ as $\lambda\to0$, where $C$ depends on $q$, $r$ and the bound for $\tau$, and
+\begin{equation}\label{eq:denselimit}
+  \lim_{\lambda\to0}\lambda^2\,d_*(q,r,\lambda)=\tau_{q,r}\in\Big(0,\frac1{r-1}\Big].
+\end{equation}
+If $\tau_{q,r}<1/(r-1)$, the difference is $O(|\lambda|)$. For $r=2$ and $q\ge5$ the curve \eqref{eq:curve} satisfies
+\[
+  a_*(b)=b+q\sqrt{\tau_{q,2}\,b}+O(1)\qquad(b\to\infty).
+\]
+\end{theorem}
+
+Since $t_{\rm KS}=1/((r-1)\lambda^2)$, the number $(r-1)\tau_{q,r}$ is the limiting ratio of the threshold and the Kesten--Stigum value. Table~\ref{tab:tau} and Figure~\ref{fig:thresholds} show numerical values.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{r@{\hspace{2em}}ccccc}
+\toprule
+$q$ & $r=2$ & $r=3$ & $r=4$ & $r=5$ & $r=6$\\
+\midrule
+2 & 1 & 1 & 1 & 1 & 1\\
+3 & 1 & 1 & 0.848 & 0.511 & 0.263\\
+4 & 1 & 0.861 & 0.485 & 0.211 & 0.080\\
+5 & 0.982 & 0.681 & 0.296 & 0.101 & 0.031\\
+6 & 0.945 & 0.543 & 0.193 & 0.055 & 0.014\\
+8 & 0.859 & 0.366 & 0.096 & 0.020 & 0.004\\
+10 & 0.781 & 0.263 & 0.055 & 0.009 & 0.001\\
+20 & 0.537 & 0.088 & 0.009 & 0.001 & $6\cdot10^{-5}$\\
+\bottomrule
+\end{tabular}
+\caption{The ratio $(r-1)\,\tau_{q,r}$ of the recovery threshold and the Kesten--Stigum value at large degrees. The entries $1$ are exact, by Theorem~\ref{thm:classify}; the others are floating-point values from the ancillary file \texttt{gaussian\_thresholds.py} and are not used in proofs.}
+\label{tab:tau}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\input{figures/thresholds}
+\caption{Left: assortative block models. The curves show, in units of the Kesten--Stigum value $\lambda^{-2}$ (dashed line), the density $\hat d(q,\lambda)$ at which the Bethe potential vanishes on the branch of symmetric solutions that starts at the trivial one; at $\lambda=0$ they start at $\tau_{q,2}$. We expect that
+$\hat d=d_*$, but we have not excluded that other solutions have a larger potential. The dotted line is the lower bound $\lambda\le\lambda^2d_*$ of Theorem~\ref{thm:sbm}(iii); better bounds are known, see \S\ref{subsec:trees}. Right: the limit of the threshold for large degrees in units of the Kesten--Stigum value, for relations among $r$ vertices. Both panels show floating-point values without rigorous error bounds.}
+\label{fig:thresholds}
+\end{figure}
+
+\begin{proof}[Proof of the first claim]
+Let $\nu$ be a law on $\Delta$ that is invariant under permutations of the labels, with $x=x(\nu)$ as in \S\ref{subsec:expansion}, so that $\E V_aV_b=q^{-2}(1+x(q\one_{\{a=b\}}-1))$ for $V\sim\nu$. Let $V_1,\dots,V_{r-1}$ be independent with law $\nu$ and $Y_a=q^{r-1}\prod_jV_{j,a}-1$. Then $W_r(e_a,V_1,\dots,V_{r-1})=1+\lambda Y_a$,
+$\E Y_a=0$ and
+\begin{equation}\label{eq:Ycov}
+  \tau\,\E Y_aY_b=\tau\big[(1+x(q\one_{\{a=b\}}-1))^{r-1}-1\big]=\rho\,(q\one_{\{a=b\}}-1)+\tau P_{r-1}(x).
+\end{equation}
+Similarly the mean of $((W_r-1)/\lambda)^2$ for $r$ independent arguments is $P_r(x)$.
+
+\step{The potential.} At density $d=\tau/\lambda^2$ the vector of the logarithms of the likelihoods at the root is a Poisson sum of independent jumps $(\log(1+\lambda Y_a))_a$ of size $O(\lambda)$. Let $\Sigma$ be the matrix \eqref{eq:Ycov} and $\mathsf m_a=-\frac12\Sigma_{aa}$. The first two moments of the jumps, multiplied by
+$d$, are $\mathsf m+O(\lambda)$ and $\Sigma+O(\lambda)$, and the third absolute moment is $O(\lambda)$. Replace the Poisson sum gradually by a Gaussian vector: let $Y_s$ be the sum of a Poisson sum with intensity $(1-s)d$ and an independent Gaussian vector with mean $s\mathsf m$ and covariance $s\Sigma$. All exponential moments of $Y_s$ are bounded. For the test function
+$\mathsf A(y)=\Lambda(q^{-1}\sum_ae^{y_a})$, whose derivatives grow at most exponentially, a Taylor expansion of the jumps and Gaussian integration by parts show that $\frac d{ds}\E\mathsf A(Y_s)=O(\lambda)$. The constant part $\tau P_{r-1}(x)$ of the covariance multiplies all likelihoods by the same log-normal variable of mean one and adds
+$\frac12\tau P_{r-1}(x)$ to the divergence. Since $P_r(x)-P_{r-1}(x)=xP_r'(x)/r$,
+\begin{equation}\label{eq:potdense}
+  \Phi_d(\nu)=\psi_G(\rho)+\frac\tau2P_{r-1}(x)-\frac{\tau(r-1)}{2r}P_r(x)+O(\lambda)=\psi_G(\rho)-\frac\tau{2r}\big(xP_r'(x)-P_r(x)\big)+O(\lambda),
+\end{equation}
+uniformly in $\nu$. The maximiser $\xi_d$ is invariant under permutations, so $F_\lambda(d)\le\mathcal F(\tau)+C|\lambda|$.
+
+\step{Lower bound.} The right side of \eqref{eq:potdense} cannot be realised directly, because $\nu$ need not be a fixed point. Given $x\in[0,1]$ let $\nu=(1-x)\delta_o+x\pi$, and consider for $0\le s\le1$ the network of density $sd$ with the field $(1-s)d\,M(\nu)$. Let $y$ be the parameter $x(\mub_n)$ for this network. The mean of the overlap matrix $R$ of \S\ref{subsec:overlap} has the entries
+$q^{-2}(1+y(q\one_{\{a=b\}}-1))$. Since $\Lambda(1+v)=\frac12v^2+O(v^3)$, and since $\E\,\mathsf Q_r(R)\ge P_r(y)-C/n$ by Jensen's inequality, the derivative of $f_n$ in the density, multiplied by $d$, is at least
+$\frac\tau{2r}P_r(y)-C(|\lambda|+\frac1n)$. The derivative in the field, multiplied by $d$, is the energy of a relation in which one member reports with a law of parameter $y$ and the others with law $\nu$, that is, by \eqref{eq:Ycov},
+\[
+  \frac\tau2\Big[P_r(x)+\frac{(y-x)P_r'(x)}r\Big]+O(\lambda).
+\]
+Since $P_r$ is convex on $[0,1]$, the difference of the two is at least $-\frac{\tau(r-1)}{2r}P_r(x)-C(|\lambda|+\frac1n)$. Integrate over $s$, starting from the value $\psi(dM(\nu))$ at $s=0$, and compare with \eqref{eq:potdense}.
+\end{proof}
+
+To pass from functions to thresholds we need a lower bound for the slope of $F_\lambda$ behind the threshold that is uniform as $\lambda\to0$.
+
+\begin{lemma}\label{lem:slope}
+There are $\lambda_0,c>0$, depending on $q$ and $r$, such that for $0<|\lambda|\le\lambda_0$, $F_\lambda(s)>0$ and $u=\lambda^2s<\frac1{r-1}$,
+\begin{equation}\label{eq:slope}
+  F_\lambda(s')\ge F_\lambda(s)+c\,\lambda^2\big(1-(r-1)u\big)^2(s'-s)\qquad(s'\ge s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the network of density $s$, and let $\sigma$, $\tau$, $R$ be as in \S\ref{subsec:overlap}. Denote the likelihood ratio of the network with respect to the null model by $L$, and the one given the labels $\sigma$ by $L_\sigma$. The joint law of the network, $\sigma$ and $\tau$ has the density $L_\sigma L_\tau/L$ with respect to the null model and two independent
+vectors of independent labels. For two label vectors with the overlap matrix $R$ the mean of $L_\sigma L_\tau$ under the null model is $\exp\{\frac{nu}r\mathsf Q_r(R)+O(1)\}$, and two independent label vectors have this overlap matrix with probability at most $e^{-nD(R\Vert R^0)}$. Moreover $L\ge e^{nF_\lambda(s)/2}$ with probability tending to one, by Theorem~\ref{thm:limit} and \eqref{eq:varn}. So
+the probability that $R$ lies in a set $\mathcal U$ is at most
+\[
+  o(1)+e^{-nF_\lambda(s)/2}\sum_{R\in\mathcal U}\exp\Big\{n\Big[\frac ur\,\mathsf Q_r(R)-D(R\,\Vert\,R^0)\Big]+O(1)\Big\},
+\]
+where the sum is over at most $(n+1)^{q^2}$ matrices. By Taylor expansion at $R^0$, with $Y=R-R^0$,
+\[
+  \frac ur\,\mathsf Q_r(R)\le\frac{q^2}2(r-1)u\norm{\Pi Y\Pi}^2+C\norm Y^3,\qquad D(R\,\Vert\,R^0)\ge\frac{q^2}2\norm Y^2-C\norm Y^3 .
+\]
+So the exponent is at most $O(1)$ if $\norm Y\le c(1-(r-1)u)$ with a small constant $c$. Hence $\norm Y\ge c(1-(r-1)u)$ with probability tending to one. By \eqref{eq:d2}, the lower bound in \eqref{eq:BR} and the law of large numbers for the row and column sums, $\partial_tf_n(s)\ge c'\lambda^2(1-(r-1)u)^2$ for large $n$. So $F_\lambda'(s+)\ge c'\lambda^2(1-(r-1)u)^2$, and $F_\lambda$ is convex.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:dense}]
+The coefficients of $P_r$ are non-negative and those of order $0$ and $1$ vanish, so $xP_r'-P_r\ge\frac12xP_r'=\frac{r(q-1)}{2\tau}x\rho$. Also $\psi_G(\rho)\le C\rho^2$, and $\rho\le C\tau x$. So for small $\tau$ the bracket in \eqref{eq:psiG} is at most $\rho\,(C\rho-\frac{q-1}4x)\le0$, and $\tau_{q,r}>0$. For $x\to0$ we have $\rho=(r-1)\tau x+O(x^2)$,
+$\psi_G(\rho)=\frac{q-1}4\rho^2+O(\rho^3)$, and the bracket equals
+\begin{equation}\label{eq:quad}
+  \tfrac{q-1}4(r-1)\tau\big((r-1)\tau-1\big)x^2+O(x^3).
+\end{equation}
+Hence $\tau_{q,r}\le\frac1{r-1}$.
+
+Let $G_\lambda(u)=F_\lambda(u/\lambda^2)$; by the first part $G_\lambda\to\mathcal F$ locally uniformly. The functions $G_\lambda$ are convex, non-negative and vanish at $0$. So the same is true for $\mathcal F$, and $\mathcal F>0$ on $(\tau_{q,r},\infty)$. If $v>\tau_{q,r}$, then $G_\lambda(v)>0$ for small $\lambda$; so the limit superior of $\lambda^2d_*$ is at most $\tau_{q,r}$. If its limit inferior were smaller, there would be fixed $u<v<\tau_{q,r}$ with $G_\lambda(u)>0$ for a sequence $\lambda\to0$, and
+Lemma~\ref{lem:slope} would contradict $\mathcal F(v)=0$. Let $\tau_{q,r}<v_0<\frac1{r-1}$. On $[0,v_0]$ the slope of $G_\lambda$ behind its zero set is at least a constant $c_0$, and the same holds for $\mathcal F$. Together with $|G_\lambda-\mathcal F|\le C|\lambda|$ this gives $|\lambda^2d_*-\tau_{q,r}|\le C|\lambda|/c_0$.
+
+Let $r=2$, $q\ge5$; then $\tau_{q,2}<1$ by \eqref{eq:cubic} below. On the curve put $s=a_*(b)-b$. By \eqref{eq:curve} $s=O(\sqrt b)$, so $\lambda=s/(s+qb)=O(b^{-1/2})$, and $s^2/(q(s+qb))=\lambda^2d_*=\tau_{q,2}+O(b^{-1/2})$. Solve for $s$.
+\end{proof}
+
+\subsection{Which thresholds are of Kesten--Stigum type?}
+
+At $\tau=\frac1{r-1}$ the quadratic term in \eqref{eq:quad} vanishes. The next term decides in most cases.
+
+\begin{theorem}\label{thm:classify}
+We have $\tau_{q,r}=\frac1{r-1}$ if and only if $r=2$ and $q\le4$, or $r=3$ and $q\le3$, or $4\le r\le6$ and $q=2$. Moreover, for given $q$, $r$ and for all sufficiently small $|\lambda|$:
+\begin{enumerate}
+\item if $(q,r)$ is not in this list, then $d_*(q,r,\lambda)<t_{\rm KS}$;
+\item if $(q,r)$ is in the list and $(q,r)\ne(3,3)$, then $d_*(q,r,\lambda)=t_{\rm KS}$, and nothing can be recovered at $t_{\rm KS}$;
+\item if $q=r=3$, the statement of \textup{(ii)} holds for $\lambda>0$, whereas $d_*(3,3,\lambda)<t_{\rm KS}$ for every $\lambda<0$.
+\end{enumerate}
+\end{theorem}
+
+Here ``nothing can be recovered'' means $A_n\to\frac1q$ in probability for every estimator. For $q=2$ statement (i), that is the case $r\ge7$, is contained in \cite[Corollary~3]{GP24}, and (ii) for $r\ge3$ is \cite[Theorem~1]{GP24}; for $r=3,4$ it holds without a condition on the degree, by \cite{GuP23b} for $\lambda>0$ and by \cite{Gu26} for both signs. The case $q=r=3$, $\lambda>0$ is new; it was left open in
+\cite{ITC26}. Statement (i) for $q\ge3$ and $\lambda>0$ overlaps with \cite{ITC26}, and for $r=2$ and $q\ge5$ it is contained in \cite{Gu27}, as explained in \S\ref{subsec:related}.
+
+\begin{proof}[Proof, except for $q=r=3$ and $\lambda>0$]
+Let $V=\frac1q\sum_ae^{g_a-(q-1)\rho/2}-1$. Then
+\begin{align*}
+  \E V^2&=\frac{e^{(q-1)\rho}+(q-1)e^{-\rho}}q-1=\frac{q-1}2\rho^2+\frac{(q-1)(q-2)}6\rho^3+O(\rho^4),\\
+  \E V^3&=(q-1)\rho^3+o(\rho^3);
+\end{align*}
+for the second formula use $V=\frac\rho2(\chi^2_{q-1}-(q-1))+O(\rho^{3/2})$ in $L^4$, where $\chi^2_{q-1}$ has a chi-square law, whose third central moment is $8(q-1)$. As $\Lambda(1+v)=\frac{v^2}2-\frac{v^3}6+O(v^4)$, $\psi_G(\rho)=\frac{q-1}4\rho^2+\frac{(q-1)(q-4)}{12}\rho^3+o(\rho^3)$. Insert
+$\rho=x+\frac12(r-2)(q-2)x^2+O(x^3)$, valid for $\tau=\frac1{r-1}$, and the coefficients of $P_r$. At $\tau=\frac1{r-1}$ the bracket in \eqref{eq:psiG} equals
+\begin{equation}\label{eq:cubic}
+  \frac{q-1}{12}\big[q-4+(r-2)(q-2)\big]x^3+o(x^3).
+\end{equation}
+This is positive for small $x$ if $q\ge5$, if $q=4$ and $r\ge3$, and if $q=3$ and $r\ge4$. For $q=2$ and $r\ge7$ take $x=1$: since $\psi_G(\rho)>\frac{q-1}2\rho-\log q$, the bracket is larger than $\frac{\tau}{2r}(q^{r-1}-1)-\log q$, see \eqref{eq:bracket} below, and at $\tau=\frac1{r-1}$ this is positive if
+$2^{r-1}-1>2r(r-1)\log2$, which holds for $r=7$ and then for all larger $r$. In all these cases $\mathcal F(\frac1{r-1})>0$, hence $\tau_{q,r}<\frac1{r-1}$ by continuity, and (i) follows from Theorem~\ref{thm:dense}.
+
+For $q=r=2$ statement (ii) is contained in Corollary~\ref{cor:qsmall}. In the other cases of (ii) there is no reconstruction on the Poisson tree of Proposition~\ref{prop:trees} if $(r-1)d\lambda^2\le1$ and $d$ is large enough, for both signs of $\lambda$: for $r=2$, $q\in\{3,4\}$ this is \cite[Theorem~1.12]{MSS23}, and for $q=2$, $3\le r\le6$ it is \cite[Theorem~5]{GP24}. So Propositions~\ref{prop:trees}(i)
+and \ref{prop:KS} give (ii), and $\tau_{q,r}=\frac1{r-1}$ by Theorem~\ref{thm:dense}. Finally for $q=r=3$ condition \eqref{eq:strict} reads $-2\lambda>0$.
+\end{proof}
+
+\begin{theorem}\label{thm:three}
+There is a $\lambda_0>0$ such that $d_*(3,3,\lambda)=\frac1{2\lambda^2}$ and $F_\lambda'\big(\frac1{2\lambda^2}+\big)=0$ for $0<\lambda<\lambda_0$.
+\end{theorem}
+
+In this case the cubic coefficient in \eqref{eq:cubic} vanishes at $\lambda=0$, and the decision is made by a term of fourth order and by the first correction in $\lambda$. Both have the favourable sign when $\lambda>0$. Away from $x=0$ we need an inequality for the function
+\begin{equation}\label{eq:Xrho}
+  X(\rho)=\E\mathsf f(p_\rho),\qquad\mathsf f(p)=\tfrac12\Big(3\sum_ip_i^2-1\Big),
+\end{equation}
+where $p_\rho$ is the posterior vector of a uniform label on $\{1,2,3\}$ after the Gaussian observation with signal strength $\rho$.
+
+\begin{lemma}[computer assisted]\label{lem:certificate}
+$X\big(x+\frac{x^2}2\big)<x$ for $0<x\le1$. Moreover $X(\rho)=\rho-\frac{\rho^2}2-\frac{\rho^3}2+O(\rho^4)$ as $\rho\to0$.
+\end{lemma}
+
+The proof is given in Appendix~\ref{app:certificate}. It uses the derivatives of $X$ and the evaluation of $X$ at $289$ points in integer arithmetic with rigorous error bounds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+Let $\lambda>0$, $d=\frac1{2\lambda^2}$, and let $\mu$ be a fixed point at $d$ that is invariant under permutations, $x=x(\mu)$, $x_4=x_4(\mu)$. We show that $x=0$ if $\lambda$ is small. Then the canonical law at $d$ is trivial, $F_\lambda'(d+)=H(\xi_d)=0$, and Proposition~\ref{prop:KS}(i) gives $d_*=t_{\rm KS}$.
+
+\step{A generator.} Let the relations of the root arrive at the times of a Poisson process on $[0,1]$. Each brings two independent reports $o+v,o+v'\sim\mu$, hence the likelihood vector $w=\one+\lambda Y$ with $Y_a=3(v_a+v_a')+9v_av_a'$. Since $\E Y=0$, the posterior vector $p$ of the root changes only at arrivals, and its law at time $1$, started from $o$, is $K_d\mu=\mu$. For smooth $h$ the
+generator of this Markov process is
+\[
+  \mathcal A h(p)=d\,\E\big[M\,(h(T_wp)-h(p))\big],\qquad M=p\cdot w,\quad T_wp=\frac{p\had w}M .
+\]
+Let $\mathcal L$ be the generator of the posterior process of the Gaussian observation in the time $\rho$,
+\begin{equation}\label{eq:L}
+  \mathcal Lh(p)=\frac32\sum_{i,j}p_ip_j\Big(\one_{\{i=j\}}-p_i-p_j+\sum_kp_k^2\Big)\partial_{ij}h(p).
+\end{equation}
+Write $\Theta=\diag p-pp\T$. Then $T_wp-p=\lambda\Theta Y/M$, and $M\cdot(\lambda\Theta Y/M)$ has mean zero. By \eqref{eq:Ycov} with $r=q=3$ and $\tau=\frac12$, $d\lambda^2\,\E YY\T=\rho(3I-\one\one\T)+x^2\one\one\T$ with $\rho=x+\frac{x^2}2$, and $\Theta\one=0$. Expanding to second and third order we obtain for every fixed $k$
+\begin{equation}\label{eq:Abounds}
+  \norm{\mathcal Ah}_{C^k}\le C_kx\norm h_{C^{k+2}},\qquad
+  \norm{(\mathcal A-\rho\mathcal L)h}_{C^k}\le C_k\lambda\,\E|Y|^3\,\norm h_{C^{k+3}} .
+\end{equation}
+
+\step{$x\to0$.} Suppose that there are $\lambda\downarrow0$ and fixed points with $x>0$. If $x\to x_0>0$ along a subsequence, the Gaussian approximation in the proof of Theorem~\ref{thm:dense}, applied to the test function $y\mapsto\frac13\sum_ie^{y_i}\,\mathsf f(e^y/\sum_ie^{y_i})$, gives $x_0=X(x_0+\frac{x_0^2}2)$, which contradicts
+Lemma~\ref{lem:certificate}. So $x\to0$.
+
+\step{Small $x$.} Let $h(p)=|p-o|^4$. Expanding the semigroup once and using \eqref{eq:Abounds}, $x_4=\mathcal Ah(o)+O(x^2)\le Cd\,\E|\lambda Y|^4+Cx^2\le C\lambda^2(x_4+x^2)+Cx^2$, so $x_4\le Cx^2$ and $\E|Y|^3\le Cx^{3/2}$. Therefore $\mathcal A^j\mathsf f(o)=\rho^j\mathcal L^j\mathsf f(o)+O(\lambda x^{j+1/2})$ for $j=2,3$ and $\norm{\mathcal A^4\mathsf f}_\infty=O(x^4)$. For $j=1$ we compute more precisely. With
+$b=3v\cdot v'$ and $V=v+v'+3\Pi(v\had v')$ we have $M=1+\lambda b$ and $T_wo-o=\lambda V/M$, so
+\begin{equation}\label{eq:Af}
+  \mathcal A\mathsf f(o)=\frac12\,\E\frac{\frac32|V|^2}{1+\lambda b}=\rho-\lambda x^2+O(\lambda x^{5/2}+\lambda^2x^2).
+\end{equation}
+Indeed $\frac32\E|V|^2=2x+x^2$, and $\frac32\E[b|V|^2]=2x^2+O(x^{5/2})$, where the main term is $9\,\E(v\cdot v')^2$ with $\E(v\cdot v')^2=\frac29x^2$. By the derivatives of $X$ in Lemma~\ref{lem:certificate}, $\mathcal L^j\mathsf f(o)=1,-1,-3$ for $j=1,2,3$. The expansion of the semigroup to third order gives
+\[
+  x=\mathcal A\mathsf f(o)+\tfrac12\mathcal A^2\mathsf f(o)+\tfrac16\mathcal A^3\mathsf f(o)+O(x^4)
+   =\rho-\frac{\rho^2}2-\frac{\rho^3}2-\lambda x^2+o(x^3+\lambda x^2)=x-x^3-\lambda x^2+o(x^3+\lambda x^2).
+\]
+For small $x>0$ and $\lambda>0$ this is impossible.
+\end{proof}
+
+\subsection{Relations among many vertices}
+
+\begin{theorem}\label{thm:arity}
+For every fixed $q\ge2$,
+\begin{equation}\label{eq:arity}
+  \tau_{q,r}\sim\frac{2r\log q}{q^{r-1}-1}\qquad(r\to\infty).
+\end{equation}
+\end{theorem}
+
+For $q=2$ the upper bound is due to Y.~Gu and Pandey \cite{GP24}, whose lower bound was smaller by a factor of order $r$. The right side has a simple interpretation: it is the value at which the divergence of the network from the null model, given the labels, equals the entropy of the labels.
+
+\begin{proof}
+Let $I_G(\rho)=\frac{q-1}2\rho-\psi_G(\rho)$, the mutual information between the label and the Gaussian observation; $0<I_G(\rho)<\log q$ for $\rho>0$. The bracket in \eqref{eq:psiG} can be written as
+\begin{equation}\label{eq:bracket}
+  \frac\tau{2r}\big[P_r(x)+(1-x)P_r'(x)\big]-I_G(\rho).
+\end{equation}
+At $x=1$ it is larger than $\frac\tau{2r}(q^{r-1}-1)-\log q$. Hence $\tau_{q,r}\le U_r:=2r\log q/(q^{r-1}-1)$.
+
+For the lower bound take for each $r$ a $\tau\le U_r$ with $\mathcal F(\tau)>0$ and an $x>0$ for which the bracket is positive. We show first that $x\to1$ as $r\to\infty$. Put $\mathsf a=1+(q-1)x$ and $\mathsf b=1-x$, so that $P_r'(x)=\frac{r(q-1)}q(\mathsf a^{r-1}-\mathsf b^{r-1})$. By the mean value theorem $\rho\le\tau(r-1)x\,\mathsf a^{r-2}$. If $x\le1-\epsilon$, then
+$\mathsf a\le q-(q-1)\epsilon$ and $\rho/x\to0$; but we saw that the bracket is at most $\rho(C\rho-\frac{q-1}4x)$, which is negative in this case.
+
+Now $P_r+1$ is the average of $\mathsf a^{r-1}$ and $\mathsf b^{r-1}$ with the weights $\mathsf a/q$ and $(q-1)\mathsf b/q$. Therefore $P_r\le\mathsf a^{r-1}-1\le\mathsf a^{r-1}-\mathsf b^{r-1}=\frac q{r(q-1)}P_r'$, and positivity of \eqref{eq:bracket} gives
+\[
+  \frac{I_G(\rho)}\rho<\frac{q-1}2\Big(1-x+\frac q{r(q-1)}\Big)\longrightarrow0 .
+\]
+The quotient on the left is bounded below on bounded intervals, since its limit at zero is $\frac{q-1}2$. So $\rho\to\infty$ and $I_G(\rho)\to\log q$. By convexity $P_r(x)+(1-x)P_r'(x)\le P_r(1)=q^{r-1}-1$, and we conclude that $\tau/U_r\ge I_G(\rho)/\log q\to1$.
+\end{proof}

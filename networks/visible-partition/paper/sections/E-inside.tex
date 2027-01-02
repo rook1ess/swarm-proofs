@@ -1,0 +1,136 @@
+\section{Correlations inside the classes}\label{app:inside}
+
+We prove Proposition~\ref{prop:Jbound}. Only the true model $\mathbf P$ occurs. Since $J_n$ is an average of squares of conditional expectations, it does not decrease when data are added. The set of parameters $(x,s-x,z)$ with $0\le x\le t$, $a\le z\le b$ is compact, so there are finitely many points of $\mathcal U$ such that every point of this set is smaller, in each
+coordinate, than one of them. Therefore it suffices to bound $J_n$ for \emph{fixed} parameters $(x,y',z_0)\in\mathcal U$ with $x>0$ and $z_0>0$. As before we write the proof for one type of relations. Squares $|\cdot|^2$ of vectors refer to the Euclidean norm, while $|v|$ is the sum of the entries of a non-negative vector.
+
+Fix $z_1>z_0$ such that $(x,y',z)\in\mathcal U$ for $z_0\le z\le z_1$. From now on $z\in[z_0,z_1]$, and $\nu'=\nu(x,y',z)$ for the current value of $z$. So $\nu'$ and the objects $\mathsf f$, $\mathsf F$, $\dist$, $\mathcal K$ below depend on $z$. By Lemma~\ref{lem:path} and compactness all constants are uniform in $z$.
+
+\subsection{Hidden coordinates}
+
+Let $\varphi=(\varphi_1,\dots,\varphi_{q-m}):[q]\to\R^{q-m}$, where each $\varphi_k$ vanishes outside one class and has mean zero on it with respect to $p$, and these functions together with the indicators of the classes form a basis of all functions on $[q]$. For $v\in\R^q$ put $\bar v=\Pj v$ and $v^{\sf h}=\sum_av_a\varphi(a)$. Then $v\mapsto(\bar v,v^{\sf h})$ is an
+isomorphism, $v\in\im\J$ if and only if $v^{\sf h}=0$, and by \eqref{eq:Bcirc} there is a matrix $\Theta$ with $B^\circ_{ab}=\varphi(a)\T\Theta\varphi(b)$. For $w\in\im\J$
+\begin{equation}\label{eq:hidden}
+  \Pj(D_wBv)=D_{\bar w}\bar B\bar v,\qquad(D_wBv)^{\sf h}=N(w)\,v^{\sf h},\qquad N(w)=\sum_aw_a\varphi(a)\varphi(a)\T\Theta .
+\end{equation}
+Let $w_1,w_2,\dots$ be independent with law $\nu'$, $N_k=N(w_k)\cdots N(w_1)$ and $\bar C_k=D_{\bar w_k}\bar B\cdots D_{\bar w_1}\bar B$. As in \eqref{eq:visiblehidden}, Lemma~\ref{lem:path}(ii) implies for some $\varrho<1$
+\begin{equation}\label{eq:hiddendecay}
+  x^k\,\E\frac{\norm{N_k}^2}{|\bar C_k|}\le C\varrho^k,\qquad x^k\,\E\frac{\norm{N_k}\,\norm{\wedge^2\bar C_k}}{|\bar C_k|^2}\le C\varrho^k .
+\end{equation}
+
+Besides the class marks with the field $y'\tau+z\,\mathfrak m$ we add \emph{hidden marks} with the field $\vartheta\chi$, where $\chi=\sum_{k,\pm}\delta_{\one\pm\eta\varphi_k}$, $\eta$ is so small that all entries lie between $\frac12$ and $\frac32$, and
+\[
+  \vartheta\in[\vartheta_0,4\vartheta_0],\qquad\vartheta_0=n^{-1/2}.
+\]
+Let $U_i\in\Delta$ be the posterior vectors of the \emph{labels} given all data $\mathcal Y$; so $\bar U_i$ is the vector that was called $U_i$ in Section~\ref{sec:contiguity}. We have $U_i^{\sf h}=\bra{\varphi(\sigma_i)}$. Let
+\[
+  \mathsf M=\frac1n\sum_i|U_i^{\sf h}|^2,\qquad\mathsf e=\E\Er(\bra\cdot)+\frac1n .
+\]
+All statements are for large $n$, uniformly in $z$ and $\vartheta$.
+
+\subsection{A one-step inequality}
+
+Let $\varrho<\varrho_1<1$ and $\mathsf f_0(v)=|v^{\sf h}|^2/|v|$. By \eqref{eq:hiddendecay} the series
+\[
+  \mathsf f(v)=\sum_{k\ge0}\varrho_1^{-k}\,x^k\,\E\,\mathsf f_0(D_{w_k}B\cdots D_{w_1}Bv)
+\]
+converges, and $x\int\mathsf f(D_wBv)\,\nu'(dw)\le\varrho_1\mathsf f(v)$. Moreover $\mathsf f(v)=(v^{\sf h})\T G(\bar v)\,v^{\sf h}$ where $G$ is smooth, positive definite and homogeneous of degree $-1$; so $\mathsf f$ is comparable to $|v^{\sf h}|^2$ on $\Delta$. Let
+\[
+  \mathsf F=\frac1n\sum_i\mathsf f(U_i),\qquad\mathfrak s(g)=\frac1n\sum_ig(\bar U_i)\cdot U_i^{\sf h}\quad(g:\Delta_m\to\R^{q-m}),
+\]
+and let $\norm{\mathfrak s}$ be the norm of $\mathfrak s$ as a functional on $C^{m+2}(\Delta_m)$. Let $\dist$ be the distance between the empirical law of the $\bar U_i$ and $\bar\nu'=\Pj_\#\nu'$, in a metric of the form $\dist^2=\sum_j\kappa_j|\int g_j\,d(\cdot)|^2$ with $\sum\kappa_j<\infty$ and $\norm{g_j}_{C^1}\le1$.
+
+Delete a vertex $i$ as in \S\ref{subsec:delete}. The quantities $\mathsf F^-$, $\mathfrak s^-$, $\dist^-$ are computed from $\mathcal Y^{-i}$, with the normalisation $\frac1n$. Let
+\[
+  \mathsf{err}^-=(\mathsf F^-)^2+\Er(\bra\cdot^{-i})+\bra{D_i^2}^{-i}+n^{-2},\qquad
+  \mathcal Kg(\bar v)=x\int N(w)\T g\big(D_{\bar w}\bar B\bar v/|D_{\bar w}\bar B\bar v|\big)\,\nu'(dw).
+\]
+
+\begin{lemma}\label{lem:onestep}
+For every $\delta>0$ there is an $\epsilon>0$ such that, for large $n$, if $\dist^-\le\epsilon$ and $\norm g_{C^1}\le1$,
+\begin{align}
+  \E[\mathsf f(U_i)\mid\mathcal Y^{-i}]&\le(\varrho_1+C\delta)\,\mathsf F^-+C\norm{\mathfrak s^-}^2+C_\delta\,\mathsf{err}^-+C\vartheta,\label{eq:onestepa}\\
+  \big|\E[g(\bar U_i)\cdot U_i^{\sf h}\mid\mathcal Y^{-i}]-\mathfrak s^-(\mathcal Kg)\big|&\le C\big(\delta\sqrt{\mathsf F^-}+\sqrt{\mathsf{err}^-}+\vartheta\big).\label{eq:onestepb}
+\end{align}
+Furthermore $\Delta_i^2:=\frac1n\sum_{j\ne i}|U_j-U_j^{-i}|^2+\frac1n$ satisfies $\E\Delta_i^2\le C\mathsf e$, and $\E\Er(\bra\cdot^{-i})\le C\mathsf e$.
+\end{lemma}
+
+\begin{proof}
+The last two statements are \eqref{eq:stardens} and Lemma~\ref{lem:delete}(i), whose proofs give them with $\mathsf e$ in place of $\beta_n^2$. Let $\bm z_a$ be the average over $\bra\cdot^{-i}$ of $p_a$ times the star likelihood \eqref{eq:star}. Then $U_i=\bm z/|\bm z|$, and $\E[\Psi(U_i)\mid\mathcal Y^{-i}]=\E_0\Psi(\bm z)$ for functions $\Psi$ that are homogeneous of degree one.
+Hidden marks at $i$ occur with probability $O(\vartheta)$, and we may assume that there are none. Let $\mathsf n$ be the number of edges at $i$, let $j_1,\dots,j_{\mathsf n}$ be their other end points, let $k_i$ be the number of edges and marks at $i$, and write $v_l=U^{-i}_{j_l}$. Replace in $\bm z$ the labels $e_{\sigma_{j_l}}$ by $v_l$, the exponent by its value for the label frequencies $p$, and omit all products of two or more hidden vectors $v_l^{\sf h}$. This
+gives a vector $\hat{\bm z}$ with
+\[
+  \Pj\hat{\bm z}=\mathsf c\had\prod_l\bar B\bar v_l,\qquad\hat{\bm z}^{\sf h}=\sum_lN\big(w^{(l)}\big)\,v_l^{\sf h},\qquad\bar w^{(l)}=\mathsf c\had\prod_{l'\ne l}\bar B\bar v_{l'},\quad w^{(l)}=\J\bar w^{(l)},
+\]
+where $\mathsf c$ contains the prior, the exponent and the class marks. By Lemma~\ref{lem:slots} the mean square of $\bm z-\hat{\bm z}$ is at most $C\,\mathsf{err}^-$, also with a weight $C^{1+k_i}$, because $k_i$ has exponential moments; the term $(\mathsf F^-)^2$ comes from the omitted products. Since $\mathsf f$ is quadratic in the hidden coordinates,
+$|\mathsf f(\bm z)-\mathsf f(\hat{\bm z})|\le\delta|\hat{\bm z}^{\sf h}|^2+C_\delta C^{1+k_i}|\bm z-\hat{\bm z}|^2$, and $\E_0|\hat{\bm z}^{\sf h}|^2\le C\mathsf F^-$.
+
+It remains to compute $\E_0\,\mathsf f(\hat{\bm z})$. In the quadratic form $(\hat{\bm z}^{\sf h})\T G(\Pj\hat{\bm z})\hat{\bm z}^{\sf h}$ the diagonal terms give, by the Mecke formula and up to a factor $1+O(1/n)$, $\frac1n\sum_jx\int\mathsf f(D_wBU_j^{-i})\,\nu''(dw)$, where $\nu''$ is the law of the root when the messages come from the empirical law of the $\bar U_j^{-i}$. If $\dist^-\le\epsilon$, then
+$\nu''$ is close to $\nu'$, since $\nu'$ is a fixed point for the same field, and the diagonal terms are at most $(\varrho_1+C\delta)\mathsf F^-$. The terms with $l\ne l'$ are of the form $\frac1{n^2}\sum_{j,j'}(U_j^{\sf h})\T\mathsf G(\bar U_j,\bar U_{j'})\,U_{j'}^{\sf h}$ with a smooth kernel $\mathsf G$, all quantities computed without $i$, hence at most $C\norm{\mathfrak s^-}^2$. This proves \eqref{eq:onestepa};
+\eqref{eq:onestepb} is the same computation for a function that is linear in the hidden coordinates.
+\end{proof}
+
+\subsection{Weighted moments}
+
+Let $\epsilon,\epsilon_1,C_1$ be positive constants and
+\[
+  \mathsf w_0=\big(1-\dist/\epsilon\big)_+^2\big(1-\sqrt{\mathsf F/\epsilon_1}\big)_+^2,\qquad\mathsf w_1=\big(\sqrt{\mathsf F}-\sqrt{C_1\vartheta}\big)_+^2\;\mathsf w_0 .
+\]
+
+\begin{lemma}\label{lem:weights}
+For suitable $\epsilon,\epsilon_1,C_1$ we have $\E[\mathsf F\,\mathsf w_0]\le C(\vartheta+\mathsf e)$ and $\E[\mathsf F\,\mathsf w_1]\le C\,\mathsf e$.
+\end{lemma}
+
+\begin{proof}
+In this proof $C$ does not depend on $\delta,\epsilon,\epsilon_1$, and $C_\delta$ depends on $\delta$ only. $C_*$ may depend on all of them; it occurs only in front of $\mathsf e$ and of terms that contain $\Delta_i$. We choose first $\delta$, then $\epsilon$ according to Lemma~\ref{lem:onestep}, then $\epsilon_1$, and finally $C_1$.
+
+Let $\mathsf w$ be one of the two weights. The function $\sqrt{\mathsf f}$ is Lipschitz on $\Delta$, so $\sqrt{\mathsf F}$, $\dist$, $\mathfrak s(g)$, $\sqrt{\mathsf w}$ and $\sqrt{\mathsf F\mathsf w}$ change by at most $C_*\Delta_i$ when $i$ is deleted, uniformly in $\vartheta$. In particular $\mathsf w\le(1+\delta)\mathsf w^-+C_*\Delta_i^2$, and conversely, and the same is true for
+$\mathsf F\mathsf w$. We shall use that $\mathsf F^-\le\epsilon_1$ and $\dist^-\le\epsilon$ where $\mathsf w^->0$.
+
+\step{First order moments.} We claim that
+\begin{equation}\label{eq:firstmoments}
+  \E\big[\mathsf w\norm{\mathfrak s}^2\big]\le C(\delta+\epsilon_1)\,\E[\mathsf F\mathsf w]+C\vartheta^2\,\E\mathsf w+C_*\,\mathsf e .
+\end{equation}
+The operator $\mathcal K$ maps constants to constants. By the second bound in \eqref{eq:hiddendecay} its powers decrease exponentially on $C^{m+2}$ modulo constants, because the derivatives of $\bar v\mapsto\bar C_k\bar v/|\bar C_k\bar v|$ are $O(\norm{\wedge^2\bar C_k}/|\bar C_k|^2)$. For a constant $g$ we have $\E|\mathfrak s(g)|^2\le C/n$, since $\mathfrak s(g)$ is the posterior mean of
+an average of centred functions of independent labels. So it suffices to estimate $\mathsf r=\mathfrak s(g)-\mathfrak s(\mathcal Kg)$; an expansion of $g$ in a Fourier series reduces the supremum over $g$ to countably many $g$ with $\norm g_{C^1}\le1$ and summable weights. Write $\mathsf r=\frac1n\sum_i(\mathsf r_i'+\mathsf r_i'')$ with
+$\mathsf r_i'=g(\bar U_i)\cdot U_i^{\sf h}-\E[g(\bar U_i)\cdot U_i^{\sf h}\mid\mathcal Y^{-i}]$. By \eqref{eq:onestepb}, and because $\mathfrak s(\mathcal Kg)$ changes by $O(\Delta_i)$,
+\[
+  \E[\mathsf w|\mathsf r_i''|^2]\le C(\delta+\epsilon_1)\,\E[\mathsf F\mathsf w]+C\vartheta^2\,\E\mathsf w+C_*\,\mathsf e .
+\]
+As $\mathsf r_i'$ has conditional mean zero given $\mathcal Y^{-i}$,
+\[
+  \E[\mathsf w\,\mathsf r\,\mathsf r_i']=\E\big[(\mathsf w\,\mathsf r-\mathsf w^-\mathsf r^-)\,\mathsf r_i'\big]\le C_*\,\E\big[(\sqrt{\mathsf w}\,\Delta_i+\Delta_i^2)|\mathsf r_i'|\big]\le\delta\,\E[\mathsf w|\mathsf r_i'|^2]+C_*\,\mathsf e,
+\]
+and the average of $\E[\mathsf w|\mathsf r_i'|^2]$ over $i$ is at most $C\,\E[\mathsf F\mathsf w]+C_*\mathsf e$. Insert both bounds in $\E[\mathsf w\,\mathsf r^2]$ and absorb a part of the left side.
+
+\step{Second order moments.} By exchangeability, \eqref{eq:onestepa} and \eqref{eq:firstmoments} for the network without $i$,
+\begin{align*}
+  \E[\mathsf F\mathsf w]=\frac1n\sum_i\E[\mathsf f(U_i)\mathsf w]
+  &\le(1+\delta)\,\frac1n\sum_i\E\big[\mathsf w^-\,\E[\mathsf f(U_i)\mid\mathcal Y^{-i}]\big]+C_*\mathsf e\\
+  &\le\big(\varrho_1+C\delta+C_\delta\epsilon_1\big)\E[\mathsf F\mathsf w]+C\vartheta\,\E\mathsf w^-+C_*\mathsf e .
+\end{align*}
+For small $\delta$ and then small $\epsilon_1$ the first term can be absorbed. For $\mathsf w=\mathsf w_0$ this is the first claim. For $\mathsf w=\mathsf w_1$ we have $\mathsf F^-\ge C_1\vartheta$ where $\mathsf w^->0$; so $\vartheta\,\mathsf w^-\le\mathsf F^-\mathsf w^-/C_1$, and for large $C_1$ this term is absorbed as well.
+\end{proof}
+
+\subsection{Conclusion}
+
+Marks turn correlations into gains of information. If marks with the likelihood vector $h$ are added at $j$, $\E|U_i^{\sf h}|^2$ grows at the rate $\E\big[|\Cov(\varphi(\sigma_i),h\cdot e_{\sigma_j})|^2/(h\cdot U_j)\big]$. Hence, with $X_j=e_{A(\sigma_j)}$ and posterior covariances,
+\begin{gather*}
+  \partial_z\,\E\mathsf M\ge\frac cn\sum_{i,j}\E\norm{\Cov(\varphi(\sigma_i),X_j)}^2,\qquad
+  \partial_\vartheta\,\E\mathsf M\ge\frac cn\sum_{i,j}\E\norm{\Cov(\varphi(\sigma_i),\varphi(\sigma_j))}^2,\\
+  \partial_z^2f_n\ge\frac cn\sum_{i,j}\E\norm{\Cov(X_i,X_j)}^2 .
+\end{gather*}
+Let $\avg$ denote the average over $z\in[z_0,z_1]$ and $\vartheta\in[\vartheta_1,2\vartheta_1]$, where $\vartheta_0\le\vartheta_1\le2\vartheta_0$. Integrating, and using that $\E\mathsf M$ is non-decreasing in $\vartheta$,
+\begin{equation}\label{eq:avE}
+  \avg\,\mathsf e\le\frac Cn+\frac C{n\vartheta_1}\,\avg_z\,\E\mathsf M(z,2\vartheta_1).
+\end{equation}
+First let $\vartheta_1=2\vartheta_0$ and use only $\mathsf M\le C$; then $\avg\mathsf e\le C/(n\vartheta_0)=C\vartheta_0$. By Lemma~\ref{lem:expo} and the remark following it, $\mathsf w_0\ge\frac1{16}$ except with exponentially small probability. So Lemma~\ref{lem:weights} gives $\avg\E\mathsf M\le C\vartheta_0$ on $[2\vartheta_0,4\vartheta_0]$, and by monotonicity
+$\avg_z\E\mathsf M(z,2\vartheta_0)\le C\vartheta_0$. Now take $\vartheta_1=\vartheta_0$ in \eqref{eq:avE}: we obtain
+\[
+  \avg\,\mathsf e\le C/n .
+\]
+On the event $\mathsf F\le4C_1\vartheta$ we have $\mathsf M^2\le C\vartheta^2\le C/n$, and on its complement, if $\mathsf w_0\ge\frac1{16}$, $\mathsf M^2\le C\,\mathsf F\,\mathsf w_1$. By the second claim of Lemma~\ref{lem:weights}, $\avg\E\mathsf M^2\le C/n$. Altogether
+\[
+  \avg\frac1{n^2}\sum_{i,j}\E\big\lVert\bra{\varphi(\sigma_i)\varphi(\sigma_j)\T}\big\rVert^2
+   \le2\,\avg\frac1{n^2}\sum_{i,j}\E\norm{\Cov(\varphi(\sigma_i),\varphi(\sigma_j))}^2+2\,\avg\E\mathsf M^2\le\frac Cn .
+\]
+The left side does not decrease when data are added. So the bound holds for $z=z_0$ and without hidden marks, and $J_n\le C$ because $e_{ij}=\tr\big(\Theta\bra{\varphi(\sigma_j)\varphi(\sigma_i)\T}\big)$.\qed

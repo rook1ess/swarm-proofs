@@ -1,0 +1,300 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The recovery threshold of the symmetric block model with five or more communities"
+  description: >-
+    The vertices of a sparse random network belong to q equally likely hidden communities.
+    Two vertices are joined with probability d/(n-1) (1 + lambda (q-1)) if they lie in the
+    same community and d/(n-1) (1 - lambda) otherwise, where 0 < lambda < 1. Weak recovery
+    means to classify more than a fraction 1/q + eta of the vertices correctly, for a
+    fixed eta > 0 and up to the names of the communities. For q >= 5 the formalization
+    determines the exact mean degree d_* from which this is possible, without regard to
+    computing time. It proves that 1/lambda <= d_* < 1/lambda^2, so the threshold is
+    strictly below the Kesten-Stigum value for every lambda. Recovery succeeds with
+    probability tending to one above d_*, and every estimator fails below it. At d_* the
+    optimal probability of success stays away from zero and one. The threshold is
+    characterized by the equation of belief propagation: d >= d_* if and only if there is
+    an informative solution with non-negative Bethe potential. The relative entropy per
+    vertex between the network and the graph without communities differs by O(n^(-1/2))
+    from the largest Bethe potential of a solution, which is positive exactly for d > d_*.
+    As lambda decreases to zero, lambda^2 d_* converges to a number strictly between zero
+    and one.
+  authors:
+    - "Tianhao Huang"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tianhao Huang"
+
+classification:
+  arxiv: [math.PR, cs.IT]
+  msc2020: [60K35, 62H30, 05C80, 94A17, 60C05]
+
+sources:
+  - title: "The finest visible partition of a sparse network"
+    authors:
+      - "Tianhao Huang"
+    id: "hexagon:HEXAGON_IDv1"
+    type: paper
+    location: "https://hexagonmath.org/HEXAGON_IDv1"
+    relationship: formalizes
+    note: >-
+      Preprint, not peer reviewed. The formalization covers Theorem 1.7 for q >= 5 and
+      lambda > 0, and Theorem 1.6 (i) for this model with any q >= 2.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Asymptotic analysis of the stochastic block model for modular networks and its algorithmic applications"
+    authors:
+      - "Aurelien Decelle"
+      - "Florent Krzakala"
+      - "Cristopher Moore"
+      - "Lenka Zdeborová"
+    id: "doi:10.1103/PhysRevE.84.066106"
+    type: paper
+    location: "Phys. Rev. E 84, 066106, 2011"
+    relationship: background
+    note: >-
+      Predicts that for many communities recovery is possible below the Kesten-Stigum
+      threshold, and that the exact threshold is given by belief propagation.
+  - title: "Information-theoretic thresholds from the cavity method"
+    authors:
+      - "Amin Coja-Oghlan"
+      - "Florent Krzakala"
+      - "Will Perkins"
+      - "Lenka Zdeborová"
+    id: "doi:10.1016/j.aim.2018.05.029"
+    type: paper
+    location: "Adv. Math. 333, 694-795, 2018"
+    relationship: background
+    note: >-
+      Determines the recovery threshold for disassortative communities (lambda < 0), by a
+      formula that can be written as a maximum over fixed points of belief propagation.
+      The assortative case treated here resisted that method.
+  - title: "Proof of the achievability conjectures for the general stochastic block model"
+    authors:
+      - "Emmanuel Abbe"
+      - "Colin Sandon"
+    id: "doi:10.1002/cpa.21719"
+    type: paper
+    location: "Comm. Pure Appl. Math. 71(7), 1334-1406, 2018"
+    relationship: background
+    note: >-
+      Efficient recovery above the Kesten-Stigum threshold, and recovery below it for some
+      parameters, by inefficient methods.
+  - title: "Information-theoretic thresholds for community detection in sparse networks"
+    authors:
+      - "Jess Banks"
+      - "Cristopher Moore"
+      - "Joe Neeman"
+      - "Praneeth Netrapalli"
+    id: "arXiv:1607.01760"
+    type: paper
+    location: "COLT 2016, Proc. Mach. Learn. Res. 49, 383-416"
+    relationship: background
+    note: >-
+      Recovery below the Kesten-Stigum threshold for some parameters, among them q >= 11
+      assortative communities.
+  - title: "Non-linear Log-Sobolev Inequalities for the Potts Semigroup and Applications to Reconstruction Problems"
+    authors:
+      - "Yuzhou Gu"
+      - "Yury Polyanskiy"
+    id: "doi:10.1007/s00220-023-04851-1"
+    type: paper
+    location: "Comm. Math. Phys. 404(2), 769-831, 2023"
+    relationship: background
+    note: >-
+      Theorem 7 shows, for both signs of lambda, that nothing can be recovered if the product
+      of d and the contraction coefficient of the relative entropy for one edge is less than
+      one. This coefficient is smaller than |lambda|, so the lower bound d_* >= 1/lambda proved
+      here is weaker than that theorem.
+  - title: "Exact phase transitions for stochastic block models and reconstruction on trees"
+    authors:
+      - "Elchanan Mossel"
+      - "Allan Sly"
+      - "Youngtak Sohn"
+    id: "arXiv:2212.03362"
+    type: paper
+    location: "Ann. Probab. 53(3), 967-1018, 2025"
+    relationship: background
+    note: >-
+      For three and four communities and large degrees the threshold equals the
+      Kesten-Stigum value. For q >= 5 this value is shown not to be sharp for
+      reconstruction on trees.
+  - title: "Fixed-point selection for the Bethe free energy in sparse inference"
+    authors:
+      - "Amund S. Erichsen"
+    id: "doi:10.5281/zenodo.25385661"
+    type: paper
+    location: "Preprint, 18 December 2026"
+    relationship: background
+    note: >-
+      Independent work. Describes the same threshold by fixed points of belief
+      propagation, for every q >= 2 and both signs of lambda. The critical degree is left
+      open there.
+  - title: "Weak Recovery Below the Kesten-Stigum Threshold in Assortative Block Models and Hypergraphs"
+    authors:
+      - "Information Theory Collaboration"
+    id: "doi:10.5281/zenodo.25775318"
+    type: paper
+    location: "Preprint, 21 December 2026"
+    relationship: background
+    note: >-
+      Independent work. Proves that for q >= 5 and every sufficiently large bounded degree
+      recovery is possible below the Kesten-Stigum threshold. Also gives another proof that it
+      is impossible if lambda d <= 1. The latter is derived, for both signs of lambda, in the
+      working paper "Pair likelihoods at the Kesten-Stigum threshold
+      and limits of community recovery" (GitHub repository
+      Yolanda101/sbm-kesten-stigum-threshold, December 2026).
+  - title: "Optimal recovery in the sparse symmetric stochastic block model"
+    authors:
+      - "Qiyuan Gu"
+    id: "doi:10.5281/zenodo.25873386"
+    type: paper
+    location: "Preprint, 1 January 2027"
+    relationship: background
+    note: >-
+      Independent work. Proves d_* < 1/lambda^2 for every q >= 5 and both signs of lambda, and
+      that the limiting accuracy at the critical degree exceeds 1/q. Also determines the
+      limiting optimal accuracy at every degree. No priority is claimed here for these
+      statements.
+
+related_formalizations:
+  - id: "https://github.com/aserich/math/tree/93565792e9ce83fd458f61920a6f2b0f4d71d3cf/selection"
+    relationship: independent
+    note: >-
+      Lean formalization by Amund S. Erichsen. It contains the limit formula for a general
+      table and a single arity. For the symmetric block model with any q >= 2 and both
+      signs of lambda it proves recovery above the critical degree given by belief
+      propagation, and derives the impossibility below it from a theorem of Mossel, Sly
+      and Sohn, which enters as a hypothesis. No code from it is used here. The comparison
+      with the Kesten-Stigum value for q >= 5, the behaviour at the critical degree, the
+      error bound O(n^(-1/2)) and the limit for weak signals are not covered there.
+  - id: "https://github.com/infotheorycollab/infotheorycollab.github.io/tree/91ed2caecbed9692c0d7c24b2ecbaf40e079047d/lean"
+    relationship: independent
+    note: >-
+      Lean development of the Information Theory Collaboration, module
+      InfoTheory.PaperProofs.HypergraphSbmSubksThreshold. It covers the manuscript cited above,
+      with two theorems and the numerical inequalities as hypotheses. No code from it is used
+      here. The strict inequality for every lambda, the description of the threshold by belief
+      propagation and the behaviour at the critical degree are not covered there.
+  - id: "https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean"
+    relationship: adapts
+    note: >-
+      Astra/FiniteLaw.lean and Astra/Poisson.lean adapt two files of this repository with
+      general facts about probabilities on finite sets and Poisson averages. Its theorems
+      on reconstruction on trees are not used. See NOTICE.md in the folder above.
+
+status:
+  scope: >-
+    Formalized: Theorem 1.7 of the paper for q >= 5 and lambda > 0, except for the formula
+    for the limit of lambda^2 d_*, and for this model with any q >= 2 the error bound of
+    Theorem 1.6 (i) for the relative entropy. The network is a simple graph and the
+    communities of the vertices are independent. Not formalized: the cases q <= 4 and
+    lambda < 0 of Theorem 1.7, communities of exactly equal size, relations among three or
+    more vertices, the variational formula for the limit of lambda^2 d_*, the error bound
+    for the mutual information, and everything about computing time. The general theorems
+    on visible partitions are a separate entry, with their statements in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["GPT Astra 6.3 (OpenAI)"]
+      framework: "Codex"
+      tool_setup: >-
+        Wrote the 374 modules in Astra/, starting from an informal proof found by a group
+        of AI agents. Two of them adapt code from the public OpenAI math repository.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Wrote BlockModel/Challenge.lean, the files in BlockModel/ that derive its
+        statements from Astra/, this file and the README, and drafted the paper.
+  spend_usd: "subscription-based"
+  notes: >-
+    The work was done by AI agents in an environment set up and directed by the author.
+    The mathematical results were found by Claude Opus 5.6, Claude Fable 5.2 and GPT Astra
+    6.3.
+
+fidelity:
+  divergences: >-
+    Theorem 1.7 of the paper also treats q <= 4 and lambda < 0. Edge probabilities are cut
+    off at one, which matters only for small n. Estimators are deterministic; the paper
+    also allows randomized ones, which do no better. The threshold is defined as an
+    infimum over solutions of the equation of belief propagation, as in the paper. The
+    equation is stated for laws on the simplex and tested on continuous functions. The
+    formal proof replaces the smoothing in Section 6 of the paper by a comparison of
+    discrete experiments.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude Opus 5.6 (informal proof; statements)"
+  notes: >-
+    Independent instances of Claude Opus 5.6 checked the informal proofs. Another
+    instance, which had not taken part in the formalization, compared
+    BlockModel/Challenge.lean with the paper definition by definition; its remarks were
+    included. No person has reviewed the formalization independently.
+
+alignment:
+  namespace: "BlockModel"
+  statements:
+    - source: "Theorem 1.7 (i) and (iii), bounds for the threshold"
+      lean: "BlockModel.threshold_bounds"
+      module: "BlockModel.Main"
+      status: "proved"
+      note: >-
+        For every q >= 5 and 0 < lambda < 1. The lower bound is not new; it is weaker than
+        Theorem 7 of Gu and Polyanskiy (2023).
+    - source: "Theorem 1.7, the threshold as an infimum over solutions"
+      lean: "BlockModel.threshold_iff"
+      module: "BlockModel.Main"
+      status: "proved"
+      note: >-
+        The Lean file defines the threshold as the infimum over these degrees; the paper
+        proves that the threshold is this infimum. The theorem adds that the infimum is
+        attained and that the set of these degrees is a half-line (Propositions 11.1 and
+        11.5).
+    - source: "Theorem 1.7, recovery above the threshold"
+      lean: "BlockModel.recovery_above"
+      module: "BlockModel.Main"
+      status: "proved"
+      note: "The estimators may depend on q, lambda and d."
+    - source: "Theorem 1.7, no recovery below the threshold"
+      lean: "BlockModel.no_recovery_below"
+      module: "BlockModel.Main"
+      status: "proved"
+      note: "For every sequence of estimators, including ones that depend on the model."
+    - source: "Theorem 1.7 (i), at the threshold"
+      lean: "BlockModel.at_threshold"
+      module: "BlockModel.Main"
+      status: "proved"
+      note: "Lower and upper limits of the optimal probability lie strictly between 0 and 1."
+    - source: "Theorem 1.6 (i) and formula (2.9) for this model"
+      lean: "BlockModel.divergence_rate"
+      module: "BlockModel.Main"
+      status: "proved"
+      note: "Uniform for 0 < d <= D and valid for every q >= 2. The mutual information is not stated."
+    - source: "Proposition 11.1"
+      lean: "BlockModel.divergence_pos"
+      module: "BlockModel.Main"
+      status: "proved"
+      note: "The limit of the relative entropy per vertex is positive exactly above the threshold."
+    - source: "Theorem 1.7 (iii), limit for weak signals"
+      lean: "BlockModel.weak_signal"
+      module: "BlockModel.Main"
+      status: "partial"
+      note: >-
+        Proves that the limit exists and lies strictly between 0 and 1. The paper also
+        gives a formula for it, which is not formalized.
+
+acknowledgements: >-
+  Lean 4 and Mathlib. Two files in Astra/ adapt code from the public OpenAI math
+  repository; see NOTICE.md in the folder above.

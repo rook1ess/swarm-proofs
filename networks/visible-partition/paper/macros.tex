@@ -1,0 +1,69 @@
+% ---------- theorem environments ----------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=4pt}
+\newcommand{\step}[1]{\medskip\noindent\emph{#1}\enspace}
+% start a new page unless #1 more lines fit on the current one
+\makeatletter
+\newcommand{\needlines}[1]{\par\penalty-100\begingroup
+  \dimen@=#1\baselineskip \dimen@ii=\pagegoal \advance\dimen@ii-\pagetotal
+  \ifdim\dimen@>\dimen@ii \ifdim\dimen@ii>\z@ \vfil\fi \break \fi\endgroup}
+\makeatother
+
+% ---------- probability and information ----------
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\KL}[2]{D(#1\,\Vert\,#2)}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\avg}{\operatorname*{avg}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bra}[1]{\langle #1\rangle}
+
+% ---------- linear algebra ----------
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\had}{\odot}
+
+% ---------- objects of the paper ----------
+\newcommand{\Bx}{\mathsf{B}}              % box of likelihood vectors
+\newcommand{\Pp}{\mathcal{M}_p}           % message laws with mean p
+\newcommand{\Types}{\mathfrak{B}}         % relation types
+\newcommand{\nse}{\mathfrak{n}}           % noise measure
+\newcommand{\Rt}{\mathcal{R}}             % root posterior law
+\newcommand{\Mx}{\mathfrak{M}}            % set of maximisers
+\newcommand{\A}{\mathcal{A}}              % matrix law
+\newcommand{\J}{\mathsf{J}}               % lift
+\newcommand{\Pj}{\mathsf{P}}              % projection to classes
+\newcommand{\V}{\mathcal{V}}              % visible partition
+\newcommand{\Tw}{\mathcal{T}}             % twins
+\newcommand{\Er}{\mathcal{E}}             % correlation energy
+\newcommand{\muh}{\hat\mu}
+\newcommand{\mub}{\bar\mu}
+\newcommand{\pe}{\preceq}                 % convex order
+\newcommand{\lep}{\le_{\Lambda}}          % probe order
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}

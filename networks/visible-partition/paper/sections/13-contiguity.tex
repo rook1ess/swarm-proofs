@@ -1,0 +1,297 @@
+\section{When the network carries no trace of finer classes}\label{sec:contiguity}
+
+Theorem~\ref{thm:recovery} says that vertices cannot be assigned to classes finer than those of $\V_{t-}$ with high probability. Could the network nevertheless show that finer classes exist? At a splitting density it may, as
+we saw in \S\ref{subsec:cycles}. In this section we prove Theorem~\ref{thm:contig}: for pair interactions the network is always contiguous to the network of the quotient $\theta/\V_{t+}$, whose classes are those that are visible immediately above the density $t$.
+
+To simplify the notation we assume that there is a single type, with a symmetric positive matrix $B$; so $c=\frac12$, $W=B$, $M(\mu)$ is the law of $Bu$, and $H=H^*$. For a pair $\{i,j\}$ the mean number of edges is $tB_{\sigma_i\sigma_j}/(n-1)$. For several types of pairs the same proof applies: a step of the recursion uses one of several matrices $B_b$, and one sums over $b$ in
+the definition of $M$, in Lemma~\ref{lem:strictstable}, and wherever a sum over pairs $i<j$ occurs; the energy is still a quadratic form. Let $\V=\V_{t+}$ be the common value of $\V_{s'}$ for $s'>t$ close to $t$. Let $m$ be the number of its classes, $\J,\Pj,\bar p,\bar B$ the objects that belong to $\V$, and
+\begin{equation}\label{eq:Bcirc}
+  B^\circ=B-\Pj\T\bar B\Pj,\qquad\text{so that}\quad B^\circ\J=0,
+\end{equation}
+because $\V$ is equitable. Write $\mathbf P_n$ and $\mathbf Q_n$ for the laws of the Poisson networks of density $t$ for $\theta$ and for $\theta/\V$, without labels.
+
+\subsection{Consequences}
+
+Before the proof we note two corollaries of Theorem~\ref{thm:contig}. First, let $T$ be a parameter, that is, a function of the model with values in a metric space, for which there is an estimator that is consistent in every fixed model. Then $T(\theta)=T(\theta/\V_{t+})$. If $t$ is not a splitting density, $\V_{t+}=\V_{t-}$; so nothing but the visible quotient can be estimated, and the
+visible quotient itself can be estimated by Theorem~\ref{thm:rootn}. Second, for the symmetric block model the threshold for recovery is also the threshold for the existence of a consistent test. This is a theorem of Mossel, Sly and Sohn \cite{MSS25}, who treat a large class of models in which nothing is visible below the threshold, including relations among several vertices; for $q=2$ see \cite{MNS15}, and for
+$\lambda<0$ \cite{COEJ18}. Above the threshold their test is consistent along subsequences; for the whole sequence see also \cite[Corollary~3]{Eri26}. We state the result because Theorem~\ref{thm:contig} gives a different proof.
+
+\begin{corollary}\label{cor:testing}
+Let $q\ge2$, $\lambda\ne0$, and compare the block model of Theorem~\ref{thm:sbm} with the homogeneous random graph with edge probability $d/(n-1)$.
+\begin{enumerate}
+\item If $d<d_*(q,\lambda)$, then the two sequences of random graphs are mutually contiguous, and the divergence of the block model from the homogeneous graph is bounded.
+\item If $d>d_*(q,\lambda)$, there is a test that distinguishes them with error probabilities tending to zero.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $d<d_*$ we have $\V_{d-}=\V_{d+}=\{[q]\}$ by Proposition~\ref{prop:onethreshold}, and the quotient is the homogeneous graph. For $d>d_*$ the number of classes $\hat m$ of Theorem~\ref{thm:soft} tends to $q$ in the block model and to $1$ in the homogeneous graph.
+\end{proof}
+
+The new content of Theorem~\ref{thm:contig} is the case in which some classes are visible and others are not. Then second moment methods are not available, and neither is a product measure with which one could compare.
+
+\subsection{Strict stability}
+
+Let $s>t$ be such that $\V_{s'}=\V$ for all $s'\in(t,s]$ and for $s'$ in a neighbourhood of $s$, and such that the convex function $F$ and the non-decreasing function $s'\mapsto\int|u|_2^2\,\xi_{s'}(du)$ are differentiable at $s$. Put $\nu=\xi_s$. By Theorem~\ref{thm:least} $\nu$ is the only maximiser at $s$, and
+$\supp\nu\subset\im\J$.
+
+\begin{lemma}\label{lem:strictstable}
+Let $w_1,w_2,\dots$ be independent with law $\nu$ and $C_k=D_{w_k}B\cdots D_{w_1}B$. There are constants $C$ and $\varrho<1$ with $s^k\,\E\,\omega(C_k)\le C\varrho^k$.
+\end{lemma}
+
+\begin{proof}
+Conjugation with $D_p^{1/2}$ turns $D_wB$, $w\in\im\J$, into the product of a diagonal matrix that is constant on classes and $D_p^{1/2}BD_p^{1/2}$. As $\V$ is equitable, both factors preserve the span of the vectors $(\sqrt{p_a}\one_{\{a\in A\}})_a$ and its orthogonal complement. So $C_k$ is conjugate to a direct sum
+$C_k^{\sf v}\oplus C_k^{\sf h}$ of a visible and a hidden part, and $C_k^{\sf v}$ is conjugate to $\bar C_k=D_{\Pj w_k}\bar B\cdots D_{\Pj w_1}\bar B$. Since $|C_k|\le C|C_kp|$ and $C_kp\in\im\J$, the norms of $C_k$ and $\bar C_k$ are comparable. Expanding $\wedge^2C_k$ we find
+\begin{equation}\label{eq:visiblehidden}
+  c\Big(\omega(\bar C_k)+\frac{\norm{C_k^{\sf h}}^2}{|C_k|}\Big)\le\omega(C_k)\le C\Big(\omega(\bar C_k)+\frac{\norm{C_k^{\sf h}}^2}{|C_k|}\Big).
+\end{equation}
+
+\step{The hidden part.} Let $s'>s$ be another density with $\V_{s'}=\V$. By Lemma~\ref{lem:stable} and \eqref{eq:visiblehidden} the mean of $\norm{C_k^{\sf h}}_F^2/(\one\T C_kp)$ under $\xi_{s'}^{\otimes k}$ grows at most like $s'^{-k}e^{o(k)}$. This function is convex in each $w_i\in\im\J$ separately, being a quadratic form divided
+by a positive linear one. As $\nu\pe\xi_{s'}$, its mean under $\nu^{\otimes k}$ is not larger. So $s^k\,\E\norm{C_k^{\sf h}}^2/|C_k|\le(s/s')^ke^{o(k)}$.
+
+\step{The visible part.} Let $h\downarrow0$, $\bar\nu=\Pj_\#\nu$ and $\bar\nu_h=\Pj_\#\xi_{s+h}$, fixed points of the quotient. By \eqref{eq:Kdiff} for the quotient,
+\[
+  \bar\nu_h-\bar\nu=\mathcal S^*_{\Gamma_h}(\bar\nu_h-\bar\nu)+(K_{s+h}\bar\nu_h-K_s\bar\nu_h),\qquad\Gamma_h\to s\,\bar\nu\otimes\delta_{\bar B}.
+\]
+Both terms are non-negative on convex functions. Iterate, apply this to $\mathsf g(v)=|v|_2^2$ and divide by $h$. The left side stays bounded: by a martingale coupling it is at most $Ch^{-1}\int|u|_2^2\,d(\xi_{s+h}-\xi_s)$, and $\int|u|_2^2\,d\xi_{s'}$ is differentiable at $s$. Hence
+$\sum_ks^k\,\E\,\Xi(T_{\bar C_k}\mathsf g)<\infty$, where $\Xi$ is the derivative of $K_{s'}\bar\nu$ in $s'$ at $s$. Differentiating the Poisson series,
+\[
+  \Xi(g)=\E\Big[(w\T\bar Bv)\big(g(w')-g(w)-\nabla g(w)\cdot(w'-w)\big)\Big],\qquad w'=\frac{D_w\bar Bv}{w\T\bar Bv},\quad v,w\sim\bar\nu\text{ independent}.
+\]
+We claim that $\Xi(T_{\bar C}\mathsf g)\ge c\,\omega(\bar C)$ for all products $\bar C=\bar C_k$, with $c$ independent of $k$. Let $|\bar C|=1$. The vector $\mathsf a=\bar C\T\one$ has entries bounded below, and for a row $\mathsf b$ of $\bar C$ the contribution to $\Xi(T_{\bar C}\mathsf g)$ is the mean of
+\[
+  (w\T\bar Bv)\,(\mathsf a\cdot w')\Big(\frac{\mathsf b\cdot w'}{\mathsf a\cdot w'}-\frac{\mathsf b\cdot w}{\mathsf a\cdot w}\Big)^2 .
+\]
+It does not change if a multiple of $\mathsf a$ is added to $\mathsf b$. If it vanishes, the quotient $\mathsf b\cdot w/\mathsf a\cdot w$ does not change when a message from $\supp\bar\nu$ is added. Since $\supp\bar\nu$ is the closure of the points that are obtained from the posterior without messages by adding messages, the quotient is constant on
+$\supp\bar\nu$, which spans $\R^m$; so $\mathsf b$ is a multiple of $\mathsf a$. By compactness the contribution is at least $c$ times the squared distance of $\mathsf b$ from $\R\mathsf a$, and the sum over the rows is at least $c\norm{\wedge^2\bar C}^2$. This proves the claim. Therefore $s^k\E\,\omega(\bar C_k)\to0$. Since $|\bar C\bar C'|\ge c|\bar C||\bar C'|$ for
+products of this form, $\omega(\bar C\bar C')\le C\omega(\bar C)\omega(\bar C')$, and the decay is exponential.
+\end{proof}
+
+\subsection{Exchanging edges for marks}
+
+Let $\tau=M(\nu)$, a measure on vectors that are constant on classes, and let $\mathfrak m$ be a probability measure on a compact set of such vectors with positive entries; we fix it in \S\ref{subsec:expo}. Consider networks of density $x\in[0,s]$ with the field $y'\tau+z\,\mathfrak m$. On the path $y'=s-x$, $z=0$ edges are gradually replaced by marks that carry the same
+messages.
+
+\begin{lemma}\label{lem:path}
+There are an open set $\mathcal U\subset\R^3$ that contains all points $(x,s-x,0)$ with $0\le x\le s$, and constants $C$ and $\varrho<1$, such that the following holds for all $(x,y',z)\in\mathcal U$ with non-negative coordinates.
+\begin{enumerate}
+\item The set $\Mx$ at the density $x$ and the field $y'\tau+z\,\mathfrak m$ consists of one law $\nu(x,y',z)$. It is supported in $\im\J$ and depends continuously on the parameters, and $\nu(x,s-x,0)=\nu$. Its projection is the unique maximiser for the quotient, and $F$ has the same value for $\theta$ and for
+  $\theta/\V$.
+\item Lemma~\ref{lem:strictstable} holds with $x$ and $\nu(x,y',z)$ in place of $s$ and $\nu$, and with the constants $C$ and $\varrho$.
+\item $\big|\int g\,d\nu(x,s-x,z)-\int g\,d\nu\big|\le Cz\sup\norm{\nabla^2g}$ for all $g\in C^2$.
+\end{enumerate}
+The same is true if $B$ is replaced by $B-\gamma\one\one\T$ with a sufficiently small $\gamma\ge0$, and $\nu$ by the corresponding maximiser at $s$.
+\end{lemma}
+
+\begin{proof}
+\step{On the path.} In the proof of Theorem~\ref{thm:least} take $\alpha=\nu$. Since $\nu$ is the only maximiser at $s$, the limit $\mu$ there equals $\nu$, and it was shown that the function $G$ vanishes:
+\begin{equation}\label{eq:pathvalue}
+  F\big(x,(s-x)\tau\big)=\psi(s\tau)-x\,H(\nu)=\Phi_{x,(s-x)\tau}(\nu)\qquad(0\le x\le s).
+\end{equation}
+So $\nu$ is a maximiser at every point of the path. Let $0<x<s$ and let $\alpha\ne\nu$ be another maximiser there, with $\alpha\pe\nu$ or $\nu\pe\alpha$. If $x$ increases by $h$, messages of law $M(\nu)$ are replaced by messages of law $M(\alpha)$, so $\alpha$ becomes a super- or subsolution, and as in \eqref{eq:Gslope}
+\[
+  F\big(x+h,(s-x-h)\tau\big)-\Phi_{x+h,(s-x-h)\tau}(\nu)\ge h\big[H(\alpha)-H(\nu)-\Lambda_{M(\nu)}(\alpha-\nu)\big]+o(h)>0
+\]
+by Lemma~\ref{lem:gap}, which contradicts \eqref{eq:pathvalue}; for pairs the expression in brackets is a quadratic form in $\alpha-\nu$, so the order of the two laws does not matter. By Theorem~\ref{thm:least} the smallest maximiser is comparable with $\nu$; so it equals $\nu$. Hence the canonical law is comparable with $\nu$ and also equals $\nu$, and by Theorem~\ref{thm:least} there is no other maximiser.
+
+\step{Near the path.} On measures of mass zero and mean zero consider $\norm\eta_{(2)}=\sup\{|\int g\,d\eta|:\norm{\nabla^2g}\le1\}$, which metrises weak convergence on $\Pp$. For $\mathsf x=Cv/|Cv|$ the second derivative of $T_Cg$ at $v$ in the direction $e$ is
+$|Cv|^{-1}\nabla^2g(\mathsf x)[e',e']$ with $e'=(I-\mathsf x\one\T)Ce$, and $|e'|\le C'\norm{\wedge^2C}/|C|$. So $\norm{\nabla^2T_Cg}\le C'\omega(C)\sup\norm{\nabla^2g}$. By \eqref{eq:Kdiff} and Lemma~\ref{lem:strictstable}, with step measures of mass $x\le s$, some fixed power of $K$ contracts $\norm\cdot_{(2)}$ by the factor $\frac12$ near $\nu$, for all parameters near
+the path, also if $B$ is slightly changed: for a fixed number of steps all expectations are continuous. So near $\nu$ there is at most one fixed point. The function $F$ is Lipschitz in the entries of $B$, because $f_n$ is, uniformly in $n$: one more edge changes the logarithm of the likelihood ratio by a bounded amount. So $\Mx$ is upper semicontinuous in all parameters including $B$, near the
+path all maximisers are close to $\nu$, and $\Mx$ has one element. The same applies to the quotient; the lift of its maximiser, as in Lemma~\ref{lem:support}(iii), is a fixed point near $\nu$, hence equal to the maximiser of $\theta$. This gives (i); (ii) follows by continuity and submultiplicativity, and (iii) from the contraction, because a field of mass $z$ changes $K\nu$ by $O(z)$
+in the norm $\norm\cdot_{(2)}$.
+
+\step{Smaller matrices.} Let $B_\gamma=B-\gamma\one\one\T$. The partition $\V$ is equitable for $B_\gamma$ as well. For small $\gamma$ there is one maximiser $\nu_\gamma$ at $(s,0)$, and it is close to $\nu$. Let $\tau_\gamma$ be the law of $B_\gamma u$, $u\sim\nu_\gamma$. The points $(x,(s-x)\tau_\gamma)$ with the matrix $B_\gamma$ are close to the path, and $\nu_\gamma$ is a fixed point at
+each of them. So all that was proved near the path holds near these points, with $\nu_\gamma$ in place of $\nu$.
+\end{proof}
+
+\subsection{Exponential bounds}\label{subsec:expo}
+
+Let $\mathfrak m$ be a purely atomic probability measure on a box in $(0,\infty)^m$ whose atoms span $\R^m$, are dense in a neighbourhood of $\one$ and are not atoms of $\tau$. In this section squares $|\cdot|^2$ of vectors refer to the Euclidean norm. We regard vectors in $\R^m$ as functions on $[q]$ that are constant on classes. Fix $b>0$ small, such that $(x,s-x,z)\in\mathcal U$ for $0\le x\le s$, $0\le z\le2b$. For $0<z\le b$ let $\mathcal Y=\mathcal Y(x,z)$ be the
+network of density $x$ together with marks with the field $(s-x)\tau+z\,\mathfrak m$. Given the classes, the marks have the same law for $\theta$ and for $\theta/\V$. We write $\mathbf P$ and $\mathbf Q$ for the laws of the labels and $\mathcal Y$ in the two models and $X_i=e_{A(\sigma_i)}\in\R^m$ for the indicator of the class of $i$. Let $U_i$ and $V_i$ be the
+posterior means of $X_i$ given $\mathcal Y$ under $\mathbf P$ and $\mathbf Q$, and $\mathsf K^{\mathbf P},\mathsf K^{\mathbf Q}$ the posterior covariance matrices of $(X_1,\dots,X_n)$, with blocks $\mathsf K_{ij}$. Let $\bar\nu_{x,z}$ be the projection of $\nu(x,s-x,z)$.
+
+\begin{lemma}\label{lem:expo}
+Let $0<a<b$. For every $\epsilon>0$ there is a $c_\epsilon>0$ such that for large $n$, $0\le x\le t$, $a\le z\le b$ and $\mathbf S\in\{\mathbf P,\mathbf Q\}$ each of the following events has $\mathbf S$-probability at most $e^{-c_\epsilon n}$. Here $W_i=\E_{\mathbf S}[X_i\mid\mathcal Y]$.
+\begin{enumerate}
+\item The distance of $n^{-1}\sum_i\delta_{W_i}$ from $\bar\nu_{x,z}$, in a fixed metric for weak convergence, exceeds $\epsilon$.
+\item $\big|n^{-1}\sum_ig_i\cdot(X_i-W_i)\big|>\epsilon$, where the $g_i$ are functions of $\mathcal Y$ and of randomness independent of the labels given $\mathcal Y$, with $|g_i|\le1$; $c_\epsilon$ does not depend on them.
+\item $\norm{\mathsf K^{\mathbf S}}_{\rm op}>\epsilon n$.
+\end{enumerate}
+Moreover $\mathbf P\big(n^{-1}\sum_i|\E_{\mathbf P}[\varphi(\sigma_i)\mid\mathcal Y]|^2>\epsilon\big)\le e^{-c_\epsilon n}$ for every $\varphi:[q]\to[-1,1]$ with mean zero on all classes of $\V$. All this remains true if $\mathcal Y$ contains additional marks with fields on $\Bx$ whose mass tends to zero as $n\to\infty$.
+\end{lemma}
+
+The proof uses only Lemma~\ref{lem:path}(i). So the lemma also holds for the network of density $x$ with the field $y'\tau+z\,\mathfrak m$, uniformly for $(x,y',z)$ in a compact subset of $\mathcal U$ with $x,y'\ge0$ and $z>0$, with the projection of $\nu(x,y',z)$ in place of $\bar\nu_{x,z}$. This is used in Appendix~\ref{app:inside}.
+
+\begin{proof}
+Let $\ell_{\mathbf S}$ be the logarithm of the likelihood ratio of $\mathcal Y$ with respect to the null model. Given the labels it is a function of independent Poisson variables that changes by at most $C$ with every relation or mark, and the conditional mean changes by at most $C$ if one label is changed. So
+$\mathbf S(|\ell_{\mathbf S}/n-F|>\epsilon)\le e^{-cn}$, where $F$ is the limit, which is the same in both models.
+
+Let $\mathbf T$ be a sequence of laws of labels, data and additional randomness with $D(\mathbf T\,\Vert\,\mathbf S)=o(n)$, along a sequence of parameters that converges to $(x,z)$. Put $u_i=\E_{\mathbf S}[e_{\sigma_i}\mid\mathcal Y]$ and $u_i^*=\E_{\mathbf T}[e_{\sigma_i}\mid\mathcal Y]$, where $\mathcal Y$ includes the additional randomness, and $\mu=\nu(x,s-x,z)$. For $\mathbf S=\mathbf Q$ labels are to be read as classes, and $\mu$ as its projection. We show that
+\begin{equation}\label{eq:tilt}
+  \limsup_n\frac1n\sum_i\E_{\mathbf T}\Lambda(h\cdot u_i^*)\le\Lambda_h(\mu)\quad(h\in\Bx),\qquad
+  \frac1n\sum_i\E_{\mathbf T}|X_i^*-W_i|^2\to0,
+\end{equation}
+with $X_i^*=\E_{\mathbf T}[X_i\mid\mathcal Y]$, and that the first relation holds with equality if $h$ is an atom of $\mathfrak m$.
+
+\step{Forward.} Add marks with field $\delta\cdot\delta_h$, generated from the labels as in the model. Then $D(\mathbf T\,\Vert\,\mathbf S)$ does not change. The mean of the increment of $\ell_{\mathbf S}$ under $\mathbf T$, divided by $n$, converges to the increment of $F$, because a cost $o(n)$ preserves exponential bounds. This mean is the divergence of the predictive law of
+the new marks under $\mathbf T$ from the null law minus the divergence of this predictive law from the one under $\mathbf S$. The second term is $o(n)$, and the first is at least $n\delta$ times the average of $\E_{\mathbf T}\Lambda(h\cdot u_i^*)$, as in \eqref{eq:forward}. Divide by $n\delta$ and let $n\to\infty$, $\delta\downarrow0$; the right derivative of $F$ is $\Lambda_h(\mu)$.
+
+\step{Backward.} Let $h$ be an atom. Select each mark of type $h$ with probability $\delta/(z\,\mathfrak m(\{h\}))$ and give the selected marks independent uniform times in $[0,\delta]$. Let $\mathcal Y_-$ be the network and the marks without the selected marks and without the additional randomness, and $Z_i(r)$ the mean of $h\cdot e_{\sigma_i}$ under $\mathbf S$ given $\mathcal Y_-$ and the selected marks before time $r$. As in
+\eqref{eq:backward},
+\[
+  \ell_{\mathbf S}(\mathcal Y)-\ell_{\mathbf S}(\mathcal Y_-)=\mathcal N+\sum_i\int_0^\delta\big[(h\cdot e_{\sigma_i})\log Z_i(r)-Z_i(r)+1\big]dr ,
+\]
+where $\mathcal N$ is a martingale with bounded jumps and $\log\E_{\mathbf S}e^{\kappa\mathcal N}\le Cn\kappa^2$ for small $\kappa$; by the entropy inequality $\E_{\mathbf T}\mathcal N=o(n)$. Under $\mathbf T$ we may replace $h\cdot e_{\sigma_i}$ by $h\cdot u_i^*$. With ${\rm Br}(u,v)=u\log\frac uv-u+v$ we have $u\log v-v+1=\Lambda(u)-{\rm Br}(u,v)$, and the left derivative of $F$ is
+also $\Lambda_h(\mu)$: removing a field $r\delta_h$ gives a canonical law between those for $z-r/\mathfrak m(\{h\})$ and for $z$, and these are continuous in $z$. So
+\[
+  \frac1n\sum_i\E_{\mathbf T}\Lambda(h\cdot u_i^*)-\frac1{n\delta}\sum_i\int_0^\delta\E_{\mathbf T}{\rm Br}(h\cdot u_i^*,Z_i(r))\,dr\ \ge\ \Lambda_h(\mu)-o(1)
+\]
+as first $n\to\infty$ and then $\delta\downarrow0$.
+Together with the forward part this gives equality in \eqref{eq:tilt} and $(n\delta)^{-1}\sum_i\int_0^\delta\E_{\mathbf T}(h\cdot u_i^*-Z_i(r))^2dr\to0$. Now let $\mathbf T^0$ have the same law of $\mathcal Y$ as $\mathbf T$ and the posterior law of $\mathbf S$ for the labels. Then $D(\mathbf T^0\,\Vert\,\mathbf S)=o(n)$, and the same conclusion holds with $u_i$ in place of
+$u_i^*$ and with the same $Z_i(r)$. So $n^{-1}\sum_i\E_{\mathbf T}(h\cdot(u_i^*-u_i))^2\to0$. Since the atoms span $\R^m$, this proves \eqref{eq:tilt}; applied to $\mathbf T^0$, \eqref{eq:tilt} holds for the $u_i$ as well.
+
+\step{Conclusion.} If one of the events had $\mathbf S$-probability at least $e^{-o(n)}$ along a subsequence, let $\mathbf T$ be $\mathbf S$ conditioned on it; then $D(\mathbf T\,\Vert\,\mathbf S)=o(n)$. For (i) it suffices to consider deviations of finitely many probes $\Lambda_h$ with atoms $h$ near $\one$, in one direction, and \eqref{eq:tilt} for $u_i$ gives a contradiction. For (ii),
+after splitting according to the sign, $\epsilon\le|\E_{\mathbf T}n^{-1}\sum_ig_i\cdot(X_i^*-W_i)|\to0$. For the last statement take $h=\one\pm\frac12\varphi$; then $\Lambda_h(\mu)=\Lambda(1)=0$, and \eqref{eq:tilt} for $u_i$ contradicts the event. Finally, if $\norm{\mathsf K^{\mathbf S}}_{\rm op}>\epsilon n$ let $v$ be a unit eigenvector for the largest eigenvalue. Its blocks satisfy
+$|v_i|\le C/(\epsilon\sqrt n)$. Given $\mathcal Y$, the variable in (ii) with $g_i=\epsilon\sqrt n\,v_i/C$ is bounded and has a variance at least $c\,\epsilon^3$; so it exceeds a constant with probability bounded below, and (iii) follows from (ii).
+\end{proof}
+
+If $\mathcal Y^-$ is obtained from $\mathcal Y$ by deleting each mark of the field $z\,\mathfrak m$ independently with probability $\delta/z$, and $W_i^-$ are the corresponding posterior vectors, then for every $\epsilon>0$ and sufficiently small $\delta>0$
+\begin{equation}\label{eq:training}
+  \mathbf S\Big(\frac1n\sum_i|W_i-W_i^-|^2>\epsilon\Big)\le e^{-c_\epsilon n}.
+\end{equation}
+Indeed the averages of $|W_i|^2$ and $|W_i^-|^2$ are close by (i) and continuity, and the average of $W_i^-\cdot(W_i-W_i^-)$ is small by (ii), applied to both sets of data with the weights $W_i^-$.
+
+\subsection{The divergence along the path}
+
+Let $\mathsf D(x,z)$ be the divergence of the law of $\mathcal Y(x,z)$ under $\mathbf P$ from its law under $\mathbf Q$. Comparing the joint laws of labels and data we see that $\mathsf D\le Cn$, and $\mathsf D(0,z)=0$, because without edges the two models coincide. An event $E$ that depends on $\mathcal Y$ satisfies
+\begin{equation}\label{eq:badevents}
+  \mathbf P(E)\le\frac{\mathsf D+\log2}{\log(1/\mathbf Q(E))} .
+\end{equation}
+So the exceptional events of Lemma~\ref{lem:expo} for $\mathbf S=\mathbf Q$ have $\mathbf P$-probability at most $C_\epsilon(1+\mathsf D)/n$. This is just enough for what follows. Let $\E$ be the expectation under $\mathbf P$, and
+\begin{equation}\label{eq:Jn}
+  J_n(x,z)=\frac1n\sum_{i<j}\E\big(e_{ij}\big)^2,\qquad e_{ij}=\E\big[B^\circ_{\sigma_i\sigma_j}\mid\mathcal Y\big].
+\end{equation}
+
+\begin{proposition}\label{prop:Dineq}
+There is a constant $C_0$, and for all $0<a<b$ and $0<\epsilon<1$ there is a constant $C_\epsilon=C_{\epsilon,a}$ such that for all large $n$
+\begin{equation}\label{eq:Dineq}
+  \partial_x\mathsf D\le(C_0z+\epsilon)\,\partial_z\mathsf D+C_\epsilon\,(1+\mathsf D+J_n)+\frac{C_\epsilon}n\,\partial_z^2\mathsf D\qquad(0\le x\le t,\ a\le z\le b).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $\delta_i=U_i-V_i$. We write $C$ for constants that do not depend on $\epsilon$; in each step $\epsilon$ is an arbitrary small number.
+
+\step{First derivatives.} Let $\hat b_{ij}=\E_{\mathbf P}[B_{\sigma_i\sigma_j}\mid\mathcal Y]$ and $\hat q_{ij}=\E_{\mathbf Q}[\bar B_{A_iA_j}\mid\mathcal Y]$. By the chain rule
+\begin{equation}\label{eq:Dfirst}
+\begin{split}
+  \partial_z\mathsf D&=\sum_i\E\int{\rm Br}(h\cdot U_i,h\cdot V_i)\,\mathfrak m(dh)\ \asymp\ \E\sum_i|\delta_i|^2,\\
+  \partial_x\mathsf D&=\frac1{n-1}\sum_{i<j}\E\,{\rm Br}(\hat b_{ij},\hat q_{ij})-\mathsf T,\qquad\mathsf T=\sum_i\E\int{\rm Br}(U_i\cdot\bar Bw,V_i\cdot\bar Bw)\,\bar\nu(dw).
+\end{split}
+\end{equation}
+The last term comes from the decrease of the field $(s-x)\tau$.
+
+\step{Second derivative.} We have
+\begin{equation}\label{eq:Dzz}
+  \partial_z^2\mathsf D\ge c_1\,\E\norm{\mathsf K^{\mathbf P}-\mathsf K^{\mathbf Q}}_F^2-\epsilon n\,\partial_z\mathsf D-C_\epsilon n(1+\mathsf D).
+\end{equation}
+To see this let $I=(i,h)$ and $I'=(j,h')$ stand for a vertex and a mark, $\mathsf p_I=h\cdot U_i$, $\mathsf r_I=h\cdot V_i$, $\mathsf d_I=\mathsf p_I-\mathsf r_I$, and let $\alpha,\beta$ be the numbers $h\T\mathsf K_{ij}h'$ for $\mathbf P$ and $\mathbf Q$. When a mark $I'$ arrives, $\mathsf p_I$ and $\mathsf r_I$ jump by $\alpha/\mathsf p_{I'}$ and $\beta/\mathsf r_{I'}$; between arrivals they have
+compensating drifts. The function ${\rm Br}(\mathsf p,\mathsf r)=\mathsf r\Lambda(\mathsf p/\mathsf r)$ has the derivative $-(\mathsf p-\mathsf r)/\mathsf r$ in $\mathsf r$, and its remainder after the first order Taylor polynomial is
+$\mathsf r'{\rm Br}(\mathsf p'/\mathsf r',\mathsf p/\mathsf r)$. Therefore, with sums that include integrals over $\mathfrak m$ and primes for the values after the jump,
+\[
+  \partial_z^2\mathsf D=\E\Big[-\sum_{I,I'}\frac{\mathsf d_I\,\mathsf d_{I'}\,\beta}{\mathsf r_I\,\mathsf r_{I'}}+\sum_{I,I'}\mathsf p_{I'}\,\mathsf r_I'\,{\rm Br}\Big(\frac{\mathsf p_I'}{\mathsf r_I'},\frac{\mathsf p_I}{\mathsf r_I}\Big)\Big].
+\]
+The first sum is a quadratic form of $\mathsf K^{\mathbf Q}$ and at most $C\norm{\mathsf K^{\mathbf Q}}_{\rm op}\sum_i|\delta_i|^2$. In the second sum $\mathsf p_I'/\mathsf r_I'-\mathsf p_I/\mathsf r_I$ equals $(\alpha-\beta)/(\mathsf p_{I'}\mathsf r_I')$ up to an error $C(|\mathsf d_I|+|\mathsf d_{I'}|)|\beta|$, so each term is at least
+$c(\alpha-\beta)^2-C(\mathsf d_I^2+\mathsf d_{I'}^2)\beta^2$. As $\sum_j\norm{\mathsf K_{ij}^{\mathbf Q}}^2\le C\norm{\mathsf K^{\mathbf Q}}_{\rm op}$ and the atoms span $\R^m$, we get \eqref{eq:Dzz} with $C\norm{\mathsf K^{\mathbf Q}}_{\rm op}\sum_i|\delta_i|^2$ as error. Use Lemma~\ref{lem:expo}(iii) and, on the exceptional event, the trivial bound $Cn^2$ and
+\eqref{eq:badevents}.
+
+\step{Calibration.} For every continuous $g$ on $\Delta_m^2$ with values in $\R^m$, with $C_\epsilon$ depending also on $g$,
+\begin{equation}\label{eq:calib}
+  \frac1n\E\Big(\sum_i\delta_i\cdot g(U_i,V_i)\Big)^2\le\epsilon\,\partial_z\mathsf D+C_\epsilon(1+\mathsf D).
+\end{equation}
+Delete marks as for \eqref{eq:training} and let $g_i^-=g(U_i^-,V_i^-)$. By \eqref{eq:training}, uniform continuity, and \eqref{eq:badevents} on the exceptional events, we may replace $g(U_i,V_i)$ by $g_i^-$ at the cost of $\epsilon\,\partial_z\mathsf D+C_\epsilon(1+\mathsf D)$. From the deleted marks at $i$ form a linear statistic $\mathsf t_i$ whose mean, given the label, is
+$X_i$ in both models. For $\mathbf S\in\{\mathbf P,\mathbf Q\}$, with $W_i=U_i$, respectively $V_i$, Jensen's inequality gives
+\[
+  \log\E_{\mathbf S}\exp\{\kappa\,\mathsf L_{\mathbf S}\}\le C_\epsilon n\kappa^2\quad(|\kappa|\le c_\epsilon),\qquad\mathsf L_{\mathbf S}=\sum_ig_i^-\cdot(W_i-\mathsf t_i).
+\]
+So $\mathsf L_{\mathbf S}/\sqrt n$, truncated at $\pm C\sqrt n$, has a Gaussian tail under $\mathbf S$. By the entropy inequality the second moment of the truncated $\mathsf L_{\mathbf Q}/\sqrt n$ under $\mathbf P$ is at most $C_\epsilon(1+\mathsf D)$. Since $\mathsf L_{\mathbf P}-\mathsf L_{\mathbf Q}=\sum_i\delta_i\cdot g_i^-$ is at most $Cn$ in absolute value, \eqref{eq:calib} follows.
+
+\step{From joint to marginal predictions.} Let $a_{ij}=U_i\T\bar BU_j$, $b_{ij}=V_i\T\bar BV_j$. By \eqref{eq:Bcirc}
+\[
+  \hat b_{ij}=a_{ij}+\tr(\bar B\mathsf K_{ji}^{\mathbf P})+e_{ij},\qquad\hat q_{ij}=b_{ij}+\tr(\bar B\mathsf K_{ji}^{\mathbf Q}).
+\]
+Write ${\rm Br}(u,v)=(u-v)^2\mathsf k(u,v)$ with a smooth positive function $\mathsf k$. We have $|a_{ij}-b_{ij}|\le C(|\delta_i|+|\delta_j|)$, and
+$\sum_j\norm{\mathsf K_{ij}}\le C(n\norm{\mathsf K}_{\rm op})^{1/2}$, which is at most $\epsilon n$ outside exceptional events. Hence
+\begin{equation}\label{eq:joint}
+  \frac1{n-1}\sum_{i<j}\E\,{\rm Br}(\hat b_{ij},\hat q_{ij})\le\frac1{n-1}\sum_{i<j}\E\,{\rm Br}(a_{ij},b_{ij})+\epsilon\,\partial_z\mathsf D+C_\epsilon\Big(1+\mathsf D+J_n+\frac1n\E\norm{\mathsf K^{\mathbf P}-\mathsf K^{\mathbf Q}}_F^2\Big).
+\end{equation}
+
+\step{The main term.} Consider
+\[
+  \mathsf l_{ij}={\rm Br}(U_i\T\bar BU_j,V_i\T\bar BV_j)-{\rm Br}(U_i\T\bar BU_j,V_i\T\bar BU_j)-{\rm Br}(U_i\T\bar BU_j,U_i\T\bar BV_j).
+\]
+Since ${\rm Br}(u,u)=0$, this is a mixed second difference in $V_i$ and $V_j$ for fixed $U_i,U_j$, so $\mathsf l_{ij}=\delta_i\T\mathsf A(U_i,V_i,U_j,V_j)\,\delta_j$ with a continuous matrix function $\mathsf A$. Approximate $\mathsf A$ uniformly by a finite sum of products $g(U_i,V_i)\,g'(U_j,V_j)\T$ and use \eqref{eq:calib}; then
+\[
+  \frac1n\E\sum_{i<j}\mathsf l_{ij}\le\epsilon\,\partial_z\mathsf D+C_\epsilon(1+\mathsf D).
+\]
+The two other terms together give, up to $O(1)$, at most
+\[
+  \frac1n\sum_{i,j}\E\,{\rm Br}(U_i\T\bar BU_j,V_i\T\bar BU_j)=\sum_i\E\int{\rm Br}(U_i\T\bar Bw,V_i\T\bar Bw)\,\hat{\mathsf m}(dw)
+\]
+with the empirical law $\hat{\mathsf m}$ of the $U_j$. As functions of $w$ the integrands, divided by $|\delta_i|^2$, are bounded in $C^2$. By Lemma~\ref{lem:expo}(i) for $\mathbf P$ we may replace $\hat{\mathsf m}$ by $\bar\nu_{x,z}$ at the cost of $\epsilon\,\partial_z\mathsf D+o(1)$, and by Lemma~\ref{lem:path}(iii) $\bar\nu_{x,z}$ by $\bar\nu$
+at the cost of $C_0z\,\partial_z\mathsf D$. The result is $\mathsf T$. So
+\begin{equation}\label{eq:main}
+  \frac1{n-1}\sum_{i<j}\E\,{\rm Br}(a_{ij},b_{ij})\le\mathsf T+(C_0z+\epsilon)\,\partial_z\mathsf D+C_\epsilon(1+\mathsf D).
+\end{equation}
+In \eqref{eq:Dfirst} the term $\mathsf T$ cancels. Combine \eqref{eq:joint}, \eqref{eq:main} and \eqref{eq:Dzz}; choose the accuracy in \eqref{eq:Dzz} last.
+\end{proof}
+
+It is essential that $\mathsf T$ appears in \eqref{eq:main} with the constant one. This is the reason for replacing edges by marks that carry the \emph{same} messages.
+
+\begin{proposition}\label{prop:Jbound}
+For $0<a<b$ we have $\sup_n\sup\{J_n(x,z):0\le x\le t,\ a\le z\le b\}<\infty$.
+\end{proposition}
+
+This is a bound of the order $n^{-1}$ for the mean square correlation of two vertices inside the classes, under the true model only. The proof is given in Appendix~\ref{app:inside}.
+
+\begin{proof}[Proof of $D(\mathbf P_n\,\Vert\,\mathbf Q_n)=O(1)$]
+Let $\kappa=C_0+1$, $a=\frac14be^{-\kappa t}$ and $\epsilon<a$, and let $\mathsf w$ be a smooth probability density supported in $(\frac b2,b)$. Put
+\[
+  \mathsf I(x)=\int\mathsf w(r)\,\mathsf D(x,re^{-\kappa x})\,dr .
+\]
+When \eqref{eq:Dineq} is inserted in $\mathsf I'(x)$, the coefficient of $\partial_z\mathsf D\ge0$ is $C_0z+\epsilon-\kappa z<0$, and this term can be dropped. The term with $\partial_z^2\mathsf D$ is integrated by parts twice; since $\mathsf D\le Cn$, it contributes $O(1)$. So $\mathsf I'\le C(1+\mathsf I)$ by Proposition~\ref{prop:Jbound}, and $\mathsf I(0)=0$. Hence
+$\mathsf I(t)\le C$. Forgetting the marks does not increase the divergence.
+\end{proof}
+
+\subsection{From one direction to both}\label{subsec:reverse}
+
+Since $D(\mathbf P_n\,\Vert\,\mathbf Q_n)$ is bounded, \eqref{eq:badevents} shows that events whose probability tends to zero under $\mathbf Q_n$ have the same property under $\mathbf P_n$. We now prove the converse. The idea is to start from a slightly more informative pair of networks, for which the same direction is already known, and to use that added noise spreads probability.
+
+By Lemma~\ref{lem:path} the argument above applies as well to the matrix $B-\gamma\one\one\T$ with a small $\gamma>0$ and to every end point $t'<s$ in place of $t$. Here $\mathfrak m$ is chosen after $\gamma$, on the same box and such that its atoms are not atoms of $\tau_\gamma$; the bound for $\gamma$ in Lemma~\ref{lem:path} depends only on this box. Fix such $\gamma>0$ and $t'\in(t,s)$, and let $\mathbf P_n'$, $\mathbf Q_n'$ be the laws of the networks with the means $t'(B_{ab}-\gamma)/(n-1)$ and $t'(\bar B_{AA'}-\gamma)/(n-1)$. Keep each edge with probability $t/t'$ and add
+independent edges with mean $t\gamma/(n-1)$ for every pair. This defines a Markov kernel $\mathfrak k(G',\cdot)$ that maps $\mathbf P_n'$ to $\mathbf P_n$ and $\mathbf Q_n'$ to $\mathbf Q_n$.
+
+Let $\mathbf Q_n(E_n)\ge c_0>0$ along a subsequence. We show that $\mathbf P_n(E_n)$ is bounded below. We may assume that $E_n$ is invariant under permutations of the vertices: otherwise let $\mathsf f_n$ be the average of $\one_{E_n}$ over all permutations and replace $E_n$ by $\{\mathsf f_n\ge c_0/2\}$ and $c_0$ by $c_0/2$. It is enough to prove
+\begin{equation}\label{eq:spread}
+  \lim_{\eta\downarrow0}\limsup_n\mathbf Q_n'\big(\mathfrak k(G',E_n)\le\eta\big)=0 .
+\end{equation}
+Indeed, events of small $\mathbf Q_n'$-probability have small $\mathbf P_n'$-probability. So \eqref{eq:spread} implies that for some $\eta>0$ and all large $n$ the event $\{\mathfrak k(G',E_n)\le\eta\}$ has $\mathbf P_n'$-probability at most $\frac12$, and then $\mathbf P_n(E_n)\ge\eta/2$.
+
+\step{Typical class sizes.} Let $N$ be the vector of class sizes under $\mathbf Q_n$. We claim that for every $\mathsf R<\infty$ there is a number $c(\mathsf R)>0$ such that, for large $n$,
+\[
+  \mathbf Q_n(E_n\mid N=N^0)\ge c(\mathsf R)\qquad\text{whenever }|N^0-n\bar p|\le\mathsf R\sqrt n .
+\]
+Apply Lemma~\ref{lem:sizes} to the model $\theta/\V$, whose labels are the classes. In its notation consider the event that $E_n$ occurs, $|\mathsf U|\le(1-c_2)n$ and $\big|N^{\mathsf U}-|\mathsf U|\,\bar p\big|\le\mathsf R'\sqrt n$. If $\mathsf R'$ is large, its probability for independent classes is at least $c_0/2$ for all large $n$, and conditioning on $N=N^0$
+decreases it at most by the factor $c(\mathsf R,\mathsf R')$.
+
+\step{Noise.} Let $\bm A$ denote the classes of all vertices, drawn under $\mathbf Q_n'$, and $(G',G)$ the two networks coupled by $\mathfrak k$. Given $\bm A$, the pairs of counts $(G'_{ij},G_{ij})$ are independent for different pairs of vertices. Each consists of two Poisson variables with a common part, whose mean is at most $\varrho_0<1$ times the means of both variables. By the reverse
+hypercontractive inequality of Mossel, Oleszkiewicz and Sen \cite{MOS13} for product spaces,
+\begin{equation}\label{eq:mos}
+  \P(G'\in\mathcal E',\,G\in\mathcal E\mid\bm A)\ge\big[\P(G'\in\mathcal E'\mid\bm A)\,\P(G\in\mathcal E\mid\bm A)\big]^{\mathsf q},\qquad\mathsf q=\frac1{1-\sqrt{\varrho_0}} .
+\end{equation}
+Let us explain how this follows. For a product space and the operator $T$ that resamples each coordinate independently with probability $1-\varrho_0$ they prove $\norm{Tg}_{q_0}\ge\norm g_{p_0}$ for $g\ge0$ and $q_0<p_0<1$ with $(1-q_0)/(1-p_0)\le1/\varrho_0$. Take $p_0=1-\sqrt{\varrho_0}$ and $q_0=p_0/(p_0-1)$, and use the reverse H\"older inequality. This is \eqref{eq:mos} on the product space. Dividing
+the means into small Bernoulli variables we obtain it for pairs of Poisson variables with equal means, whose common part has $\varrho_0$ times this mean. In general, if the common part of a pair has mean $\kappa$, both variables contain such a pair with means $\kappa/\varrho_0$, and the remaining parts are independent; condition on them and use Jensen's inequality.
+
+Let $\mathcal E'=\{G':\mathfrak k(G',E_n)\le\eta\}$ and $\mathsf u=\P(\mathcal E'\mid\bm A)$. Since $\mathfrak k$ does not depend on $\bm A$, the left side of \eqref{eq:mos} with $\mathcal E=E_n$ is at most $\eta\,\mathsf u$. If the class sizes are within $\mathsf R\sqrt n$ of $n\bar p$, the invariance of $E_n$ and the previous step give $\P(G\in E_n\mid\bm A)\ge c(\mathsf R)$. So
+$\mathsf u^{\mathsf q-1}\le\eta\,c(\mathsf R)^{-\mathsf q}$, which tends to zero with $\eta$. As $\mathsf R$ is arbitrary, \eqref{eq:spread} follows.
+
+This proves Theorem~\ref{thm:contig} for Poisson networks. For simple networks apply Lemma~\ref{lem:simple}(ii). The divergence of the indicators of positive counts is not larger, and replacing their means $1-e^{-x}$ by $x$ changes it by $O(1)$, because \eqref{eq:edit} also holds when the reference law is a mixture, as shown in the proof of Lemma~\ref{lem:simple}(i).\qed

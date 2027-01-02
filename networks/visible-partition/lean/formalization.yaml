@@ -1,0 +1,274 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The finest visible partition of a sparse network"
+  description: >-
+    A sparse random network is observed once. Its vertices carry hidden labels, drawn
+    independently from a finite set, and two vertices with the labels a and b are joined
+    with probability t B(a,b) / (n - 1), independently for all pairs. This is a stochastic
+    block model with bounded mean degree. All label probabilities and all intensities
+    B(a,b) are positive, and B is symmetric; nothing else is assumed. The formalization
+    determines which labels can be told apart in such a network. A partition of the labels
+    is equitable if the labels of a class have the same mean intensity towards every
+    class; merging each class then gives a quotient of the model. Relative entropies are
+    taken with respect to the network in which every pair is joined with probability t /
+    (n - 1). At every density t there is a coarsest equitable partition whose quotient has
+    the same limiting relative entropy per vertex as the model itself. Its classes, and no
+    finer ones, can be told apart with probability tending to one. One estimator, which
+    does not know the model, finds the number of these classes, their probabilities, and t
+    times the mean intensities between them with an error of order n^(-1/2), and this
+    order is optimal. The partition becomes finer as the density grows and changes at
+    fewer densities than there are labels. At such a density a second partition, which may
+    coincide with the first, describes what can be recovered with positive probability. The
+    relative entropy of a finite network differs from its limit by O(n^(-1/2)) per vertex,
+    uniformly on compact sets of densities. The network and the network whose labels are
+    merged according to the partition just above t are mutually contiguous, so no test
+    distinguishes them with error probabilities tending to zero.
+  authors:
+    - "Tianhao Huang"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tianhao Huang"
+
+classification:
+  arxiv: [math.PR, math.ST]
+  msc2020: [60C05, 62H30, 05C80, 94A17, 60K35]
+
+sources:
+  - title: "The finest visible partition of a sparse network"
+    authors:
+      - "Tianhao Huang"
+    id: "hexagon:HEXAGON_IDv1"
+    type: paper
+    location: "https://hexagonmath.org/HEXAGON_IDv1"
+    relationship: formalizes
+    note: >-
+      Preprint, not peer reviewed. The formalization covers Theorems 1.1, 1.4, 1.5 (i),
+      1.6 (i) and 1.9 for simple graphs with one type of edge.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Asymptotic analysis of the stochastic block model for modular networks and its algorithmic applications"
+    authors:
+      - "Aurelien Decelle"
+      - "Florent Krzakala"
+      - "Cristopher Moore"
+      - "Lenka Zdeborová"
+    id: "doi:10.1103/PhysRevE.84.066106"
+    type: paper
+    location: "Phys. Rev. E 84, 066106, 2011"
+    relationship: background
+    note: >-
+      Predicts when communities can be recovered in sparse networks. The predictions
+      started the mathematical work on the problem.
+  - title: "Community detection and stochastic block models: recent developments"
+    authors:
+      - "Emmanuel Abbe"
+    id: "arXiv:1703.10146"
+    type: paper
+    location: "J. Mach. Learn. Res. 18(177), 2018"
+    relationship: background
+    note: >-
+      Survey. Lists the exact information-theoretic threshold for more than two
+      communities and the learning of general sparse models among the open problems.
+  - title: "Estimating the number of communities by spectral methods"
+    authors:
+      - "Can M. Le"
+      - "Elizaveta Levina"
+    id: "doi:10.1214/21-EJS1971"
+    type: paper
+    location: "Electron. J. Stat. 16(1), 3315-3342, 2022"
+    relationship: background
+    note: >-
+      Asks for the exact condition under which the number of communities can be estimated.
+  - title: "Information-theoretic thresholds from the cavity method"
+    authors:
+      - "Amin Coja-Oghlan"
+      - "Florent Krzakala"
+      - "Will Perkins"
+      - "Lenka Zdeborová"
+    id: "doi:10.1016/j.aim.2018.05.029"
+    type: paper
+    location: "Adv. Math. 333, 694-795, 2018"
+    relationship: background
+    note: >-
+      Proves the variational formula for the mutual information and the recovery threshold
+      for disassortative models and a class of random factor graphs.
+  - title: "Weak recovery, hypothesis testing, and mutual information in stochastic block models and planted factor graphs"
+    authors:
+      - "Elchanan Mossel"
+      - "Allan Sly"
+      - "Youngtak Sohn"
+    id: "arXiv:2406.15957"
+    type: paper
+    location: "STOC 2025, pages 2062-2073"
+    relationship: background
+    note: >-
+      Shows, among other results, that the network is contiguous to the homogeneous graph
+      below the threshold, when nothing is visible. The contiguity theorem here covers
+      models in which some labels can be told apart and others cannot.
+  - title: "Fixed-point selection for the Bethe free energy in sparse inference"
+    authors:
+      - "Amund S. Erichsen"
+    id: "doi:10.5281/zenodo.25385661"
+    type: paper
+    location: "Preprint, 18 December 2026"
+    relationship: background
+    note: >-
+      Proves independently that the limit of the mutual information is given by the
+      largest Bethe potential of a fixed point of belief propagation, for one type of
+      relations of any arity. The library here contains its own proof of this formula for
+      graphs. The formula is used in the proofs but is not one of the compared statements.
+
+  - title: "Optimal recovery in the sparse symmetric stochastic block model"
+    authors:
+      - "Qiyuan Gu"
+    id: "doi:10.5281/zenodo.25873386"
+    type: paper
+    location: "Preprint, 1 January 2027"
+    relationship: background
+    note: >-
+      Independent work on the symmetric model with q >= 3 communities. Determines the
+      limiting optimal accuracy at every mean degree, including the critical one. No
+      priority is claimed for the overlap with the recovery theorem here.
+
+related_formalizations:
+  - id: "https://github.com/aserich/math/tree/93565792e9ce83fd458f61920a6f2b0f4d71d3cf/selection"
+    relationship: independent
+    note: >-
+      Lean formalization by Amund S. Erichsen of the limit formula for a general table and
+      a single arity, and of the threshold of the symmetric block model, partly
+      conditional on a theorem of Mossel, Sly and Sohn. No code from it is used here.
+      Visible partitions of general models, recovery at critical densities, learning from
+      one network and contiguity to a quotient are not covered there.
+  - id: "https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean"
+    relationship: adapts
+    note: >-
+      Astra/FiniteLaw.lean and Astra/Poisson.lean adapt two files of this repository with
+      general facts about probabilities on finite sets and Poisson averages. Its theorems
+      on reconstruction on trees are not used. See NOTICE.md.
+
+status:
+  scope: >-
+    Formalized: Theorems 1.1, 1.4, 1.5 (i), 1.6 (i) and 1.9 of the paper, for simple
+    graphs with one type of edge, a finite set of labels, independent labels, and positive
+    probabilities and intensities. Not formalized: relations among three or more vertices,
+    several types of relations, the values of the partitions for small and for large
+    densities in Theorem 1.1 and the sharper bound for the number of changes that follows
+    from them, the error bound for the mutual information in Theorem 1.6 (i), the limit
+    law of the individual estimates (Theorem 1.5 (ii)), the critical window (Theorem 1.6
+    (ii)), and everything about computing time. The limit formula (Theorem 2.1) is proved
+    in the library but is not one of the compared statements. The symmetric block model
+    with five or more communities is a separate entry, with its statements in
+    BlockModel/Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["GPT Astra 6.3 (OpenAI)"]
+      framework: "Codex"
+      tool_setup: >-
+        Wrote 936 of the 1095 modules in Visibility/ and the 46 modules of Astra/ that
+        they use, starting from an informal proof found by a group of AI agents.
+      cost:
+        wall_time: "about 39 hours for Visibility/, together with the next method"
+        spend_usd: "subscription-based"
+        hardware: "local machines"
+      prompting_notes: "n/a"
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Wrote the other 159 modules of Visibility/, on the error n^(-1/2), recovery at the
+        critical densities and contiguity for any number of classes. Also wrote
+        Challenge.lean, the files in VisiblePartition/ that derive its statements, this
+        file and the README, and drafted the paper.
+  spend_usd: "subscription-based"
+  notes: >-
+    The work was done by AI agents in an environment set up and directed by the author.
+    The mathematical results were found by Claude Opus 5.6, Claude Fable 5.2 and GPT Astra
+    6.3.
+
+fidelity:
+  divergences: >-
+    The paper treats finitely many types of relations among any numbers of vertices; here
+    the network is a simple graph with one type of edge. Edge probabilities are cut off at
+    one, which matters only for small n. Scores and estimators are deterministic; the
+    paper also allows randomized ones, which do no better. The estimated probabilities
+    need not add up to one. The bound O_P(n^(-1/2)) is written out with constants. Two
+    statements are slightly stronger than in the paper: in recovery the function of the
+    labels need not have mean zero, and contiguity bounds the relative entropy in both
+    directions. The formal proof replaces the smoothing in Section 6 of the paper by a
+    comparison of discrete experiments.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude Opus 5.6 (informal proof; statements)"
+  notes: >-
+    Independent instances of Claude Opus 5.6 checked the informal proofs. Another
+    instance, which had not taken part in the formalization, compared Challenge.lean with
+    the paper definition by definition; its remarks were included. No person has reviewed
+    the formalization independently.
+
+alignment:
+  namespace: "VisiblePartition"
+  statements:
+    - source: "Theorem 1.1, existence and order of the partitions"
+      lean: "VisiblePartition.visible_partitions"
+      module: "VisiblePartition.Main"
+      status: "proved"
+      note: >-
+        V_{t-} and V_t are defined as joins of the partitions with the required property.
+        The theorem says that the joins have the property themselves. That both partitions
+        equal the coarsest equitable partition for small t and the partition into twins
+        for large t is not part of the statement.
+    - source: "Theorem 1.1, number of splitting densities"
+      lean: "VisiblePartition.splitting_densities"
+      module: "VisiblePartition.Main"
+      status: "proved"
+      note: >-
+        The bound is the number of labels minus one. The paper has the sharper bound by
+        the number of classes of twins minus the number of classes at small densities.
+    - source: "Theorem 1.6 (i), relative entropy, and existence of the limit F"
+      lean: "VisiblePartition.entropy_rate"
+      module: "VisiblePartition.Main"
+      status: "proved"
+      note: "The same bound for the mutual information is not stated."
+    - source: "Theorem 1.4 (Recovery)"
+      lean: "VisiblePartition.recovery"
+      module: "VisiblePartition.Main"
+      status: "proved"
+      note: >-
+        Parts (a), (b) and (c). The function f need not have mean zero. In (c) the
+        expected success of every sequence of scores tends to zero, which is equivalent to
+        the statement about the supremum.
+    - source: "Remark after Theorem 1.4"
+      lean: "VisiblePartition.told_apart"
+      module: "VisiblePartition.Main"
+      status: "proved"
+      note: >-
+        Two labels can be told apart with probability tending to one if and only if V_{t-}
+        separates them.
+    - source: "Theorem 1.5 (i), upper bound"
+      lean: "VisiblePartition.learning"
+      module: "VisiblePartition.Main"
+      status: "proved"
+      note: "One sequence of maps for all finite sets of labels, all models and all densities."
+    - source: "Theorem 1.5 (i), optimality"
+      lean: "VisiblePartition.learning_rate"
+      module: "VisiblePartition.Main"
+      status: "proved"
+      note: "The sequence of estimators is arbitrary and may depend on the model."
+    - source: "Theorem 1.9"
+      lean: "VisiblePartition.contiguity"
+      module: "VisiblePartition.Main"
+      status: "proved"
+      note: "Also bounds the relative entropy in the other direction."
+
+acknowledgements: >-
+  Lean 4 and Mathlib. Two files in Astra/ adapt code from the public OpenAI math
+  repository; see NOTICE.md.

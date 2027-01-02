@@ -1,0 +1,80 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[final]{microtype}
+\usepackage[letterpaper,margin=1.12in,headsep=16pt]{geometry}
+\usepackage{amssymb,mathtools,bm}
+\usepackage{enumitem}
+\usepackage{booktabs,array,multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=sc,labelsep=period,margin=18pt}
+
+\definecolor{ink}{HTML}{1F3A5F}
+\definecolor{brick}{HTML}{9C3D2E}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=brick,urlcolor=ink,
+  pdftitle={The finest visible partition of a sparse network},
+  pdfauthor={Tianhao Huang}]{hyperref}
+
+\input{macros}
+
+% e-mail and ORCID below the author's name
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@setauthors}{\endtrivlist}{%
+  \par\vskip3\p@
+  {\normalfont\footnotesize
+   \href{mailto:tianhaohuang44@gmail.com}{\texttt{tianhaohuang44@gmail.com}}\par
+   ORCID: \href{https://orcid.org/0009-0001-1221-3172}{0009-0001-1221-3172}\par}%
+  \endtrivlist}{}{\errmessage{The author block could not be patched}}
+\makeatother
+
+\title[The finest visible partition of a sparse network]
+      {The finest visible partition\\ of a sparse network}
+\author{Tianhao Huang}
+\date{January 2, 2027}
+\subjclass[2020]{Primary 60C05, 62H30; Secondary 05C80, 94A17, 60K35}
+\keywords{Stochastic block model, hypergraph, weak recovery, belief propagation,
+Kesten--Stigum threshold, mutual information, contiguity}
+
+\begin{document}
+\input{sections/00-abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+{\vspace{-2.1em}\footnotesize\linespread{.93}\selectfont\tableofcontents}
+\input{sections/01-introduction}
+\input{sections/02-formula}
+\input{sections/03-ordered}
+\input{sections/04-paths}
+\input{sections/05-partitions}
+\input{sections/06-finite}
+\input{sections/07-learning}
+\input{sections/08-critical}
+\input{sections/09-rate}
+\input{sections/10-limits}
+\input{sections/11-symmetric}
+\input{sections/12-dense}
+\input{sections/13-contiguity}
+\input{sections/14-open}
+
+\appendix
+\input{sections/A-limit}
+\input{sections/B-simple}
+\input{sections/C-recursion}
+\input{sections/D-certificate}
+\input{sections/E-inside}
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}% the contents end with the appendices
+\section*{Use of AI systems}
+This work was carried out with AI systems in a multi-agent environment that was set up and directed by the author. The results on assortative block models (Theorem~\ref{thm:sbm} for $\lambda>0$) and on the visible partitions of graphs (Theorem~\ref{thm:contig}, and Theorems~\ref{thm:partition} and \ref{thm:recovery}--\ref{thm:window} for relations among pairs),
+together with their proofs, were found by a group of agents: Claude Opus~5.6 and Claude Fable~5.2 (Anthropic) and GPT~Astra~6.3 (OpenAI). The extension to relations among several vertices (Theorem~\ref{thm:higher}) and the general theory, in which relations of several types occur together, were worked out by GPT~Astra~6.3 and checked by independent instances of Claude Opus~5.6.
+The Lean development described in Remark~\ref{rem:lean} was written by GPT~Astra~6.3 and Claude Opus~5.6. Claude Opus~5.6 drafted the text; while writing, it extended Theorem~\ref{thm:contig} to splitting densities and found the argument for communities of equal size in \S\ref{subsec:balanced}. The author is responsible for the content.
+
+\bibliographystyle{amsalpha}
+\bibliography{refs}
+\end{document}

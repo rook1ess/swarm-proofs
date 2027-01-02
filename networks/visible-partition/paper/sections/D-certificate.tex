@@ -1,0 +1,38 @@
+\section{The inequality for three communities and triples}\label{app:certificate}
+
+We prove Lemma~\ref{lem:certificate}. Put $g(x)=x-X\big(x+\frac{x^2}2\big)$. We have to show that $g>0$ on $(0,1]$. The arithmetic below was carried out by the ancillary file \texttt{three\_communities.py}, which uses only integers of the programming language Python, rounds all
+quotients, square roots and exponentials outwards, and runs in a few seconds.
+
+\step{Derivatives.} Observe the label continuously in the time $\rho$: $dY=\sqrt3\,e_\sigma\,d\rho+dB$ with a Brownian motion $B$ in $\R^3$. The value $Y_\rho/\sqrt\rho$ is the Gaussian observation with signal strength $\rho$. The posterior vector $p_\rho\propto e^{\sqrt3\,Y_\rho}$ is a martingale with quadratic variation
+$3(\diag p-pp\T)^2d\rho$, so it is a diffusion with the generator $\mathcal L$ in \eqref{eq:L}, started from $o$, and $X^{(j)}(\rho)=\E\,\mathcal L^j\mathsf f(p_\rho)$. The operator maps a monomial $p^{\bm\alpha}$ of degree $n$ to the product of $p^{\bm\alpha}$ and
+\[
+  \tfrac32\Big[\sum_i\alpha_i(\alpha_i-1)-2(n-1)\sum_i\alpha_ip_i+n(n-1)\sum_ip_i^2\Big].
+\]
+Homogenise with $\sum_ip_i=1$. The coefficients of a homogeneous polynomial of degree $n$, divided by the multinomial coefficients, bound its absolute value on the simplex. Exact rational arithmetic gives
+\begin{equation}\label{eq:table}
+  \begin{array}{r|rrrr}
+   j&1&2&3&4\\\hline
+   \mathcal L^j\mathsf f(o)&1&-1&-3&111\\
+   \sup_\Delta|\mathcal L^j\mathsf f|\le&3&22&445&18021
+  \end{array}
+\end{equation}
+This proves the expansion of $X$ in Lemma~\ref{lem:certificate}. By the chain rule $g(0)=g'(0)=g''(0)=0$, $g'''(0)=6$, and
+\[
+  |g''''(x)|\le18021(1+x)^4+6\cdot445\,(1+x)^2+3\cdot22 ,
+\]
+which is at most $300000$ on $[0,1]$ and at most $21000$ on $[0,2^{-12}]$. So $g(x)\ge x^3-\frac{21000}{24}x^4>0$ for $0<x\le2^{-12}$.
+
+\step{Values of $X$.} Since $\E\sum_ip_i^2=\E p_\sigma$, we have $X=\frac12(3P-1)$ with $P=\E[p_1\mid\sigma=1]$. Given $\sigma=1$, the logarithms of the likelihood ratios of the other two labels are jointly Gaussian with mean $-3\rho$, variance $6\rho$ and covariance $3\rho$. Hence
+\begin{equation}\label{eq:P}
+  P=\E\,\frac1{1+e^{-3\rho+\sqrt{9\rho/2}\,z}\big(e^{\sqrt{3\rho/2}\,w}+e^{-\sqrt{3\rho/2}\,w}\big)}
+\end{equation}
+with independent standard normal variables $z,w$. Approximate the double integral by the sum over the points $z=i/11$, $w=j/7$ with $|z|,|w|\le10$, with weights given by the normal density and the area of a cell. \emph{The error is less than $10^{-15}$ for $0\le\rho\le\frac32$.} To see this, fix one variable and consider the integrand, including the normal density, as a function
+of the other one in a strip of half-width $\alpha$, where $\alpha=\frac35$ for $z$ and $\alpha=1$ for $w$. In the strip the exponents have imaginary parts at most $\sqrt{27/4}\cdot\frac35<\frac\pi2$ and $\frac32<\frac\pi2$; so the denominator has real part at least $1$, and the integral of the absolute value over a boundary line is at most $e^{\alpha^2/2}$. For such a function the
+difference between the integral and the infinite sum with step $h$ is at most $2e^{\alpha^2/2}/(e^{2\pi\alpha/h}-1)$, as one sees by writing the sum over translates as a Fourier series and shifting the line of integration. In both cases $2\pi\alpha/h>40$ and $e^{40}>10^{17}$. Apply this first in $z$ and then, for each $z$ in the grid, in $w$; the weights in $z$ have sum less than $2$. The part of the
+sum with $|z|>10$ or $|w|>10$ is less than $10^{-20}$.
+
+\step{Between the nodes.} Divide each interval $[2^{-k},2^{1-k}]$, $1\le k\le12$, into eight segments $[a,a+\ell]$ of equal length. Interpolate $g$ on a segment by the cubic polynomial with the nodes $a$, $a+\frac\ell3$, $a+\frac{2\ell}3$, $a+\ell$. With the values $g_0,\dots,g_3$ at the nodes, its Bernstein coefficients are
+\[
+  g_0,\qquad\tfrac16(-5g_0+18g_1-9g_2+2g_3),\qquad\tfrac16(2g_0-9g_1+18g_2-5g_3),\qquad g_3 .
+\]
+The interpolation error is at most $\frac{300000}{24}\big(\frac\ell3\big)^4$, because $|u(u-1)(u-2)(u-3)|\le1$ on $[0,3]$. The program computes intervals for $g$ at the $289$ nodes and checks for each of the $96$ segments that all four coefficients exceed the interpolation error by more than $a^3/32$. So $g>0$ on $[2^{-12},1]$.\qed

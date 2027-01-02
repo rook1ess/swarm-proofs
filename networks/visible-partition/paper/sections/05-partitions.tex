@@ -1,0 +1,204 @@
+\section{Visible partitions at a given density}\label{sec:partitions}
+
+Proposition~\ref{prop:canonical} defines the laws $\xi_{t-}$ and $\xi_t$ through limits. In this section we
+characterise them inside the set $\Mx_{t,y}$ at the given density and deduce Theorem~\ref{thm:partition}.
+
+\subsection{The smallest maximiser}
+
+\begin{theorem}\label{thm:least}
+Let $t>0$ and let $y$ be a field. Then $\xi_-(t,y)\pe\alpha$ for every $\alpha\in\Mx_{t,y}$. On $\Mx_{t,y}$
+the energy $H$ has a unique minimiser, $\xi_-(t,y)$, and a unique maximiser, $\xi(t,y)$.
+\end{theorem}
+
+In particular $F(\cdot,y)$ is differentiable at $t>0$ if and only if $\Mx_{t,y}$ has one element.
+
+\begin{proof}[Proof of uniqueness of the maximiser]
+Let $\mu\in\Mx_{t,y}$ with $H(\mu)=H(\xi)$, $\xi=\xi(t,y)$. Then $\mu\lep\xi$ by
+Proposition~\ref{prop:canonical}, both are fixed points with the same potential, and $\Gamma_\xi$ is
+second-order stable by Lemma~\ref{lem:stable}. Hence $\mu=\xi$ by Proposition~\ref{prop:equal}.
+\end{proof}
+
+The statement about the minimiser requires a construction in which a given maximiser $\alpha$ is used as a
+boundary condition on a half-line. This is a form of spatial coupling.
+
+\step{The half-line profile.} For an integer $w\ge1$ let $J(j)=w^{-1}\one_{\{0\le j<w\}}$. For message laws
+$(m_z)_{z\in\Z}$ put
+\begin{equation}\label{eq:layered}
+  m[x]=\sum_jJ(j)\,m_{x+j},\qquad M_z[m]=\sum_{x\in\Z}J(z-x)\,M(m[x]).
+\end{equation}
+Here a relation has a \emph{centre} $x$ and each of its slots lies independently in one of the layers
+$x,\dots,x+w-1$; $M_z[m]$ is the message intensity at layer $z$. Fix $\alpha\in\Mx_{t,y}$. Keep
+$m_z=\alpha$ for $z\le0$; for $z\ge1$ start from $m_z^{(0)}=\delta_p$ and iterate
+$m_z^{(j+1)}=\Rt(y+tM_z[m^{(j)}])$. By induction $m_z^{(j)}$ is non-decreasing in $j$, non-increasing in $z$,
+and at most $\alpha$. Let $m_z$ be the limit as $j\to\infty$ and $\mu_w=\lim_{z\to\infty}m_z$, which is a fixed
+point at $(t,y)$.
+
+\begin{lemma}\label{lem:halfline}
+\begin{equation}\label{eq:halfline}
+  0\le\Phi_{t,y}(\alpha)-\Phi_{t,y}(\mu_w)\le\frac{t}{2w}\sum_bc_bk_b(k_b-1)H_b(\pi).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The lower bound holds because $\alpha$ is a maximiser. Let $\beta_z=m_{z-1}-m_z$, an ordered difference that
+vanishes for $z\le0$, and $m^s=m+s\beta$, so that $m^1_z=m_{z-1}$. Put
+$\varphi_z(s)=\psi(y+tM_z[m^s])$ and $\chi_x(s)=tH^*(m^s[x])$. Since $\varphi_z(1)=\varphi_{z-1}(0)$ and
+$\chi_x(1)=\chi_{x-1}(0)$,
+\[
+  \sum_z\big[\varphi_z(1)-\varphi_z(0)\big]-\sum_x\big[\chi_x(1)-\chi_x(0)\big]
+   =\Phi_{t,y}(\alpha)-\Phi_{t,y}(\mu_w).
+\]
+Let $B_z=\Rt(y+tM_z[m^s])$ for all $z\in\Z$, $B[x]=\sum_jJ(j)B_{x+j}$ and $\beta[x]=\sum_jJ(j)\beta_{x+j}$. Replace the argument
+$1$ on the left side by $s$. As in \eqref{eq:dPhi}, the derivative in $s$ is
+\[
+  t\sum_xH''(m^s[x])\big[\beta[x],\,(B-m^s)[x]\big].
+\]
+By monotonicity $B_z\pe m_{z-1}$ for all $z$: for $z\le0$ because $B_z\pe\alpha=m_{z-1}$, and for $z\ge1$
+$B_z\pe\Rt(y+tM_{z-1}[m])\pe m_{z-1}$. Since $m_{z-1}-m^s_z=(1-s)\beta_z$, Lemma~\ref{lem:mixed} bounds the
+derivative by $t(1-s)\sum_xH''(m^s[x])[\beta[x],\beta[x]]$. Now $\beta[x]=w^{-1}(m_{x-1}-m_{x+w-1})$. Use this
+formula for one of the two arguments, drop the negative part, and enlarge $m_{x-1}$ and the laws in the
+remaining slots to $\pi$. The negative part can be dropped because $\int\Lambda(W_b)$ is convex in the slot that carries the other
+argument $\beta[x]$, an ordered difference; the other steps are allowed by Lemma~\ref{lem:mixed}. Since $\sum_x\beta[x]=\alpha-\mu_w$,
+the sum over $x$ is at most $w^{-1}\sum_bc_bk_b(k_b-1)H_b(\pi)$. Integrate $1-s$ over $[0,1]$. The same
+estimate with absolute values shows that all series converge absolutely and uniformly in $s$.
+\end{proof}
+
+\begin{lemma}\label{lem:trade}
+For $0\le a\le t$,
+\begin{equation}\label{eq:trade}
+  \xi\big(a,\,y+(t-a)M(\mu_w)\big)\ \succeq\ \mu_w .
+\end{equation}
+\end{lemma}
+
+The left side is the canonical law of a network in which relations of total density $t-a$ have been replaced
+by marks that carry messages of law $\mu_w$. The proof compares a network on many layers, where such
+replacements are made, with independent copies of one layer. It uses the decoupling estimates for layered networks
+and is given in Appendix~\ref{subsec:trade}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:least}]
+By Lemma~\ref{lem:halfline} and compactness there is a sequence $w\to\infty$ with $\mu_w\to\mu$,
+$\mu\in\Mx_{t,y}$ and $\mu\pe\alpha$. For $a<t$ take a further subsequence along which the left side of
+\eqref{eq:trade} converges to some $\beta_a$. Then $\beta_a$ is a maximiser at $(a,y+(t-a)M(\mu))$, and
+\[
+  \beta_a\succeq\mu,\qquad\beta_a\succeq\xi(a,y),
+\]
+the second relation because adding marks increases the canonical law. Consider
+\[
+  G(a)=F\big(a,y+(t-a)M(\mu)\big)-\psi\big(y+tM(\mu)\big)+a\,H^*(\mu),\qquad0\le a\le t .
+\]
+At $a=0$ there are no relations and $F(0,\cdot)=\psi$; at $a=t$ we use that $\mu$ is a maximiser at $(t,y)$.
+So $G(0)=G(t)=0$. The function $G$ is Lipschitz. When $a$ increases by $s$, messages with law $M(\mu)$ are
+exchanged for messages with law $M(\beta_a)$, which can be degraded to them, so $\beta_a$ becomes a
+subsolution. By Lemma~\ref{lem:ascent}, \eqref{eq:d1} and \eqref{eq:euler},
+\begin{equation}\label{eq:Gslope}
+\begin{split}
+  \liminf_{s\downarrow0}\frac{G(a+s)-G(a)}s
+  &\ge\Lambda_{M(\beta_a)}(\beta_a)-\Lambda_{M(\mu)}(\beta_a)-H^*(\beta_a)+H^*(\mu)\\
+  &=H(\beta_a)-H(\mu)-\Lambda_{M(\mu)}(\beta_a-\mu)\ \ge0 ,
+\end{split}
+\end{equation}
+by convexity of $H$ along ordered segments. So $G$ is non-decreasing, hence identically zero, and the last
+expression vanishes for every $a<t$. Now $\mu$ is a fixed point at $(a,y+(t-a)M(\mu))$ for every $a$, and so is
+$\beta_a$. For $a>0$ the strict inequality in Lemma~\ref{lem:gap} gives $\beta_a=\mu$. Therefore
+$\xi(a,y)\pe\mu\pe\alpha$ for all $a<t$, and $\xi_-(t,y)\pe\alpha$. If $\alpha\ne\xi_-(t,y)$, then
+$H(\xi_-(t,y))<H(\alpha)$ by Lemma~\ref{lem:gap}.
+\end{proof}
+
+\subsection{Supports and classes}
+
+From now on $y=0$. For a partition $\mathcal P$ of $[q]$ let $\Pj=\Pj_{\mathcal P}$ and $\J=\J_{\mathcal P}$
+be the projection to classes and the lift with the proportions of $p$:
+\[
+  (\Pj u)_A=\sum_{a\in A}u_a,\qquad \J e_A=\sum_{a\in A}\frac{p_a}{\bar p_A}e_a,\qquad \bar p=\Pj p,\qquad \Pj\J=I .
+\]
+In terms of tables with roles, $\mathcal P$ is equitable if, for every $b$, every slot $j$ and every choice of
+classes in the other slots, the number
+$W_b(\J e_{A_1},\dots,e_a\text{ in slot }j,\dots,\J e_{A_k})$ depends on $a$ only through its class. The
+quotient $\theta/\mathcal P$ has label law $\bar p$, the same coefficients, and tables
+$\bar W_b(A_1,\dots,A_k)=W_b(\J e_{A_1},\dots,\J e_{A_k})$. Labels $a,a'$ are twins if, for every $b$ and every slot $j$, the table
+$W_b$ does not change when $a$ is replaced by $a'$ in slot $j$.
+
+For a fixed point $\lambda$ at density $t$ let $\V(\lambda)$ be the partition of $[q]$ in which $a$ and $a'$
+are in the same class if and only if $w_a=w_{a'}$ for all $w\in\supp M(\lambda)$.
+
+\begin{lemma}\label{lem:support}
+Let $\lambda$ be a fixed point at $(t,0)$, $t>0$, and $\mathcal P=\V(\lambda)$.
+\begin{enumerate}
+\item $\spn\supp\lambda=\im\J_{\mathcal P}$. So $u=\J\Pj u$ for $\lambda$-almost all $u$, and
+  $\int(\Pj u)(\Pj u)\T\lambda(du)$ is positive definite.
+\item $\mathcal P$ is equitable. An equitable partition $\mathcal Q$ is finer than or equal to $\mathcal P$ if
+  and only if $\supp\lambda\subset\im\J_{\mathcal Q}$.
+\item For equitable $\mathcal Q$ the map $\J_\#$ is a bijection from the fixed points of $\theta/\mathcal Q$
+  onto the fixed points of $\theta$ supported in $\im\J_{\mathcal Q}$, with inverse $\Pj_\#$. It preserves
+  $\Phi$, $H$ and the order. The same is true in the presence of a field on vectors that are constant on the classes of $\mathcal Q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The support of $\lambda$ is the closure of all normalised products of the posterior without observations,
+$r_a\propto p_a\exp\{-t\int(w_a-1)M(\lambda)(dw)\}$, with finitely many vectors from $\supp M(\lambda)$. These
+vectors are constant on the classes of $\mathcal P$ and separate them, so their products span the algebra of
+all functions that are constant on classes. The exponent is such a function. Hence $\spn\supp\lambda$
+consists of all $p\had\phi$ with $\phi$ constant on classes, which is $\im\J$.
+
+(ii) The vectors $\big(W_b(v_1,\dots,e_a,\dots,v_k)\big)_a$ with $v_i\in\supp\lambda$ are constant on classes.
+By multilinearity this extends to $v_i\in\im\J$, which is the definition of an equitable partition. If
+$\supp\lambda\subset\im\J_{\mathcal Q}$ and $\mathcal Q$ is equitable, all vectors in $\supp M(\lambda)$ are
+constant on the classes of $\mathcal Q$, so $\mathcal Q$ is finer than or equal to $\mathcal P$. The converse
+follows from $\im\J_{\mathcal P}\subset\im\J_{\mathcal Q}$.
+
+(iii) If the reports are in $\im\J_{\mathcal Q}$, then all likelihood vectors are constant on classes, and the
+root experiment for $\theta$ is the root experiment for $\theta/\mathcal Q$ followed by a choice of the label
+inside the class with probabilities $p_a/\bar p_A$, independent of the observations.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:partition}]
+Put $\V_{t-}=\V(\xi_{t-})$ and $\V_t=\V(\xi_t)$.
+
+\step{(i)} By Lemma~\ref{lem:support}(iii) and \eqref{eq:F}, $F_{\theta/\mathcal Q}\le F_\theta$ for every equitable
+$\mathcal Q$. Applied to $\xi_{t-}$ it also gives $F_{\theta/\V_{t-}}(t)=F_\theta(t)$. Let $\mathcal Q$ be
+equitable with $F_{\theta/\mathcal Q}(t)=F_\theta(t)$, and lift a maximiser of the quotient to
+$\lambda\in\Mx_{t,0}$. Then $\int|u-\J_{\mathcal Q}\Pj_{\mathcal Q}u|^2\lambda(du)=0$. The integrand is convex and
+$\xi_{t-}\pe\lambda$ by Theorem~\ref{thm:least}, so the integral with respect to $\xi_{t-}$ vanishes too, and
+$\mathcal Q$ is finer than or equal to $\V_{t-}$ by Lemma~\ref{lem:support}(ii). This proves the first claim.
+
+If in addition the right derivatives agree, lift the canonical law of the quotient. The result
+$\lambda\in\Mx_{t,0}$ has energy $H(\lambda)=F'_{\theta/\mathcal Q}(t+)=F'_\theta(t+)=H(\xi_t)$, so
+$\lambda=\xi_t$ by Theorem~\ref{thm:least}, and $\mathcal Q$ is finer than or equal to $\V_t$. Conversely,
+projecting $\xi_t$ shows that $F_{\theta/\V_t}(t)=F_\theta(t)$ and, by \eqref{eq:slopes},
+$F'_{\theta/\V_t}(t+)\ge H(\xi_t)=F'_\theta(t+)$; the reverse inequality follows from
+$F_{\theta/\V_t}\le F_\theta$ with equality at $t$.
+
+\step{(ii)} For $s<t$ we have $\xi_s\pe\xi_{t-}\pe\xi_t$. If $\alpha\pe\beta$ then
+$\int uu\T d\alpha\preceq\int uu\T d\beta$ as matrices, so $\spn\supp\alpha\subset\spn\supp\beta$, and by
+Lemma~\ref{lem:support}(i) $\V(\beta)$ is finer than or equal to $\V(\alpha)$. This is \eqref{eq:chainV}. As
+$s\uparrow t$ the partitions $\V_s$ are eventually constant, equal to $\mathcal Q$ say, so the laws $\xi_s$
+are supported in $\im\J_{\mathcal Q}$; the same is true for their limit, and $\V_{t-}=\mathcal Q$.
+
+An equitable partition is finer than or equal to each partition that occurs when the one-class partition is
+successively refined by the class averages, since averages over coarse classes are mixtures of averages over
+finer ones. The refinement stops at the coarsest equitable partition $\mathcal P_0$. For small $t$ the map
+$K_{t,0}$ is a contraction in the norm \eqref{eq:norm} by Lemma~\ref{lem:linear}, so its fixed point is unique
+and is the lift of the one for $\theta/\mathcal P_0$; thus $\V_{t-}=\V_t=\mathcal P_0$. Twins always satisfy
+$w_a=w_{a'}$, so $\Tw$ is finer than or equal to $\V(\lambda)$ for every fixed point $\lambda$. Let $\mathcal Q$ be equitable and not finer than or
+equal to $\Tw$. By strict convexity of $\Lambda$,
+\[
+  \gamma_{\mathcal Q}=H(\pi)-H_{\theta/\mathcal Q}(\bar\pi)>0,\qquad\bar\pi=\sum_A\bar p_A\delta_{e_A},
+\]
+because some table is not constant on products of classes. By \eqref{eq:mutual}, $F_\theta(t)$ differs from
+$tH(\pi)$ by a mutual information per vertex, which lies in $[0,\Ent(p)]$ with $\Ent(p)=-\sum_ap_a\log p_a$, and
+$F_{\theta/\mathcal Q}(t)\le tH_{\theta/\mathcal Q}(\bar\pi)$. Hence
+$F_\theta(t)>F_{\theta/\mathcal Q}(t)$ when $t\gamma_{\mathcal Q}>\Ent(p)$. For large $t$ only partitions finer
+than or equal to $\Tw$ preserve $F$, and $\V_{t-}=\V_t=\Tw$. Along the chain from $\mathcal P_0$ to $\Tw$ the
+number of classes can increase at most $|\Tw|-|\mathcal P_0|$ times.
+\end{proof}
+
+The proof gives a little more. For equitable $\mathcal Q$ the set of $t>0$ with
+$F_{\theta/\mathcal Q}(t)=F_\theta(t)$ is an interval $(0,T_{\mathcal Q}]$ with $0<T_{\mathcal Q}\le\infty$ (that is, $(0,\infty)$ if
+$T_{\mathcal Q}=\infty$). For
+two labels $a\ne a'$ let
+\begin{equation}\label{eq:Tpair}
+  T_{aa'}=\max\{T_{\mathcal Q}:\ \mathcal Q\text{ equitable},\ a,a'\text{ in the same class of }\mathcal Q\},
+\end{equation}
+with $\max\emptyset=0$. Then $a$ and $a'$ are in different classes of $\V_{t-}$ if and only if $t>T_{aa'}$: every
+pair of labels has its own threshold, and each is determined by finitely many scalar equations.

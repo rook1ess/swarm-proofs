@@ -1,0 +1,191 @@
+\section{Ordered laws: what an energy gap controls}\label{sec:ordered}
+
+For two message laws in convex order we bound their distance by the second difference of the energy
+along the segment joining them. The bound must be quadratic with constants independent of the laws,
+and it must tolerate laws that are fixed points only approximately. The difficulty is specific to
+relations among three or more vertices, for which the energy need not be strongly convex along
+ordered segments (Remark~\ref{rem:noconvex}).
+
+Throughout, $t$ and $|y|$ stay in a fixed bounded range and $C,c$ denote positive constants depending
+only on the model and this range. We assume $\Types\ne\emptyset$.
+
+\subsection{A norm and two linearisations}
+
+Fix an integer $k>q+2$; its value will be chosen in Lemma~\ref{lem:compress}. For a finite signed measure $\eta$ on $\Delta$ let
+\begin{equation}\label{eq:norm}
+  \norm{\eta}=\sup\Big\{\Big|\int g\,d\eta\Big|:\ g\in C^k(\R^q),\ \norm g_{C^k}\le1\Big\}.
+\end{equation}
+On message laws this metrises weak convergence. If $G$ is a smooth function of several variables in
+$\Delta$, integrating it against signed measures $\eta_1,\dots,\eta_m$ in $m$ of them costs at most
+$C_G\prod_j\norm{\eta_j}$. In Section~\ref{sec:finite} we replace
+\eqref{eq:norm} by an equivalent norm; only the equivalence class matters here. Write
+\[
+  r(\mu)=r_{t,y}(\mu)=\norm{\mu-K_{t,y}\mu}
+\]
+for the \emph{residual} of $\mu$.
+
+Given $\rho\in\Pp$, a type $b$ and an ordered pair of slots $i\ne j$, fill the other slots with
+independent vectors of law $\rho$. This gives a random $q\times q$ matrix
+\[
+  A_{aa'}=W_b(\dots,e_a\text{ in slot }i,\dots,e_{a'}\text{ in slot }j,\dots).
+\]
+Let $\A_\rho$ be the sum over $b$ and $i\ne j$ of $c_b$ times its law. It is invariant under
+$A\mapsto A\T$ and has mass $\sum_bc_bk_b(k_b-1)>0$. For a matrix $A$ and vectors $w,u$ put
+$D_w=\diag(w)$, $|u|=\sum_a|u_a|$, $|A|=\sum_{a,a'}|A_{aa'}|$, and
+\begin{equation}\label{eq:TA}
+  x_A(u)=\frac{Au}{|Au|},\qquad T_Ag(u)=|Au|\,g\big(x_A(u)\big),\qquad
+  [\eta,\eta']_A=\iint\Lambda(u\T Av)\,\eta(du)\,\eta'(dv).
+\end{equation}
+The operator $T_A$ preserves convexity and maps affine functions to affine functions, and
+$T_AT_{A'}=T_{A'A}$.
+
+\begin{lemma}\label{lem:linear}
+Let $\alpha,\beta\in\Pp$, $\rho_s=(1-s)\alpha+s\beta$ and $K=K_{t,y}$. Then
+$H''(\rho)[\eta,\eta']=\int[\eta,\eta']_A\,\A_\rho(dA)$ and, for smooth $g$,
+\begin{equation}\label{eq:Kdiff}
+  \int g\,d(K\beta-K\alpha)
+   =t\int_0^1\!\!\iint\Big(\int T_{D_wA}g\;d(\beta-\alpha)\Big)\,K\rho_s(dw)\,\A_{\rho_s}(dA)\,ds .
+\end{equation}
+Consequently $\norm{K\beta-K\alpha}\le Ct\norm{\beta-\alpha}$, and adding a field of mass $\delta$
+changes $K\alpha$ by at most $C\delta$ in norm.
+\end{lemma}
+
+\begin{proof}
+The first formula is \eqref{eq:H2}. For the second let $G(z)=|z|g(z/|z|)$, so that
+$\int g\,dK\rho=\E_0G(z)$ with $z$ from \eqref{eq:root} and $\gamma=y+tM(\rho)$. Differentiating the
+Poisson series in $s$ adds one point $w'$ to the configuration, distributed according to the
+derivative of $tM(\rho_s)$; the compensator does not change because $\beta-\alpha$ has mean zero. The
+new point is $w'=Au$, where $u$ is the report that has been varied and $A$ collects the other slots
+of the same relation. Finally $G(z\had w')=Z\,T_{D_{z/Z}A}g(u)$, where $\had$ is the entrywise product, and $z/Z$ has law $K\rho_s$ under
+$Z\,d\P_0$, independently of $(A,u)$. Since $|D_wAu|\ge l$, the functions $T_{D_wA}g$ are bounded in
+$C^k$ by a multiple of $\norm g_{C^k}$.
+\end{proof}
+
+\subsection{The midpoint gap}
+
+\begin{lemma}\label{lem:gap}
+Let $\alpha\pe\beta$ in $\Pp$ and let $r(\alpha),r(\beta)$ be computed with the same $K_{t,y}$. Then
+\begin{equation}\label{eq:gap}
+  \norm{\beta-\alpha}^2\le C\Big\{\tfrac12\big[H(\alpha)+H(\beta)\big]
+     -H\big(\tfrac12(\alpha+\beta)\big)+r(\alpha)^2+r(\beta)^2\Big\}.
+\end{equation}
+In particular, if $t>0$ and $\alpha\ne\beta$ are fixed points at $(t,y)$ with $\alpha\pe\beta$, then
+$H(\alpha)<H(\beta)$ and $H(\beta)-H(\alpha)-\Lambda_{M(\alpha)}(\beta-\alpha)>0$.
+\end{lemma}
+
+\begin{proof}
+Put $\eta=\beta-\alpha$, $r=r(\alpha)+r(\beta)$, $\rho=\frac12(\alpha+\beta)$ and $\A_*=\A_\rho$. Since
+$\rho_s\le2\rho$ and arities are bounded, $\A_{\rho_s}\le C\A_*$ for all $s$, and
+$\A_{\rho_s}\ge c\A_*$ for $\frac14\le s\le\frac34$. Let $(U,U')$ be a martingale pair with laws
+$\alpha,\beta$, independent of the matrices, and put
+\[
+  V=\int\E\big|x_A(U')-x_A(U)\big|_2^2\;\A_*(dA).
+\]
+
+\step{Upper bound for $\norm\eta$ by $V$.} Write $T_{D_wA}g(u)=|Au|\,b_w(x_A(u))$ with
+$b_w(x)=|D_wx|\,g(D_wx/|D_wx|)$, which is bounded in $C^2$ on the relevant compact convex set. Expand
+$b_w(x_A(U'))$ around $x_A(U)$. The random variables
+\[
+  |AU'|-|AU|\qquad\text{and}\qquad|AU'|\big(x_A(U')-x_A(U)\big)=A(U'-U)-\big(|AU'|-|AU|\big)\,x_A(U)
+\]
+have conditional mean zero given $U$, so only the quadratic remainder survives. With \eqref{eq:Kdiff} this gives
+$\norm{K\beta-K\alpha}\le CtV$, hence
+\begin{equation}\label{eq:etaV}
+  \norm\eta\le r+CtV .
+\end{equation}
+
+\step{Lower bound for the second derivative.} Let $\tilde\eta=K\beta-K\alpha$. The identity
+$a\Lambda(x/a)=\Lambda(x)-x\log a+a-1$ shows that
+$T_{D_wA}$, applied to $v\mapsto\Lambda(u\T A'v)$, equals
+$\Lambda(u\T A'D_wAv)$ up to a function affine in $u$. Therefore Lemma~\ref{lem:linear} gives
+\[
+  H''(\rho)[\eta,\tilde\eta]
+   =t\int_0^1\!\!\iiint[\eta,\eta]_{A'D_wA}\;K\rho_s(dw)\,\A_{\rho_s}(dA)\,\A_*(dA')\,ds .
+\]
+All brackets are non-negative by Lemma~\ref{lem:mixed}. Let $w_0$ be the posterior of a root without
+any message or mark. It is an interior point of $\Delta$ that does not depend on $s$, and $K\rho_s$
+gives it a mass bounded below. Keep only $w=w_0$ and $\frac14\le s\le\frac34$. By the symmetry of
+$\A_*$,
+\begin{equation}\label{eq:VV}
+  H''(\rho)[\eta,\tilde\eta]\ge ct\iint[\eta,\eta]_{(A')\T D_{w_0}A}\,\A_*(dA)\A_*(dA')\ge c't\,V^2 .
+\end{equation}
+For the last inequality let $(A',\tilde U,\tilde U')$ be an independent copy of $(A,U,U')$, with
+matrices drawn from $\A_*$ normalised. Put $x=x_{A'}(\tilde U)$, $x+\zeta=x_{A'}(\tilde U')$,
+$x'=x_A(U)$, $x'+\zeta'=x_A(U')$ and $(v,v')_0=v\T D_{w_0}v'$. The bracket in the lower bound of
+\eqref{eq:mixed} is a factor bounded below times
+\[
+  (\zeta,\zeta')_0-\frac{(\zeta,x')_0\,(x,\zeta')_0}{(x,x')_0}.
+\]
+If $x=x'$ and $\zeta,\zeta'$ have the same direction $e$, $|e|_2=1$, the coefficient of
+$|\zeta|_2|\zeta'|_2$ is $(e,e)_0-(e,x)_0^2/(x,x)_0$. It is positive by Cauchy--Schwarz, since
+$\sum_ae_a=0$ and $\sum_ax_a=1$, and bounded below by compactness. Hence the set of pairs
+$(x,\zeta/|\zeta|_2)$ can be divided into finitely many cells, $N$ say, such that the coefficient
+keeps half of this bound when both pairs lie in the same cell. By independence the left side of
+\eqref{eq:VV} is at least $ct$ times
+$\sum_{\text{cells}}\big(\E|\zeta|_2^2\one_{\rm cell}\big)^2\ge N^{-1}(\E|\zeta|_2^2)^2$, and
+$\E|\zeta|_2^2$ is proportional to $V$.
+
+\step{Conclusion.} The energy difference in \eqref{eq:gap}, without the residuals, equals
+\[
+  G=\int_0^1\tfrac12\min(s,1-s)\,H''(\rho_s)[\eta,\eta]\,ds .
+\]
+The integrand is non-negative, and for
+$\frac14\le s\le\frac34$ it is at least $c\,H''(\rho)[\eta,\eta]$. Since
+$\norm{\eta-\tilde\eta}\le r$,
+\[
+  CG\ge H''(\rho)[\eta,\eta]\ge H''(\rho)[\eta,\tilde\eta]-Cr\norm\eta\ge c'tV^2-Cr\norm\eta .
+\]
+Insert this in \eqref{eq:etaV}, use $t^2\le Ct$ and absorb $r\norm\eta$. This proves \eqref{eq:gap}.
+If $\alpha\ne\beta$ are fixed points, then $G>0$; hence $s\mapsto H(\rho_s)$ is convex, not affine,
+with initial slope $\Lambda_{M(\alpha)}(\eta)\ge0$, and both strict inequalities follow.
+\end{proof}
+
+\begin{remark}\label{rem:noconvex}
+The residuals in \eqref{eq:gap} cannot be omitted. Let the labels be fair signs and let one type of
+triples have the table $1+\frac12x_1x_2x_3$. For $\mu_s=(1-s)\delta_p+s\pi$ a relation is informative
+only if all three members are revealed, so
+$H(\mu_s)=\frac{c}{2}\,[\Lambda(\frac32)+\Lambda(\frac12)]\,s^3$. Between $\mu_0$ and $\mu_s$ the
+midpoint gap is of order $s^3$ while the squared distance is of order $s^2$. The proof above uses
+that the increment $K\beta-K\alpha$ has passed through a complete relation, and therefore pairs well
+with $\beta-\alpha$.
+\end{remark}
+
+\subsection{Averages along a chain}
+
+In Section~\ref{sec:finite} finite networks will be smoothed in the direction of a field. The next
+statement says that the smoothed law is still an approximate fixed point.
+
+\begin{corollary}\label{cor:chain}
+Let $(\alpha_s)_{|s|\le1}$ be message laws, non-decreasing in $s$ for $\pe$, let $S$ be a random
+variable in $[-1,1]$, $\nu=\E\alpha_S$ and $\mathcal J=\E H(\alpha_S)-H(\nu)$. Let $\zeta$ be a
+probability measure on $\Bx$, $h\ge0$ and $y\ge h\zeta$, and put
+$r_1^2=\E\norm{\alpha_S-K_{t,y+Sh\zeta}\,\alpha_S}^2$. Then $\mathcal J\ge0$ and
+\begin{equation}\label{eq:chain}
+  \E\norm{\alpha_S-\nu}^2+\Var\Lambda_\zeta(\alpha_S)+r_{t,y}(\nu)^2
+   \le C(\mathcal J+r_1^2+h^2).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let $S'$ be an independent copy of $S$. We claim that
+\begin{equation}\label{eq:merge}
+  \E H\big(\tfrac12(\alpha_S+\alpha_{S'})\big)\ge H(\nu).
+\end{equation}
+The energy $H_b(\nu)$ is the expectation of $\int\Lambda(W_b)$ with slots filled from
+$\alpha_{S_1},\dots,\alpha_{S_k}$ for independent copies $S_i$ of $S$. Let two disjoint blocks of
+slots carry independent parameters $S_1,S_2$, and let $Q(s_1,s_2)$ be the corresponding integral,
+averaged over the other slots. For $s_1<s_2$ the combination
+$Q(s_1,s_1)+Q(s_2,s_2)-Q(s_1,s_2)-Q(s_2,s_1)$ is a sum of mixed differences, one for each pair of
+slots in the two blocks, hence non-negative. So giving both blocks the same parameter does not
+decrease the expectation. Starting from independent slots we reach, for every colouring of the slots
+with two colours, the configuration in which one colour has parameter $S$ and the other $S'$. The
+average over all colourings is the left side of \eqref{eq:merge}. The same argument with one colour
+gives $\mathcal J\ge0$.
+
+By \eqref{eq:merge} the expected midpoint gap of the ordered pair $\alpha_S,\alpha_{S'}$ is at most
+$\mathcal J$. Apply Lemma~\ref{lem:gap} with $K_{t,y}$; replacing the field $y+sh\zeta$ by $y$
+changes the residual by at most $Ch$. Hence $\E\norm{\alpha_S-\alpha_{S'}}^2\le C(\mathcal J+r_1^2+h^2)$,
+which bounds the first term of \eqref{eq:chain} by Jensen's inequality and the second because
+$\Lambda_\zeta$ is a smooth probe. Finally $r_{t,y}(\nu)\le\E r_{t,y}(\alpha_S)+C\,\E\norm{\alpha_S-\nu}$ by
+Lemma~\ref{lem:linear}.
+\end{proof}

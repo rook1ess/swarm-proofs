@@ -1,0 +1,15 @@
+{
+  "challenge_module": "BlockModel.Challenge",
+  "solution_module": "BlockModel.Solution",
+  "theorem_names": [
+    "BlockModel.threshold_bounds",
+    "BlockModel.threshold_iff",
+    "BlockModel.recovery_above",
+    "BlockModel.no_recovery_below",
+    "BlockModel.at_threshold",
+    "BlockModel.divergence_rate",
+    "BlockModel.divergence_pos",
+    "BlockModel.weak_signal"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

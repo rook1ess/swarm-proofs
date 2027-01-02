@@ -1,0 +1,251 @@
+\section{Accuracy, successive thresholds, and what remains invisible}\label{sec:limits}
+
+This section collects consequences of the previous ones. We determine the largest fraction of vertices that can be classified
+correctly, compute a family of models in which the visible classes double at each of $r$ densities, derive the Kesten--Stigum bound for
+general graphs, and show that every model has refinements that cannot be detected in a network. The last subsection contains an example in which a critical network reveals its model
+without revealing anything about its vertices.
+
+\subsection{The fraction of correctly classified vertices}
+
+Let $m$ be the number of classes of $\V_{t-}$. For an estimator with values $\hat c_i\in[m]$ let $\mathsf A_n$ be the maximum, over
+all bijections $\varpi$ from $[m]$ to the classes of $\V_{t-}$, of the fraction of vertices for which $\varpi(\hat c_i)$ is the class
+of $\sigma_i$. With the projection $\Pj$ to the classes of $\V_{t-}$ put
+\begin{equation}\label{eq:acc}
+  \mathsf a_-=\int\max_A(\Pj u)_A\,\xi_{t-}(du),\qquad \mathsf a_+=\int\max_A(\Pj u)_A\,\xi_t(du).
+\end{equation}
+
+\begin{theorem}\label{thm:accuracy}
+\begin{enumerate}
+\item There is a sequence of deterministic estimators, depending on $n$ only, such that for every fixed model the returned number of
+  classes is $m$ with probability tending to one and $\mathsf A_n\to\mathsf a_-$ in probability.
+\item For every $\eps>0$, with suprema over all estimators, which may depend on the model,
+\[
+  \sup\,\P(\mathsf A_n>\mathsf a_++\eps)\to0,\qquad\limsup_n\,\sup\,\P(\mathsf A_n>\mathsf a_-+\eps)<1 .
+\]
+\end{enumerate}
+\end{theorem}
+
+If $F$ is differentiable at $t$, which is the case for all but countably many $t$, then $\xi_{t-}=\xi_t$ by
+Theorem~\ref{thm:least}. So one algorithm that does not know the model attains the best possible accuracy for every model at all these
+densities.
+
+If the signal is strong, estimators that know the model and are optimal were constructed in \cite{MNS16} for two symmetric communities and in
+\cite{CS20,CS21} for larger numbers, also without symmetry. For symmetric models this was done in \cite{GuP23a} under conditions that make the
+fixed point unique. For the symmetric block model with at least three communities Q.~Gu \cite[Theorem~1.1]{Gu27} independently found the limit of the
+optimal expected accuracy at every density. This includes the densities with $\xi_{t-}\ne\xi_t$, for which Theorem~\ref{thm:accuracy}
+gives only bounds: there one of the maximisers is selected by a Gaussian process, and the limit is the mean accuracy of the selected law.
+If there are exactly two maximisers, each of them is selected with probability $\frac12$.
+
+\begin{proof}
+(ii) Take the posterior vectors $U_i$ of Section~\ref{sec:critical}, which use in addition a few marks. By \eqref{eq:lln}, for each of
+the finitely many $\varpi$ the fraction of correct labels is $n^{-1}\sum_i(\Pj U_i)_{\varpi(\hat c_i)}+o_{\P}(1)$, which is at most
+$\int\max_A(\Pj u)_A\,\muh_n(du)+o_{\P}(1)$. The integrand is convex, so \eqref{eq:sandwich} gives the first claim. For the second, use
+Lemma~\ref{lem:sides} at the density $t-A/\sqrt n$ with a large constant $A$ and return to $t$ with Lemma~\ref{lem:transfer}.
+
+(i) Apply the estimator of Theorem~\ref{thm:soft} to the network induced by the first $N=n-\lfloor n^{3/4}\rfloor$ vertices, let
+$\hat c_i$ be the position of the largest coordinate of $V_i$, with any fixed rule for ties, and $\hat c_i=1$ for $i>N$. The network on
+$N$ vertices is a Poisson network with the densities
+\[
+  t_b=t\,\frac{(N-1)_{k_b-1}}{(n-1)_{k_b-1}}=t\big(1-(k_b-1)n^{-1/4}(1+o(1))\big),
+\]
+so \eqref{eq:soft} holds by Remark~\ref{rem:arrays}. Add marks $\mathcal Z$ as in Section~\ref{sec:critical} and let $U_i$ be the posterior
+vectors given this network and the marks. Their empirical law converges to $\xi_{t-}$. Indeed, by thinning, the network lies between two
+networks with common densities $r_N^\pm$ for which $\sqrt N(r_N^\pm-t)\to-\infty$; Lemma~\ref{lem:sides} applies to both, and by
+\eqref{eq:lln} every limit $\mu$ satisfies $\xi_{t-}\pe\mu\pe\xi_{t-}$.
+
+Let $U_i^*=\Pj U_i$, and let $\mathsf C$ be the matrix \eqref{eq:nu}. After a permutation of the classes, the averages of
+$V_iV_i\T$, of $V_i(U_i^*)\T$ and of $U_i^*(U_i^*)\T$ over $i\le N$ all converge to $\mathsf C$ in probability: the first two by
+\eqref{eq:soft} and, for the second, \eqref{eq:lln}, since $V_i$ is a function of the network. Hence
+$N^{-1}\sum_i|V_i-U_i^*|^2\to0$, and by \eqref{eq:lln}, now with the weights $\one_{\{\hat c_i=A\}}$,
+\[
+  \mathsf A_n\ge\frac1N\sum_{i\le N}(U_i^*)_{\hat c_i}-o_{\P}(1)=\frac1N\sum_{i\le N}\max_AV_{i,A}-o_{\P}(1)\longrightarrow\mathsf a_- .
+\]
+For every permutation the same computation gives the upper bound $\mathsf A_n\le\mathsf a_-+o_{\P}(1)$.
+\end{proof}
+
+The reason for passing to a slightly sparser network is that $V_i$ may have two equal largest coordinates with positive probability, and at
+a critical density a fixed rule for ties could be correlated with the labels in an unfavourable way. If $F$ is differentiable at $t$, this is not
+necessary: then $\xi_{t-}=\xi_t$, the posterior vectors $U_i$ of the whole network have empirical laws converging to $\xi_t$ by
+\eqref{eq:sandwich}, and the computation above applies with $N=n$ to the vectors $V_i$ of Theorem~\ref{thm:learning} themselves.
+
+\subsection{Classes that double at each threshold, and the Kesten--Stigum bound}\label{subsec:doubling}
+
+Let $q=2^r$, index the labels by $x\in\{-1,1\}^r$, let $p$ be uniform, and consider pair interactions with
+\begin{equation}\label{eq:doubling}
+  B_{xy}=\prod_{k=1}^r(1+\lambda_kx_ky_k),\qquad1>|\lambda_1|>\dots>|\lambda_r|>0 .
+\end{equation}
+Every vertex has mean degree $t$, whatever its label. Put $t_k=\lambda_k^{-2}$, $t_0=0$, $t_{r+1}=\infty$, and let $\mathcal P_j$ be the
+partition of the labels according to their first $j$ coordinates.
+
+\begin{proposition}\label{prop:doubling}
+If $t_j<t\le t_{j+1}$, then $\V_{t-}=\V_t=\mathcal P_j$.
+\end{proposition}
+
+So exactly $2^j$ classes are visible. Their relative intensities are given by the product over $k\le j$ in \eqref{eq:doubling}, and the other
+coordinates leave no trace in the message laws. The proof uses an inequality for binary experiments, which will be needed again for the
+block model with two communities.
+
+\begin{lemma}\label{lem:binary}
+Let $X_1,\dots,X_N$ be the posterior means of a fair random sign $y$ obtained from $N$ experiments that are independent given $y$, each
+invariant in law under the simultaneous change of sign of $y$ and $X_i$. Let $X$ be the posterior mean given all of them. Then
+$\E X^2\le\sum_i\E X_i^2$, and the inequality is strict if with positive probability two of the $X_i$ differ from $0$ and $\pm1$.
+\end{lemma}
+
+\begin{proof}
+Let $N=2$. With respect to the product of the marginal laws, the joint law of $(X_1,X_2)$ has density $1+X_1X_2$, and
+$X=(X_1+X_2)/(1+X_1X_2)$. By symmetry, averaging over the sign of $X_1$,
+\[
+  \E X^2=\E\frac{X_1^2+X_2^2-2X_1^2X_2^2}{1-X_1^2X_2^2}
+   =\E X_1^2+\E X_2^2-\E\frac{X_1^2X_2^2\,(2-X_1^2-X_2^2)}{1-X_1^2X_2^2},
+\]
+where $X_1,X_2$ on the right are independent and both fractions are read as $1$ if $X_1^2=X_2^2=1$. Iterate.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:doubling}]
+Let $x_k$ also denote the $k$th coordinate as a function on labels. Then $Bp=\one$ and $BD_px_k=\lambda_kx_k$. The canonical laws are
+unique, hence invariant under all changes of signs of coordinates, and so are the partitions $\V_{t-}$ and $\V_t$. As the group
+$\{-1,1\}^r$ acts on the labels by translations, each of the two partitions consists of the cosets of a subgroup.
+
+\step{Upper bound.} Let $t\le t_l$. We show that changing the sign of the coordinate $l$ maps every class of $\V_t$ to itself. Let
+$\sigma=(x',y)$ with $y=x_l(\sigma)$ and $x'$ the other coordinates, let $U$ be the message with law $\xi_t$, and let $X=\E[y\mid U,x']$ and
+$\alpha(x')=\E[X^2\mid x']$. Consider the root experiment that reproduces $\xi_t$, with the additional information $x'$ at the root. Since
+$Bp=\one$, the number of messages is $\Pois(t)$ independently of the label. A child with label $(x'',y'')$ is attached with intensity
+proportional to $b(x',x'')(1+\lambda_lyy'')$, where $b$ is the product over $k\ne l$ in \eqref{eq:doubling}. Its message alone gives the posterior
+mean
+\[
+  X_i=\lambda_l\,\E\big[\E[y''\mid U_i,x'']\,\big|\,U_i,x'\big],\qquad\text{so}\qquad
+  \E[X_i^2\mid x']\le\lambda_l^2\sum_{x''}2^{-(r-1)}\,b(x',x'')\,\alpha(x'')
+\]
+by Jensen's inequality. Given $x'$ the experiments are independent given $y$ and invariant under the change of sign. By
+Lemma~\ref{lem:binary}, $\alpha(x')\le t\lambda_l^2\,2^{-(r-1)}\sum_{x''}b(x',x'')\alpha(x'')$, strictly if $\alpha(x')>0$, because then two messages with
+$X_i\ne0$ occur with positive probability and $|X_i|\le|\lambda_l|<1$. Average over $x'$: since $2^{-(r-1)}\sum_{x'}b(x',x'')=1$ and
+$t\lambda_l^2\le1$, we conclude $\alpha=0$. Therefore $u$ is invariant under the change of sign of the coordinate $l$ for $\xi_t$-almost all $u$, and so
+is $Bu$.
+
+\step{Lower bound.} Let $t>t_k$ and suppose that the mean of $x_k$ vanishes on every class of $\V=\V_{t-}$. The step measure of
+$\xi_{t-}$ is $t\,\xi_{t-}(dw)\otimes\delta_B$. For $C=D_{w_m}B\cdots D_{w_1}B$ with $w_i\in\supp\xi_{t-}\subset\im\J$ we have $Cp\in\im\J$, hence
+$x_k\T Cp=0$. So
+\[
+  (\one\T Cp)\,(x_k\T CD_px_k)=(\one\T Cp)\,(x_k\T CD_px_k)-(\one\T CD_px_k)\,(x_k\T Cp)
+\]
+is a combination of $2\times2$ minors of $C$. As $\one\T Cp\ge c|C|$, this gives $\omega(C)\ge c\,(x_k\T CD_px_k)^2/\one\T Cp$. The $w_i$ are
+independent with mean $p$, so $\E\,x_k\T CD_px_k=\lambda_k^m$ and $\E\,\one\T Cp=1$, and by the Cauchy--Schwarz inequality
+\[
+  \int\omega(C)\,d\Gamma_{\xi_{t-}}^{\otimes m}\ge c\,t^m\,\frac{(\E\,x_k\T CD_px_k)^2}{\E\,\one\T Cp}=c\,(t\lambda_k^2)^m .
+\]
+This contradicts Lemma~\ref{lem:stable}. So $x_k$ has a non-zero mean on some class.
+
+\step{Conclusion.} On the cosets of a subgroup a character is either constant on each coset or has mean zero on each coset. So for $t>t_j$ the functions
+$x_1,\dots,x_j$ are constant on the classes of $\V_{t-}$, which is therefore finer than or equal to $\mathcal P_j$. For $t\le t_{j+1}$ the upper bound,
+applied to all $l>j$, shows that $\V_t$ is coarser than or equal to $\mathcal P_j$. Since $\V_t$ is finer than or equal to $\V_{t-}$, all three
+coincide.
+\end{proof}
+
+The argument for the lower bound is general and gives the Kesten--Stigum bound for graph models with one type of edge.
+
+\begin{proposition}\label{prop:KSgeneral}
+Let the relations be pairs of one type with the table $B$, and let $x\ne0$ be a function on the labels with $BD_px=\lambda x$, $\lambda\ne0$. Let $\rho$ be the
+largest eigenvalue of $BD_p$. If $t>\rho/\lambda^2$, then $x$ has a non-zero mean on some class of $\V_{t-}$.
+\end{proposition}
+
+\begin{proof}
+Suppose that the mean of $x$ vanishes on every class of $\V_{t-}$. As in the proof of Proposition~\ref{prop:doubling}, now with $x$ in place of $x_k$, we get
+$\omega(C)\ge c\,(x\T CD_px)^2/\one\T Cp$ for $C=D_{w_m}B\cdots D_{w_1}B$ with $w_i\in\supp\xi_{t-}$. If the $w_i$ are independent with law $\xi_{t-}$, their
+mean is $p$, so $\E\,x\T CD_px=\lambda^m\sum_ap_ax_a^2$ and $\E\,\one\T Cp=\one\T(D_pB)^mp\le C'\rho^m$. By the Cauchy--Schwarz inequality
+$\int\omega(C)\,d\Gamma_{\xi_{t-}}^{\otimes m}\ge c'(t\lambda^2/\rho)^m$, which contradicts Lemma~\ref{lem:stable}.
+\end{proof}
+
+So differences in the direction $x$ become visible at the latest at the density $\rho/\lambda^2$; for efficient algorithms above such densities see
+\cite{BLM18,AS18}. They may become visible earlier, and Section~\ref{sec:symmetric} shows that in the symmetric block model with at least five communities they always do.
+
+\subsection{Undetectable refinements}\label{subsec:refine}
+
+Two sequences of probability laws are mutually \emph{contiguous} if every sequence of events whose probability tends to zero under one of them has
+the same property under the other.
+
+\begin{proposition}\label{prop:refine}
+Let $\theta$ be a model and $t>0$. Split each label $a$ into finitely many labels $(a,r)$ with arbitrary positive conditional probabilities, at least one of them into more than one.
+There is an $s_0>0$ such that for $0<|s|<s_0$ there is a model $\theta_s$ on the new labels, whose tables differ by at most $|s|$ from those of $\theta$, with the following
+properties at the density $t$.
+\begin{enumerate}
+\item No two of the new labels with the same parent $a$ are twins. If every label is split into more than one, one can choose $\theta_s$ without any twins.
+\item The joint laws of the parent labels and the network under $\theta$ and $\theta_s$ are mutually contiguous. If some arity is at least three, one can
+  choose $\theta_s$ such that their total variation distance tends to zero.
+\item For every function $f$ of the new labels with conditional mean zero given the parent label, and every score $x$ that depends on the network and on the parent
+  labels, $\E S_n(x)\to0$ under $\theta_s$. The partitions $\V_{t-}$ and $\V_t$ of $\theta_s$ consist of the preimages of the classes of the corresponding
+  partitions of $\theta$.
+\end{enumerate}
+\end{proposition}
+
+Here $s_0$ depends on $t$: at a fixed $s$ and a sufficiently large density the new labels become visible, by Theorem~\ref{thm:partition}(ii). The proposition shows that the number of
+labels cannot be estimated consistently, even in the class of models without twins. What can be estimated is the number of classes of $\V_{t-}$.
+
+\begin{proof}
+It suffices to treat Poisson networks, because simple networks are, up to an error $o(1)$ in total variation, functions of them (Lemma~\ref{lem:simple}).
+Choose numbers $w_{(a,r)}\in[-1,1]$ that are distinct for distinct $r$ and fixed $a$ and have conditional mean zero given $a$; so $w=0$ for
+labels that are not split. If all labels are split, choose all these numbers distinct. Pick one type $b$, of arity $k$; of arity at least three, if possible. Replace $W_b$ by
+\begin{equation}\label{eq:perturb}
+  W_b(a_1,\dots,a_k)+s\prod_{j=1}^kw_{(a_j,r_j)}
+\end{equation}
+and do not change the other tables. This is positive for small $s$. If two new labels have parents that are equal or twins, their slices in the first slot differ by
+$s$ times the difference of their numbers $w$ times a product over the other slots that does not vanish identically. If the parents are not twins, neither are the new labels for small $s$. This proves (i).
+
+\step{Second moments.} Fix the parent labels, let $\P_0$ be the law of the network under $\theta$, and let $L_s$ be the density of its law under $\theta_s$ with
+respect to $\P_0$. It is an average, over the indices $r$, of products of Poisson densities, hence an entire function of $s$. If $\sigma,\tau$ are two
+independent samples of the new labels given the parent labels and $X_i=w_{\sigma_i}w_{\tau_i}$, then for complex $s$
+\begin{equation}\label{eq:entire}
+  \E_0|L_s|^2=\E_{\sigma,\tau}\exp\Big\{|s|^2\sum_I\frac{ntc_b}{(n)_k\,W_b(a_I)}\prod_{i\in I}X_i\Big\}.
+\end{equation}
+Group the tuples $I$ according to the parent labels of their members. Up to the terms with repeated indices, which are $O(n^{k-1})$ in number, the sums over the
+members factorise, and the exponent is at most
+\[
+  C|s|^2\Big(1+\frac1n\sum_a\Big(\sum_{i:\,a_i=a}X_i\Big)^2\Big)
+\]
+in absolute value. The $X_i$ are independent, bounded and centred. By Hoeffding's inequality there is an $s_0>0$ such that
+$\E_0|L_s|^2\le C$ for $|s|\le s_0$. So events whose probability tends to zero under $\theta$ have the same property under $\theta_s$. If $k\ge3$, the second moment of the sum
+over $I$ in \eqref{eq:entire} is $O(n^{2-2k}\cdot n^k)\to0$, because in the product of two terms with different sets of members some $X_i$ appears exactly once. By uniform
+integrability $\E_0L_s^2\to1$, and the total variation distance tends to zero.
+
+\step{The reverse direction.} Let $0<s_1<s_2<s_0$ and suppose that along a subsequence there are events $E_n$ that depend on the parent labels and the network with
+$\P_0(E_n)\ge c>0$ and $\P_{s_1}(E_n)\to0$. For $s_1<s<s_2$ consider the following randomised operation. Keep each relation of type $b$ with probability
+$s_1/s$, and add independent relations of type $b$ with $1-s_1/s$ times the rate of $\theta$, which depends on the parent labels only. It maps $\P_s$ to $\P_{s_1}$ and $\P_0$ to
+itself. So there are functions $0\le g_{n,s}\le1$ of the parent labels and the network with $\E_0g_{n,s}\ge c$ and $\E_0[L_sg_{n,s}]\to0$, and therefore
+\begin{equation}\label{eq:atzero}
+  \liminf_n\P_0(L_s\le\eps)\ge c\qquad\text{for all }\eps>0,\ s_1<s<s_2 .
+\end{equation}
+By \eqref{eq:entire} and Cauchy's integral formula the random analytic functions $z\mapsto L_z$ are tight on the disc $|z|<s_0$ for locally uniform convergence. Let $\mathcal L$ be a
+limit in distribution along a further subsequence. Then $\mathcal L(0)=1$, and \eqref{eq:atzero} gives $\P(\mathcal L(s)=0)\ge c$ for every $s\in(s_1,s_2)$. By Fubini's theorem $\mathcal L$
+vanishes with positive probability on a set of positive length, although it is analytic and not identically zero. This contradiction proves contiguity for
+$s>0$, and the case $s<0$ is the same.
+
+\step{Parents hide their children.} Let $f$ be as in (iii), $|f|\le1$, and $\mathsf O=n^{-1}\sum_if(\sigma_i)f(\tau_i)$. Consider two independent samples $\sigma,\tau$ from the posterior law under
+$\theta_s$ given the network and the parent labels. For $\eps>0$ the probability that $|\mathsf O|>\eps$ is at most
+\[
+  \P_s(L_s<e^{-cn})+e^{cn}\,\E_{\sigma,\tau}\Big[\one_{\{|\mathsf O|>\eps\}}\exp\Big\{s^2\sum_I\frac{ntc_b}{(n)_k\,W_b(a_I)}\prod_{i\in I}X_i\Big\}\Big],
+\]
+where now $\sigma,\tau$ are independent samples from the prior law. The first term is at most $e^{-cn}$. By Hoeffding's and the Cauchy--Schwarz inequality the second expectation is
+exponentially small, if $s_0$ is decreased by the factor $\sqrt2$, and we choose $c$ small enough. Hence $\mathsf O\to0$ in probability, and
+\[
+  \big(\E S_n(x)^2\big)^2\le\Big(\frac1{n^2}\sum_{i,j}\E\,|\bra{f(\sigma_i)f(\sigma_j)}|\Big)^2\le\frac1{n^2}\sum_{i,j}\E\bra{f(\sigma_i)f(\sigma_j)}^2=\E\,\mathsf O^2\to0 .
+\]
+For an arbitrary function $f$ of the new labels let $\bar f$ be its conditional mean given the parent label. The scores $S_n(x)$ for $f$ and for $\bar f$ differ by $o_{\P}(1)$. By contiguity and
+Theorem~\ref{thm:recovery}, $f$ has mean zero on all classes of a visible partition of $\theta_s$ if and only if $\bar f$ has mean zero on all classes of the corresponding partition of
+$\theta$. Taking for $f$ differences of normalised indicators of two labels, we obtain the last claim.
+\end{proof}
+
+\subsection{Information that is not about vertices}\label{subsec:cycles}
+
+At a splitting density a network may reveal parameters of the model that have no counterpart at the level of labels. Compare the block model with two equal communities and
+edge probabilities $6/(n-1)$ inside and $2/(n-1)$ between communities with the homogeneous random graph with edge probability $4/(n-1)$. In the notation of \eqref{eq:doubling} the
+first has $r=1$, $\lambda_1=\frac12$ and $t=4=t_1$. By Proposition~\ref{prop:doubling} it has only one visible class, and no estimator finds any trace of the communities, not even with a small
+positive probability. Nevertheless the two models can be distinguished with probability tending to one.
+
+To see this, count cycles. For fixed $L$ the numbers of cycles of lengths $3\le l\le L$ converge jointly to independent Poisson variables with means
+\[
+  \frac{4^l+2^l}{2l}\quad\text{and}\quad\frac{4^l}{2l}
+\]
+in the two models: the expected number is $(2l)^{-1}\tr(4B D_p)^l$ up to $o(1)$, and in the joint factorial moments overlapping cycles contribute $O(1/n)$. Weight each cycle of length $l$ with
+$2^{-l}$. The means of the sums for the two models differ by $\sum_{l\le L}\frac1{2l}$, which tends to infinity with $L$, and the variances are of the same order as this difference. So a
+threshold half way between the two means separates the models with error probabilities tending to zero if $L\to\infty$ slowly.
+
+In Section~\ref{sec:contiguity} we show that for pair interactions such a phenomenon is confined to splitting densities, and that even there the network reveals nothing beyond the quotient $\theta/\V_{t+}$. In the example this is the model itself.

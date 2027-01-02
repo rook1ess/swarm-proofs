@@ -1,0 +1,566 @@
+\section{Finite networks: an error of order \texorpdfstring{$n^{-1/2}$}{n to the -1/2}}
+\label{sec:finite}
+
+\begin{theorem}\label{thm:rate}
+For all $T,Y<\infty$ there is a constant $C$, depending only on the model, $T$ and $Y$, such that
+\[
+  \sup_{0\le t\le T,\ |y|\le Y}|f_n(t,y)-F(t,y)|\le C\,n^{-1/2}
+\]
+for all $n$ exceeding the largest arity.
+\end{theorem}
+
+For the symmetric block model this estimate was found independently in \cite[Proposition~6.1]{Gu27}, with the lower
+bound $f_n\ge F-o(n^{-1/2})$.
+
+Both functions are bounded on the given set, so finitely many values of $n$ can be absorbed in $C$ and only
+large $n$ matter. The order $n^{-1/2}$ is what makes critical densities accessible. If the derivative of $F$
+jumps at $t$, the two sides of the jump are seen at distance $n^{-1/2}$ from $t$ provided the error in $f_n$ is
+of the same order, and by a second moment computation this is also the distance within which events of positive
+probability can be transferred from one density to another (Section~\ref{sec:critical}).
+
+The proof has two parts. In \S\ref{subsec:delete}--\ref{subsec:fluct} we show that the mean message law
+$\mub_n$ of a finite network is an approximate fixed point, up to an error $X_n$ that involves the fluctuations
+of finitely many probes and one second derivative of $f_n$. In \S\ref{subsec:contact}--\ref{subsec:close} we
+compare $f_n$ and $F$ at a point where their difference, suitably penalised, is maximal. The maximality bounds
+the second derivative and the fluctuations, and Section~\ref{sec:paths} converts first-order conditions into
+closeness of the two message laws.
+
+\subsection{Deleting a vertex}\label{subsec:delete}
+
+Let $\eps_n=n^{-1/2}$. Until \S\ref{subsec:contact}, $t$ and $|y|$ are bounded and constants depend only on
+the bounds and on the model. Let $\nse$ be the noise measure \eqref{eq:noise}; we enlarge $\Bx$ so that its
+atoms are interior points. For a probability law $\varrho$ on the labels of $N$ vertices put
+$u_i=\varrho(e_{\sigma_i})$, $X_i=e_{\sigma_i}-u_i$ and
+\begin{equation}\label{eq:Edef}
+  \Er(\varrho)=N^{-2}\sum_{i,j}\norm{\varrho(X_i\otimes X_j)}_F^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:second}
+For probability measures $\zeta,\zeta'$ on $\Bx$,
+\begin{equation}\label{eq:second}
+  \partial_\zeta\partial_{\zeta'}f_n
+   =\frac1n\sum_{i,j}\E\iint ab\,\Lambda\Big(\frac{\bra{w_{\sigma_i}w'_{\sigma_j}}}{ab}\Big)
+     \zeta(dw)\,\zeta'(dw'),\qquad a=U_i\cdot w,\quad b=U_j\cdot w'.
+\end{equation}
+If $\zeta_0\ge\frac12\nse$ is a probability measure, then
+$0\le\partial_\zeta\partial_{\zeta'}f_n\le Cn\,\E\Er(\bra\cdot)\le C'\,\partial_{\zeta_0}^2f_n\le C''n$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:d2}, $\partial_\zeta f_n=\frac1n\sum_i\E\int\Lambda(U_i\cdot w)\,\zeta(dw)$. Add marks with field
+$s\zeta'$. At an occurrence of the mark $w'$ at vertex $j$, whose predicted rate is $b\,\zeta'(dw')ds$, the
+number $a$ jumps to $x/b$ with $x=\bra{w_{\sigma_i}w'_{\sigma_j}}$; between occurrences it drifts with velocity
+$-\sum_j\int(x-ab)\,\zeta'(dw')$. This changes $\E\Lambda(a)$ at the rate
+$b\,[\Lambda(x/b)-\Lambda(a)-\log a\,(x/b-a)]=ab\,\Lambda(x/(ab))$, summed over $j$ and integrated. For $i=j$ the
+two marks are independent given the label. Next, $x-ab=w\T\bra{X_i\otimes X_j}w'$, and
+$\Lambda(1+s)$ is comparable to $s^2$ for $1+s$ in a compact subset of $(0,\infty)$; this gives the upper bound by
+$\E\Er$. For $\zeta=\zeta'=\nse$ we have
+$(w^{(r)})\T\bra{X_i\otimes X_j}w^{(s)}=\varsigma^2q^2\bra{X_i\otimes X_j}_{rs}$, since rows and columns of
+$\bra{X_i\otimes X_j}$ sum to zero, and we get a matching lower bound. Finally $\Er$ is bounded.
+\end{proof}
+
+\begin{lemma}\label{lem:slots}
+Let $i_1,\dots,i_k,j$ be independent and uniform in $\{1,\dots,N\}$, and let $G:[q]^k\to\R$, $|G|\le1$, be
+extended multilinearly. Then
+\[
+  \E_{\bm i}\big|\varrho(G(\sigma_{i_1},\dots,\sigma_{i_k}))-G(u_{i_1},\dots,u_{i_k})\big|^2
+  +\E_{\bm i,j}\big|\varrho(X_j\,G(\sigma_{i_1},\dots,\sigma_{i_k}))\big|^2\le C^k\,\Er(\varrho).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\sigma,\tau$ be independent with law $\varrho$. For $m\ge2$ distinct slots,
+\[
+  \E_{\bm i}\norm{\varrho(X_{i_1}\otimes\cdots\otimes X_{i_m})}^2
+  =\varrho^{\otimes2}\Big[\Big(\frac1N\sum_iX_i(\sigma)\cdot X_i(\tau)\Big)^m\Big]\le2^{m-2}\,\Er(\varrho),
+\]
+because the average is at most $2$ in absolute value and its second moment is $\Er(\varrho)$. Write each
+$e_{\sigma_{i_r}}$ as $u_{i_r}+X_{i_r}$ and expand. Terms with exactly one centred factor vanish.
+\end{proof}
+
+Let $\mathcal Y$ denote all data and $\mathcal Y^{-i}$ the data that remain when vertex $i$ is deleted together
+with all its relations and marks; the rates of the remaining relations are not changed. Let
+$\bra\cdot^{-i}$ be the corresponding posterior law of the other labels, $U_j^{-i}$ its one-vertex marginals and
+$m_i=(n-1)^{-1}\sum_{j\ne i}\delta_{U_j^{-i}}$. The deleted data form the \emph{star} of $i$. Under the null model
+the star contains, for every type $b$ and slot $j$, a number $\Pois(tc_b)$ of relations in which $i$ fills slot $j$
+and the other slots are filled by a uniformly random tuple of distinct vertices, and marks with intensity $y$.
+Let $k$ denote the number of relations and marks in the star. Given the labels $\sigma$ of the other vertices and
+label $a$ at $i$, the likelihood ratio of the star is
+\begin{equation}\label{eq:star}
+  \exp\Big\{-t\sum_{b,j}c_b\big(\avg_IW_b(\sigma_I;a,j)-1\big)-\int(w_a-1)\,dy\Big\}
+  \prod_{\text{relations}}W_b(\sigma_I;a,j)\prod_{\text{marks}}w_a ,
+\end{equation}
+where $\avg_I$ is the average over all tuples $I$ of distinct vertices other than $i$ for the remaining slots, and
+$(\sigma_I;a,j)$ means that $e_a$ is put in slot $j$. Let $D_i$ be the $\ell^1$ distance between $p$ and the
+label frequencies of the other vertices. Since a posterior sample has the prior as its marginal law,
+$\E\bra{D_i^2}^{-i}\le C/n$. The average in the exponent differs from its value
+$W_b(p,\dots,e_a,\dots,p)$ by at most $C(D_i+1/n)$.
+
+We extend $K=K_{t,y}$ to probability laws on $\Delta$ with arbitrary mean by keeping in \eqref{eq:root} the
+exponent computed with mean $p$; the result is a finite positive measure. Let $W_1$ be the Wasserstein distance and
+$\norm g_{\rm Lip}=\sup|g|+\operatorname{Lip}(g)$.
+
+\begin{lemma}\label{lem:delete}
+Let $\zeta_0\ge\frac12\nse$ be a probability measure on $\Bx$ and
+$\beta_n=\eps_n\sqrt{1+\partial_{\zeta_0}^2f_n}$. For every vertex $i$ and every Lipschitz $g$ on $\Delta$,
+\begin{enumerate}
+\item $\E\Er(\bra\cdot^{-i})\le C\beta_n^2$ and $\E W_1(\muh_n,m_i)^2\le C\beta_n^2$;
+\item $\E\big|\E[g(U_i)\mid\mathcal Y^{-i}]-\int g\,dKm_i\big|^2\le C\beta_n^2\norm g_{\rm Lip}^2$;
+\item $\E\big|\int g\,d(\muh_n-K\muh_n)\big|^2\le C\beta_n\norm g_{\rm Lip}^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Consider the event that the star of $i$ is empty. Given any labels, its probability is bounded below. Given
+$\mathcal Y^{-i}$ and this event, the other labels have the law $\bra\cdot^{-i}$ tilted by the average over $a$, with
+weights $p_a$, of \eqref{eq:star} without products. This weight is a positive constant up to an error
+$C(D_i+1/n)$. So on this event one- and two-point marginals of $\bra\cdot$ and $\bra\cdot^{-i}$ differ by at
+most $C(\bra{D_i}^{-i}+1/n)$. Comparing squares of covariances and using that the event has conditional probability
+at least $c$ given $\mathcal Y^{-i}$, we get $\E\Er(\bra\cdot^{-i})\le C(\E\Er(\bra\cdot)+1/n)$. Now use
+Lemma~\ref{lem:second}.
+
+Let $G_0$ be the density of the star given $\mathcal Y^{-i}$ relative to the null star, that is, the average of
+\eqref{eq:star} over $a$ and $\bra\cdot^{-i}$, and let $\tilde G_0$ be obtained by replacing the exponent by
+its value for mean $p$ and every $e_{\sigma_j}$ in the product by $U_j^{-i}$. Given $k$, the relations contain
+at most $Ck$ other vertices, which are distinct within each relation; a uniform tuple is distinct with probability
+bounded below, so Lemma~\ref{lem:slots} applies at the cost of a factor $C^k$. With $\E_0$ the average
+over the null star given $k$,
+\begin{equation}\label{eq:stardens}
+  \E_0|G_0-\tilde G_0|^2+\E_0\frac1n\sum_{j\ne i}\big|U_j-U_j^{-i}\big|^2
+  \le C^{1+k}\Big(\Er(\bra\cdot^{-i})+\bra{D_i^2}^{-i}+n^{-2}\Big),
+\end{equation}
+because $U_j-U_j^{-i}$ is the covariance under $\bra\cdot^{-i}$ of $e_{\sigma_j}$ and the star density, divided by
+$G_0$, and all densities and their reciprocals are at most $C^{1+k}$. The true star has density $G_0\le C^{1+k}$,
+and $k$ has exponential moments, so the bound holds under the true law with the right side replaced by
+$C\beta_n^2$ after taking expectations. The natural coupling of $\muh_n$ and $m_i$ gives the second
+claim in (i).
+
+(ii) The posterior $U_i$ is a smooth function of the star with derivatives at most $C^{1+k}$, and the same
+computation allows us to replace it by the posterior in which each vertex $j$ reports $U_j^{-i}$. Sampling the
+members of a relation with replacement changes the expectation by $O(C^{1+k}/n)$. What we obtain is
+$\int g\,dKm_i$.
+
+(iii) Put $A_i=g(U_i)-\E[g(U_i)\mid\mathcal Y^{-i}]$ and $\mathcal R=\int g\,d(\muh_n-K\muh_n)$. For fixed numbers of
+points the map $m\mapsto\int g\,dKm$ is Lipschitz in each report, so
+$|\int g\,d(Km-Km')|\le C\norm g_{\rm Lip}W_1(m,m')$. By (i) and (ii) the distance in $L^2$ between $\mathcal R$ and
+$n^{-1}\sum_iA_i$ is at most $C\beta_n\norm g_{\rm Lip}$. Let $\mathcal R_i=\int g\,d(m_i-Km_i)$, which is a function
+of $\mathcal Y^{-i}$. Then $\E[A_i\mathcal R]=\E[A_i(\mathcal R-\mathcal R_i)]\le C\beta_n\norm g_{\rm Lip}^2$.
+Since $|\mathcal R|\le C\norm g_{\rm Lip}$,
+\[
+  \E\mathcal R^2\le\frac1n\sum_i\E[A_i\mathcal R]+C\beta_n\norm g_{\rm Lip}^2\le C'\beta_n\norm g_{\rm Lip}^2.\qedhere
+\]
+\end{proof}
+
+\subsection{Finitely many probes suffice}\label{subsec:compress}
+
+We now fix the norm. Let $\mathbb T^q$ be a torus containing a neighbourhood of $\Delta$, let
+$\mathsf E=\R^q/\R\one$ with the oscillation norm $\max_ax_a-\min_ax_a$, and let
+$\mathsf s:\mathsf E\to\Delta$, $\mathsf s(x)_a=e^{x_a}/\sum_be^{x_b}$. For $k>q+2$ and $b_0>0$ put
+\begin{equation}\label{eq:starnorm}
+  \norm g_*=\max\big\{\norm{g\circ\mathsf s}_{C_b^k(\mathsf E)},\ b_0\norm g_{C^k(\mathbb T^q)}\big\}
+\end{equation}
+and let $\norm\cdot$ from now on be the dual norm on signed measures on $\Delta$. It is equivalent to
+\eqref{eq:norm}.
+
+\begin{lemma}\label{lem:compress}
+One can choose $k$ and $b_0$, and then finitely many probability measures $\zeta_1,\dots,\zeta_J$ on $\Bx$ with
+$\zeta_j\ge\frac12\nse$, such that for all $t,|y|$ in the given range and all probability laws $\alpha,\beta$ on
+$\Delta$
+\begin{equation}\label{eq:compress0}
+  \norm{K\beta-K\alpha}\le\tfrac34\norm{\beta-\alpha}
+   +C\Big(\Big|\int u\,d(\beta-\alpha)\Big|+\sum_{j=1}^J|\Lambda_{\zeta_j}(\beta-\alpha)|\Big).
+\end{equation}
+In particular, for $\alpha,\beta\in\Pp$,
+\begin{equation}\label{eq:compress}
+  \norm{\beta-\alpha}\le C\Big(r(\alpha)+r(\beta)+\sum_{j=1}^J|\Lambda_{\zeta_j}(\beta-\alpha)|\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $\eta=\beta-\alpha$. Replacing the reports in the Poisson series for $K\alpha$ one after the other by reports
+of law $\beta$, we can write $\int g\,d(K\beta-K\alpha)=\int\mathcal U(g\circ\mathsf s)\,d\eta$, where
+$\mathcal UG(u)$ is the sum over the slots of all reports of the expectation of $Z\,G\big([(\log z_a)_a]\big)$ when
+this report equals $u$; the other reports have law $\alpha$ or $\beta$. The function is extended to a neighbourhood
+of $\Delta$ by a fixed cut-off. We claim that
+\begin{equation}\label{eq:Ubounds}
+  \begin{split}
+  \norm{\mathcal UG}_{C^k(\mathbb T^q)}&\le C_k\norm G_{C_b^k},\\
+  \norm{(\mathcal UG)\circ\mathsf s}_{C^k_b}&\le C_0(1-l/L)^k\norm G_{C_b^k}+C_k\norm G_{C_b^{k-1}},
+  \end{split}
+\end{equation}
+with $C_0$ independent of $k$, if the derivatives in the norm of $C_b^k(\mathsf E)$ are measured as multilinear forms with
+respect to the oscillation norm. Only the second bound needs an argument. The report $u=\mathsf s(x)$ enters one
+likelihood vector $Au$, where $A$ has entries in $[l,L]$. Modulo constant vectors, the derivative of
+$x\mapsto\log(A\mathsf s(x))$ has the rows $A_{ab}\mathsf s(x)_b/(A\mathsf s(x))_a$. These are probability
+vectors, all of which dominate $(l/L)\,\mathsf s(x)$, so the derivative contracts the oscillation by the factor
+$1-l/L$. The only term with $k$ derivatives of $G$ contains $k$ such factors; in front of it stands the expectation
+of $Z$ times the number of slots, which does not depend on $k$.
+
+Let $\norm g_*\le1$ and $G=g\circ\mathsf s$, and let $G_\delta$ be the convolution of $G$ with a smooth kernel of
+radius $\delta$ on $\mathsf E$. Then $\norm{G-G_\delta}_{C_b^{k-1}}\le C_k\delta$ and
+$\norm{G-G_\delta}_{C_b^k}\le2$. Choose first $k$ large, then $b_0$ small, then $\delta$ small; by
+\eqref{eq:Ubounds} we reach $\norm{\mathcal U(G-G_\delta)}_*\le\frac14$. The functions $\mathcal UG_\delta$ are
+bounded in $C^{k+1}(\mathbb T^q)$, hence form a totally bounded set in $C^k$, uniformly over the parameters and over
+$\alpha,\beta$. Take a finite net. On a neighbourhood of $\Delta$ each element of the net is approximated in $C^k$ by a
+polynomial, and polynomials on $\Delta$ are combinations of affine functions and powers $(v\cdot u)^j$ with
+$j\ge2$. Since
+\[
+  \partial_s^j\Lambda(1+s\,v\cdot u)\big|_{s=0}=(-1)^j(j-2)!\,(v\cdot u)^j ,
+\]
+finite differences approximate these powers in $C^k$ by finite combinations of functions $\Lambda(1+s\,v\cdot u)$ with small $s$,
+which on $\Delta$ are equal to $\Lambda(h\cdot u)$ with $h=\one+sv$ near $\one$. Altogether $\mathcal UG_\delta$ is a combination of affine functions and finitely many
+$\Lambda(h_j\cdot u)$, with bounded coefficients, up to an error of norm at most $\frac12$. The finitely many $h_j$ do
+not depend on $g$. Put $\zeta_j=\frac12(\delta_{h_j}+\nse)$ and include $\nse$ itself in the list. This proves
+\eqref{eq:compress0}, and \eqref{eq:compress} follows from the triangle inequality.
+\end{proof}
+
+Fix these measures and put
+\begin{equation}\label{eq:Xdef}
+  \zeta=\frac1J\sum_{j=1}^J\zeta_j,\qquad\kappa_n=\partial_\zeta^2f_n,\qquad
+  X_n^2=\eps_n\sqrt{1+\kappa_n}+\sum_{j=1}^J\Var\Lambda_{\zeta_j}(\muh_n).
+\end{equation}
+
+\begin{lemma}\label{lem:X}
+Uniformly for bounded $t$ and $|y|$ we have $X_n\le C$ and
+\begin{equation}\label{eq:X}
+  \E\norm{\muh_n-\mub_n}^2+r(\mub_n)^2+\big|\partial_tf_n-H(\mub_n)\big|\le C X_n^2 .
+\end{equation}
+Moreover, let $(t_n,y_n)\to(t,y)$, $X_n(t_n,y_n)\to0$ and $\mub_n(t_n,y_n)\to\mu$. Then
+\begin{equation}\label{eq:increment}
+  \limsup_n\ n\,(f_n-f_{n-1})(t_n,y_n)\le\Phi_{t,y}(\mu)-F(t,y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\beta_n$ be as in Lemma~\ref{lem:delete} with $\zeta_0=\zeta$. Expand functions with $\norm g_*\le1$ in Fourier
+series on $\mathbb T^q$: the coefficient of the mode $\bm j$ is at most $C(1+|\bm j|)^{-k}$ and the Lipschitz norm of
+the mode at most $C(1+|\bm j|)$. Since $k>q+2$, Lemma~\ref{lem:delete}(iii) and the triangle inequality in $L^2$ give
+$\E\norm{\muh_n-K\muh_n}^2\le C\beta_n$. Apply \eqref{eq:compress0} to $\muh_n$ and an independent copy. The difference
+of their means is controlled by $\E|\int u\,d\muh_n-p|^2\le C/n$, since the mean of $\muh_n$ is the conditional
+expectation of the label frequencies. So
+\[
+  \E\norm{\muh_n-\mub_n}^2\le C\Big(\beta_n+\sum_j\Var\Lambda_{\zeta_j}(\muh_n)\Big).
+\]
+The bound for $r(\mub_n)$ follows by averaging $\muh_n-K\muh_n$ and the Lipschitz property of $K$. By \eqref{eq:d2},
+Lemma~\ref{lem:slots} and Lemma~\ref{lem:second}, $\partial_tf_n=\E H(\muh_n)+O(\beta_n)$; expanding the polynomial
+$H$ around $\mub_n$, the linear term has mean zero and the others are at most $C\E\norm{\muh_n-\mub_n}^2$. Finally
+$\kappa_n\le Cn$ gives $X_n\le C$.
+
+For \eqref{eq:increment} delete one vertex from a network of $n$ vertices. The remaining network has $n-1$ vertices and
+densities
+\begin{equation}\label{eq:tprime}
+  t'_b=t\Big(1-\frac{k_b-1}{n-1}\Big),
+\end{equation}
+because $\frac{n}{(n)_k}=\frac{n-1}{(n-1)_k}\cdot\frac{n-k}{n-1}$. The chain rule gives
+$nf_n(t,y)=(n-1)f_{n-1}(t',y)+\E D_{\rm star}$, where $D_{\rm star}$ is the relative entropy of the star given
+$\mathcal Y^{-i}$ with respect to the null star. As the partial derivatives in the densities are non-decreasing,
+\[
+  (n-1)\big(f_{n-1}(t,y)-f_{n-1}(t',y)\big)\ge t\sum_b(k_b-1)\,\partial_{t_b}f_{n-1}(t',y).
+\]
+If $X_n\to0$, then $\muh_n$ and $m_i$ converge in probability to $\mu$ and $\E\Er(\bra\cdot^{-i})\to0$. By
+\eqref{eq:stardens} and continuity $\E D_{\rm star}\to\psi(y+tM(\mu))$, and the right side above tends to
+$tH^*(\mu)$. Hence $\limsup[nf_n-(n-1)f_{n-1}](t_n,y_n)\le\Phi_{t,y}(\mu)$. Subtract $f_{n-1}\to F$.
+\end{proof}
+
+\subsection{Fluctuations of a probe}\label{subsec:fluct}
+
+The variance in \eqref{eq:Xdef} will be controlled by the variation of the slope of $f_n$ over a short interval. It is
+essential that the numerator of the last term in \eqref{eq:fluct} contains the short length $a$; the trivial bound
+$\Var\ell_n=O(n)$ would only give $1/(na^2)$.
+
+\begin{lemma}\label{lem:fluct}
+Let $0<a\le1$, $y\ge a\zeta_j$ and
+$L_j(a)=\partial_{\zeta_j}f_n(t,y+a\zeta_j)-\partial_{\zeta_j}f_n(t,y-a\zeta_j)$. Then, at $(t,y)$,
+\begin{equation}\label{eq:fluct}
+  \Var\Lambda_{\zeta_j}(\muh_n)\le C\Big(L_j(a)^2+\frac{a+L_j(a)}{n\,a^2}\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\zeta'=\zeta_j$. Let the data at field $y$ be given and add marks with field $a\zeta'$; let $\Delta\ell$ be the
+increment of the log-likelihood ratio. We first show that
+\begin{equation}\label{eq:varinc}
+  \Var\Delta\ell\le Cn\Big(a+\int_0^a\kappa_n(t,y+s\zeta')\,ds\Big).
+\end{equation}
+Generate all data from independent blocks, one for each vertex: block $i$ contains the label of $i$, the randomness of
+its marks, and that of all tuples whose smallest index is $i$. Let $\Delta\ell^{-i}$ be the corresponding increment in
+the network without vertex $i$. It does not depend on block $i$, so $\Var\Delta\ell\le\sum_i\E|\Delta\ell-\Delta\ell^{-i}|^2$ by
+the Efron--Stein inequality. Observe the new marks of $i$ last; they change the logarithm by at most $C(a+N_i)$ with
+$N_i$ their number, which has second moment $O(a)$. For the rest let $S_0$ be the star of $i$ at field $y$, and let
+$L_0(\sigma)$ be its likelihood ratio given the other labels, averaged over the label of $i$. Let
+$\varrho_s$ be the posterior law of the other labels in the network without $i$ after the other vertices have received
+marks with field $s\zeta'$. The remaining difference of the two increments is
+$\log\varrho_a(L_0)-\log\varrho_0(L_0)$. Relative to the null star, the true star has density $\varrho_a(L_0)$ given the
+other data, and all densities are between $C^{-1-k}$ and $C^{1+k}$. So the mean square of the difference is at most the
+average over the null star of $C^{1+k}\,\E|\varrho_a(L_0)-\varrho_0(L_0)|^2$. For fixed $S_0$ the process
+$\varrho_s(L_0)$ is a bounded martingale. At an occurrence of the mark $w$ at vertex $j$ it jumps by
+$\Cov_{\varrho_{s-}}(L_0,w_{\sigma_j})/\varrho_{s-}(w_{\sigma_j})$, hence
+\[
+  \E|\varrho_a(L_0)-\varrho_0(L_0)|^2\le C\int_0^a\E\sum_{j\ne i}\big|\Cov_{\varrho_s}(L_0,e_{\sigma_j})\big|^2ds .
+\]
+Average over the null star. By Lemma~\ref{lem:slots}, as in \eqref{eq:stardens}, the sum is at most
+$C^{1+k}n\,(\Er(\varrho_s)+\varrho_s(D_i^2)+n^{-2})$, and by Lemma~\ref{lem:delete}(i) at field $y+s\zeta'$ its
+expectation is at most $C^{1+k}(1+\kappa_n(t,y+s\zeta'))$. This proves \eqref{eq:varinc}.
+
+\step{Forward.} Given $\mathcal Y$, the expected increment $\E[\Delta\ell\mid\mathcal Y]$ is the relative entropy of the
+predictive law of the new marks with respect to the null marks. Replacing the predictive law by the product of Poisson
+processes with the same means does not increase it, since the logarithmic density of such a product is affine in the
+counts. Therefore
+\begin{equation}\label{eq:forward}
+  \E[\Delta\ell\mid\mathcal Y]\ge na\,\Lambda_{\zeta'}(\muh_n).
+\end{equation}
+
+\step{Backward.} Let $\Delta\ell_-$ be the increment from $y-a\zeta'$ to $y$, and attach to the last portion of marks
+independent uniform times in $[0,a]$. Let $x_i(s,w)$ be the predicted value of $w_{\sigma_i}$ given everything observed
+before time $s$. Given $\mathcal Y$, the last portion is obtained by selecting marks independently, a mark $w$ with a probability that
+depends only on $w$; so neither the selection nor the times carry information on the labels. Compensating the marks with their
+true intensities given the labels,
+\[
+  \Delta\ell_-=\mathcal N+\sum_i\int_0^a\!\!\int
+   \big[w_{\sigma_i}\log x_i(s,w)-x_i(s,w)+1\big]\,\zeta'(dw)\,ds,\qquad\E\mathcal N^2\le Cna .
+\]
+Take the conditional expectation given $\mathcal Y$, the selection and the times. These determine $\Delta\ell_-$ and the $x_i$, and the
+conditional mean of $w_{\sigma_i}$ is $w\cdot U_i$. Since
+$x\log x'-x'+1\le\Lambda(x)$,
+\begin{equation}\label{eq:backward}
+  \Delta\ell_-\le\E[\mathcal N\mid\mathcal Y,\text{times}]+na\,\Lambda_{\zeta'}(\muh_n).
+\end{equation}
+
+The means of $\Delta\ell$ and $\Delta\ell_-$, divided by $na$, differ from
+$\partial_{\zeta'}f_n(t,y)=\E\Lambda_{\zeta'}(\muh_n)$ by at most $L_j(a)$. So \eqref{eq:forward} and
+\eqref{eq:backward} bound the positive and the negative part of the centred variable
+$\Lambda_{\zeta'}(\muh_n)-\E\Lambda_{\zeta'}(\muh_n)$ in $L^2$, and its variance is at most
+\[
+  C\Big(L_j(a)^2+\frac{\Var\Delta\ell+\Var\Delta\ell_-+na}{n^2a^2}\Big).
+\]
+Insert \eqref{eq:varinc} and its analogue for $\Delta\ell_-$. By Lemma~\ref{lem:second}, $\kappa_n\le C\partial_{\zeta'}^2f_n$,
+so the integrals of $\kappa_n$ are at most $CL_j(a)$.
+\end{proof}
+
+\subsection{The contact point}\label{subsec:contact}
+
+We prove Theorem~\ref{thm:rate} by contradiction. The constants are chosen in the following order. Given $T$ and $Y$, put
+\[
+  B_0=R+1,\qquad M_0>B_0T+Y+3 .
+\]
+Apply all previous estimates in the range $t+|y|\le5(M_0+T+1)$; this fixes the probes $\zeta_j$, the measure
+$\zeta$, and the constants $C,c$. Let $\phi:[0,\infty)\to[0,\infty)$ be smooth and non-decreasing, zero on
+$[0,B_0T+Y]$, and at $M_0-1$ larger than all values of $F$ and $f_n$ with $t\le T$, $|y|\le M_0$. Let $S$ have the density
+$\mathsf w(s)=c_0(1-s^2)^{12}$ on $[-1,1]$. Only after this a large parameter $A$ is introduced; $C$ and $c$ never
+depend on $A$ or $n$.
+
+The next ingredient is a penalty for smoothing over a width $h$. Let $\chi:[0,\infty)\to[0,1]$ be smooth,
+non-increasing, equal to $1$ on $[0,\frac12]$ and to $0$ on $[1,\infty)$, and with $\eps=\eps_n$ put
+\begin{equation}\label{eq:penalty}
+  h_0=\sqrt{A\eps},\qquad
+  b_n(h)=\sqrt A\,\Big[\Big(\frac{\eps}{\eps+h}\Big)^{4/3}+\frac{\eps^{2/3}}{(\eps+h)^{1/3}}\Big]\chi(h/h_0),\qquad
+  p_n(h)=\int_h^\infty b_n .
+\end{equation}
+The two terms of $b_n$ are chosen with the end of the proof in mind. At the point that we shall consider, $b_n(h)$ is at most a
+multiple of a small number $X$, and the two terms turn this into the two lower bounds for $h$ in \eqref{eq:lowerh}. Together these
+bounds make all three terms on the right of \eqref{eq:final} small compared with $X^2$; with one of the two terms alone, this would
+fail for one of the three. For $A\ge1$ we have $h_0\ge\eps$, and therefore
+\begin{equation}\label{eq:pbounds}
+  0\le p_n(h)\le C A^{5/6}\eps,\qquad \sup_h|p_n(h)-p_{n-1}(h)|\le CA\eps/n,
+\end{equation}
+where $A$ is kept fixed in the second bound; it follows by differentiating in $\log\eps$.
+
+Let $(u,v)$ be one of the pairs $(f_n,F)$, $(F,f_n)$ and suppose that
+$\sqrt n\,(u-v)$ is not bounded above on $\{t\le T,|y|\le Y\}$, uniformly in $n$. Consider
+\begin{equation}\label{eq:objective}
+  \Psi_A(n,t,y,h)=u(t,y)-\E v(t,y+Sh\zeta)-p_n(h)-A\eps_n(1+t)-\phi(B_0t+|y|)
+\end{equation}
+on the set of integers $n\ge2+\max_bk_b$ and of $(t,y,h)$ with $0\le t\le T$, $|y|\le M_0$, $h\ge0$ and $y\ge2h\zeta$.
+
+\begin{lemma}\label{lem:contact}
+For all large $A$ the function $\Psi_A$ has a positive maximum. At a suitable maximum point,
+\begin{equation}\label{eq:atcontact}
+  t>0,\qquad|y|<M_0-1,\qquad0<h\le h_0 ,
+\end{equation}
+and as $A\to\infty$ these points satisfy $n\to\infty$ and $A\eps_n\to0$.
+\end{lemma}
+
+\begin{proof}
+By assumption, for every $A$ there are $n$, $t\le T$ and $|y|\le Y$ with
+$u-v>C_*A\eps_n$, where $C_*>T+1+C$ with $C$ from \eqref{eq:pbounds}; then $\Psi_A(n,t,y,0)>0$. Since $v$ is convex in
+the direction $\zeta$ and $S$ is symmetric, $\E v(t,y+Sh\zeta)\ge v(t,y)$, and
+\[
+  \Psi_A\le\sup_{t\le T,|y|\le M_0}|f_n-F|-A\eps_n .
+\]
+The supremum tends to zero by Theorem~\ref{thm:limit}. So if $\Psi_A$ has a value $\kappa>0$, then values $\ge\kappa$ occur for
+finitely many $n$ only. For each of them the admissible $(t,y)$ form a compact set, $h$ is bounded because $y\ge2h\zeta$, and
+$\Psi_A$ is continuous; so the maximum is attained. At a maximum point $A\eps_n<\sup|f_n-F|$. Since the right side is bounded
+and tends to zero as $n\to\infty$, we have $n\to\infty$ and $A\eps_n\to0$ as $A\to\infty$.
+
+At $t=0$ we have $u=v$ and $\Psi_A\le0$. If $|y|\ge M_0-1$ the last term exceeds $u$. If $h=0$, move in the admissible
+direction $(y,h)+s(2\zeta,1)$: the derivative of $-p_n$ is $b_n(0)\ge\sqrt A$, and all other derivatives are bounded. For
+$h>h_0$ the penalty vanishes, and $\E v(t,y+Sh\zeta)$ is non-decreasing in $h$, so $h$ may be reduced to $h_0$.
+\end{proof}
+
+From now on $(n,t,y,h)$ is such a maximum point and statements are for $A\to\infty$. Note that there is no upper
+barrier for $h$: even if $h=h_0$, small variations in both directions are admissible. Let $\mu$ be the message law of
+$u$ at $(t,y)$, that is, $\mub_n(t,y)$ or $\xi(t,y)$; let $\alpha_s$ be the message law of $v$ at $(t,y+sh\zeta)$; and let
+\[
+  \nu=\E\alpha_S,\quad g(s)=\Lambda_\zeta(\alpha_s),\quad\bar g=\E g(S),\quad
+  \mathcal J=\E H(\alpha_S)-H(\nu),\quad\vartheta=\phi'(B_0t+|y|).
+\]
+Let $X^2$ be $X_n^2$ at $(t,y)$ if $u=f_n$, and $\E X_n(t,y+Sh\zeta)^2$ if $v=f_n$.
+
+\begin{lemma}\label{lem:firstorder}
+At the contact point
+\begin{gather}
+  \Lambda_w(\nu-\mu)\ge-\vartheta\quad(w\in\Bx),\label{eq:fo1}\\
+  A\eps+\mathcal J+\vartheta+|H(\nu)-H(\mu)|+h^2\le CX^2,\label{eq:fo2}\\
+  \E\norm{\alpha_S-\nu}^2+\Var g(S)+r(\mu)^2+r(\nu)^2\le CX^2,\label{eq:fo3}\\
+  b_n(h)=2\Lambda_\zeta(\nu-\mu)+2\vartheta+\E[Sg(S)].\label{eq:fo4}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+Every field direction can be increased, so the right derivative of $\Psi_A$ in direction $\delta_w$ is non-positive; this
+is \eqref{eq:fo1}, by \eqref{eq:d2} and Proposition~\ref{prop:canonical}(ii). Since $t>0$, time can be decreased, so the
+left derivative of $\Psi_A$ in $t$ is non-negative:
+\[
+  A\eps+B_0\vartheta+\E\,\partial_t^-v(t,y+Sh\zeta)\le\partial_t^-u(t,y).
+\]
+For $f_n$ use \eqref{eq:X}. If $u=F$, then $\partial_t^-u=H(\xi_-)\le H(\mu)$. If $v=F$, then for almost all $s$ the
+function $F$ is differentiable at $y+sh\zeta$ in the direction $\zeta$; the field contains a multiple of $\zeta$, so
+all maximisers have the same value of $\Lambda_\zeta$, by the two-sided version of \eqref{eq:support}. As
+$\zeta\ge\frac12\nse$, the function $u\mapsto\int\Lambda(h\cdot u)\,\zeta(dh)$ is strictly convex on $\Delta$, and the
+ordered laws $\xi_-\pe\xi$ must coincide. So $\partial_t^-v=H(\alpha_s)$ for almost all $s$. In all cases
+\[
+  A\eps+\mathcal J+B_0\vartheta+H(\nu)-H(\mu)\le CX^2 .
+\]
+Replacing slots one at a time, \eqref{eq:fo1} gives $H(\nu)-H(\mu)\ge-R\vartheta$. As $B_0=R+1$ and $\mathcal J\ge0$, we
+obtain \eqref{eq:fo2} except for $h^2$; but $h^2\le h_0^2=A\eps$. Now \eqref{eq:fo3} follows from
+Corollary~\ref{cor:chain}, in which $r_1^2\le CX^2$ by \eqref{eq:X} if $v=f_n$ and $r_1=0$ if $v=F$.
+
+The variation $(y+\tau\zeta,h+\tau/2)$ preserves $y\ge2h\zeta$ and is admissible for both signs of $\tau$. The smoothed
+function $\E v$ is differentiable along it, and so is $u$: this is clear for $f_n$, and $F$ is convex along $\zeta$ and is
+touched from above by a differentiable function. Setting the derivative to zero gives \eqref{eq:fo4}.
+\end{proof}
+
+\subsection{Curvature and fluctuations at the contact point}
+
+By \eqref{eq:fo4}, $b_n(h)\le C$. If $h\le h_0/2$, the first term in \eqref{eq:penalty} gives
+$\eps/(\eps+h)\le CA^{-3/8}$; otherwise $\eps/h\le2\sqrt{\eps/A}$. In all cases
+\begin{equation}\label{eq:epsh}
+  \eps/h\to0,\qquad |p_n''|\le C/h\ \text{ on }[h/2,2h].
+\end{equation}
+For the second statement, if $h<h_0/4$ then $|b_n'|\le Cb_n(h)/h$ on $[h/2,2h]$. If $h\ge h_0/4$, both terms of $b_n$
+without the cut-off are at most $Ch_0$ on this interval, because
+$\sqrt A(\eps/h_0)^{4/3}=\eps^{2/3}A^{-1/6}\le h_0$ and $\sqrt A\,\eps^{2/3}h_0^{-1/3}=A^{1/3}\eps^{1/2}\le h_0$; their
+derivatives, and those of the cut-off, are at most $C$.
+
+\begin{lemma}\label{lem:curvature}
+Let $0<Y_1\le C_1$ satisfy
+\begin{equation}\label{eq:Y1}
+  h+\sqrt{\Var g(S)}\le C_1Y_1,\qquad\sup_{[h/2,2h]}|p_n''|\le C_1Y_1/h .
+\end{equation}
+Then for all sufficiently small $\gamma>0$, with $C$ depending on $C_1$ but not on $\gamma$,
+\begin{equation}\label{eq:curv}
+  X^2\le C\Big\{\eps\sqrt{1+Y_1/h}+\gamma Y_1^2+\frac{\eps^2}{\gamma^2\,Y_1^{1/4}\,h}\Big(1+\frac{Y_1}h\Big)\Big\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\step{Case $u=f_n$.} Let $G(\tau)=\E v\big(t,y+[\tau+S(h+\tau/2)]\zeta\big)$. Integrating by parts in $s$,
+\begin{equation}\label{eq:Gpp}
+  G''(\tau)=-\frac1{h+\tau/2}\int_{-1}^1\frac{d}{ds}\big[(1+\tfrac s2)^2\mathsf w(s)\big]
+     \Big[g\big(s+(1+\tfrac s2)\tfrac\tau h\big)-\bar g\Big]ds ,
+\end{equation}
+where $g$ is extended slightly beyond $[-1,1]$; this is possible since $y\ge2h\zeta$. Let
+$|\tau|\le2\gamma Y_1^{1/4}h$ and $d(s)=1-|s|$. Where $d(s)\ge4|\tau|/h$, the shifted argument $s'$ has
+$d(s')\ge d(s)/2$, the kernel is $O(d(s)^{11})$, and by the Cauchy--Schwarz inequality with weight $\mathsf w(s')$ this
+part of the integral is at most $C\sqrt{\Var g(S)}\le CY_1$. The remaining part is at most
+$C(|\tau|/h)^{12}\le CY_1$, since $g$ is bounded; this is the reason for the high order of vanishing of $\mathsf w$. So
+$|G''|\le CY_1/h$. The penalty contributes at most $CY_1/h$ by \eqref{eq:Y1}, and $\phi''=O(1)=O(Y_1/h)$. As $f_n$ is
+touched from above,
+\[
+  0\le f_n(t,y+\tau\zeta)-f_n(t,y)-\tau\partial_\zeta f_n(t,y)\le C\frac{Y_1}h\tau^2,\qquad|\tau|\le2\gamma Y_1^{1/4}h .
+\]
+Hence $\kappa_n(t,y)\le CY_1/h$, and by convexity $\partial_\zeta f_n$ varies by at most $C\gamma Y_1^{5/4}$ for
+$|\tau|\le\gamma Y_1^{1/4}h$. Let $a=\gamma Y_1^{1/4}h/J$. Since $J\zeta\ge\zeta_j$ and all mixed second derivatives are
+non-negative, $L_j(a)\le C\gamma Y_1^{5/4}$. Insert this in \eqref{eq:fluct} and \eqref{eq:Xdef}.
+
+\step{Case $v=f_n$.} One integration by parts gives
+\[
+  \E\kappa_n(t,y+Sh\zeta)=-\frac1h\int\mathsf w'(s)\,(g(s)-\bar g)\,ds\le\frac Ch\sqrt{\Var g(S)}\le C\frac{Y_1}h ,
+\]
+which controls the first term of $X^2$ by concavity of the square root. At the point $y+sh\zeta$ use
+\eqref{eq:fluct} with $a(s)=\gamma h\,d(s)/J$. Then $L_j(a(s))\le J\mathsf L(s)$ with
+$\mathsf L(s)=g(s+\gamma d(s))-g(s-\gamma d(s))$, and we claim that
+\begin{equation}\label{eq:Lint}
+  \int\mathsf w\,\mathsf L^2\,ds\le C\gamma\Var g(S),\qquad
+  \int\frac{\mathsf w\,\mathsf L}{d^2}\,ds\le C\sqrt{\Var g(S)} .
+\end{equation}
+Let $s_\pm=s\pm\gamma d(s)$ and let $\mathsf A_\pm$ be the squares of the positive and negative parts of $g-\bar g$. Since $g$ is
+non-decreasing, $\mathsf L^2\le2[\mathsf A_+(s_+)-\mathsf A_+(s_-)+\mathsf A_-(s_-)-\mathsf A_-(s_+)]$. The maps
+$s\mapsto s_\pm$ are monotone bijections of $[-1,1]$, and the images of $\mathsf w\,ds$ have densities
+$(1+O(\gamma))\mathsf w$. This gives the first bound; the second follows by the Cauchy--Schwarz inequality, as
+$\int\mathsf w/d^4<\infty$. Therefore
+\[
+  \sum_j\E\Var\Lambda_{\zeta_j}\big(\muh_n(t,y+Sh\zeta)\big)\le C\Big\{\gamma Y_1^2+\frac{\eps^2}{\gamma h}+\frac{\eps^2Y_1}{\gamma^2h^2}\Big\},
+\]
+which is bounded by the right side of \eqref{eq:curv}.
+\end{proof}
+
+\subsection{Closing the argument}\label{subsec:close}
+
+\step{Step 1: $X\to0$.} By \eqref{eq:epsh} the hypothesis \eqref{eq:Y1} holds with $Y_1=1$. Let $A\to\infty$ in
+\eqref{eq:curv}. Since $\eps/h\to0$, the limit superior of $X^2$ is at most $C\gamma$, and $\gamma>0$ is arbitrary.
+
+\step{Step 2: the two message laws have the same limit.} Pass to a sequence $A\to\infty$ along which
+$(t,y)\to(t_\infty,y_\infty)$, $\mu\to\mu_\infty$ and $\nu\to\nu_\infty$. By Lemma~\ref{lem:contact}, $h\to0$. By
+Lemma~\ref{lem:firstorder}, $\mu_\infty$ and $\nu_\infty$ are fixed points at $(t_\infty,y_\infty)$ with
+$\mu_\infty\lep\nu_\infty$ and $H(\mu_\infty)=H(\nu_\infty)$. If $t_\infty=0$ then both equal $\Rt(y_\infty)$. Let
+$t_\infty>0$.
+
+The law that belongs to $F$ is a limit of canonical laws: this is clear for $\mu$ if $u=F$, and if $v=F$ then
+$\nu_\infty$ is also the limit of suitable $\alpha_s$ by \eqref{eq:fo3}. So its step measure is second-order stable by
+Lemma~\ref{lem:stable}, and its potential is $F(t_\infty,y_\infty)$. We claim that the other law has the same potential.
+If $u=F$, then $H_b(\mu_\infty)=H_b(\nu_\infty)$ for all $b$, as in Step~1 of Proposition~\ref{prop:equal}, and
+\eqref{eq:psiline} shows $\psi(y_\infty+t_\infty M(\nu_\infty))\ge\psi(y_\infty+t_\infty M(\mu_\infty))$. So
+$\Phi(\nu_\infty)\ge\Phi(\mu_\infty)=F$, with equality by definition of $F$. If $u=f_n$, we use that
+$\Psi_A$ was maximised over $n$ as well. Comparing its values at $n$ and $n-1$ with the same $(t,y,h)$ and
+using \eqref{eq:pbounds},
+\[
+  n\,(f_n-f_{n-1})(t,y)\ge-CA\eps\to0 .
+\]
+Since $X\to0$, \eqref{eq:increment} gives $\Phi(\mu_\infty)\ge F(t_\infty,y_\infty)$.
+
+Now Proposition~\ref{prop:equal} applies and $\mu_\infty=\nu_\infty$.
+
+\step{Step 3: the distance is $O(X)$.} By \eqref{eq:fo1}--\eqref{eq:fo3} the hypotheses \eqref{eq:nearhyp} hold with
+$X$ in place of $\eps_n$. Lemma~\ref{lem:near} gives
+\begin{equation}\label{eq:closeX}
+  \norm{\nu-\mu}\le CX
+\end{equation}
+along the sequence chosen in Step 2. The constant may depend on this sequence, but not on its members. From now on $C$ is
+allowed to depend on the sequence. By \eqref{eq:fo4}, \eqref{eq:fo2}, \eqref{eq:fo3} and $\E S=0$,
+\begin{equation}\label{eq:bX}
+  b_n(h)\le CX .
+\end{equation}
+
+\step{Step 4: contradiction.} The hypothesis \eqref{eq:Y1} now holds with $Y_1=X$. Indeed $h\le CX$ by
+\eqref{eq:fo2}; if $h<h_0/4$ then $|p_n''|\le Cb_n(h)/h\le CX/h$ on $[h/2,2h]$, and if $h\ge h_0/4$ then
+$|p_n''|\le C\le C'X/h$. So \eqref{eq:curv} holds with $Y_1=X$. Fix $\gamma$ so small that the term $C\gamma X^2$ can be absorbed in
+the left side; then
+\begin{equation}\label{eq:final}
+  X^2\le C\Big\{\eps\sqrt{1+X/h}+\frac{\eps^2}{X^{1/4}h}+\frac{\eps^2X^{3/4}}{h^2}\Big\}.
+\end{equation}
+From \eqref{eq:fo2} and \eqref{eq:bX}, with \eqref{eq:penalty},
+\begin{equation}\label{eq:lowerh}
+  X^2\ge cA\eps,\qquad h\ge c\,\eps\Big(\frac{\sqrt A}X\Big)^{3/4},\qquad h\ge c\,\frac{A^{3/2}\eps^2}{X^3}.
+\end{equation}
+If $h\le h_0/2$, the last two bounds follow from the two terms of $b_n$, since $\eps/h\to0$. If $h>h_0/2$, they follow
+from $X\ge c\sqrt{A\eps}$: the right sides are then at most $C\eps^{5/8}$ and $C\eps^{1/2}$, which is at most $Ch_0$.
+By \eqref{eq:lowerh},
+\[
+  \eps\le\frac{CX^2}A,\qquad
+  \eps\sqrt{\frac Xh}\le\frac{CX^2}{A^{3/4}},\qquad
+  \frac{\eps^2}{X^{1/4}h}\le\frac{C\,\eps X^{1/2}}{A^{3/8}}\le\frac{C X^{5/2}}{A^{11/8}},\qquad
+  \frac{\eps^2X^{3/4}}{h^2}\le\frac{CX^{9/4}}{A^{3/4}} .
+\]
+Since $X$ is bounded and positive, \eqref{eq:final} is impossible for large $A$. This proves
+Theorem~\ref{thm:rate}.\qed

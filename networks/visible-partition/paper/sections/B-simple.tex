@@ -1,0 +1,58 @@
+\section{From Poisson networks to simple networks}\label{app:simple}
+
+Consider a model as in the introduction and the Poisson network \eqref{eq:poisson} with $c_b=1/k_b$ and $W_b=B_b$. If we forget the order in which the members of a
+relation are listed, which carries no information, a set $I$ of $k_b$ distinct vertices has a count of type $b$ that is Poisson with mean
+\[
+  \lambda_IB_b(\sigma_I),\qquad\lambda_I=t\Big/\binom{n-1}{k_b-1}=O(n^{1-k_b}),
+\]
+and in the simple network \eqref{eq:model} it is an indicator with the same mean. There are $O(n^{k_b})$ sets, so the sums of $\lambda_I$, $\lambda_I^2$ and $\lambda_I^3$ over all types and sets are
+$O(n)$, $O(1)$ and $O(n^{-1})$.
+
+\begin{lemma}\label{lem:simple}
+Let $t$ stay in a compact interval.
+\begin{enumerate}
+\item The divergences from the null models of the Poisson network and of the simple network differ by $O(1)$, and so do the mutual informations between the labels and the network.
+\item The joint law of the labels and of the indicators of positive counts in the Poisson network has total variation distance $O(n^{-1/2})$ from the joint law of the labels and the simple
+  network.
+\item If an event that depends on the labels and the network has probability at least $1-\delta$ for the Poisson network, it has probability at least $1-C\delta-o(1)$ for the simple network,
+  considered as a network in which all counts are at most one.
+\item Let the model be known. For every estimator for Poisson networks there is an estimator for simple networks, and conversely, such that, for every event defined by the labels and the output, the probabilities
+  $\pi^{\rm P}$ and $\pi^{\rm s}$ for the two networks satisfy $\pi^{\rm s}\ge c\,\pi^{\rm P}-o(1)$, respectively $\pi^{\rm P}\ge\pi^{\rm s}-o(1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(ii) Given the labels, compare independent indicators with means $x$ and $1-e^{-x}$, where $x=\lambda_IB_b(\sigma_I)$. The relative entropy is $O(\lambda_I^3)$. Sum and use Pinsker's inequality.
+
+(iii) Given any labels, the probability that all counts are at most one is $\prod(1+x)e^{-x}\ge\exp(-\sum x^2/2)\ge c$. Under this condition the indicators are independent with means $x/(1+x)$, and as in (ii) the
+conditional law is at total variation distance $o(1)$ from the simple network.
+
+(i) The divergence of the Poisson network exceeds that of its indicators by the conditional divergence of the counts given the indicators, which is at most
+$C\sum_I\lambda_I\cdot\lambda_I=O(1)$, also given the labels. It remains to change the parameters of independent indicators. Let $D_r$ be the divergence, from a product of Bernoulli laws with parameters
+$\nu_I(r)$, of the mixture over the labels of products of Bernoulli laws with parameters $x_I(r,\sigma)$, and assume that all ratios of parameters are bounded and that the derivatives
+$\dot x_I$ and $\dot\nu_I$ in $r$ are at most $\delta_I$ in absolute value. Differentiating we get
+\begin{equation}\label{eq:edit}
+  \Big|\frac{dD_r}{dr}\Big|\le C\sum_I\delta_I ,
+\end{equation}
+because changing one indicator, for given values of the others, changes the logarithm of the likelihood ratio by a bounded amount: its predicted mean is an average of the $x_I(r,\sigma)$. The same bound holds if the reference law is itself a mixture of products of Bernoulli laws with parameters comparable to $\lambda_I$. Then the derivative of the logarithm of its
+density is a posterior mean of $\sum_I\dot\nu_I\big(\frac{G_I}{\nu_I}-\frac{1-G_I}{1-\nu_I}\big)$, where $G_I$ are the indicators, and its mean is at most $C\sum_I\delta_I$. With
+$\delta_I=C\lambda_I^2$ this connects the indicators of the Poisson network with the simple network, for the mixture and also given the labels. The mutual information is the difference of the divergence given the labels and the divergence of the mixture.
+
+(iv) For simple networks as input of an estimator, use the indicators of a Poisson network and (ii). Conversely, given a simple network, replace each relation at $I$ by a random number of relations, distributed as a
+Poisson variable with mean $\bar\lambda_I=\lambda_I\max B_b$ conditioned to be positive. Given the labels and the indicators, the true multiplicities of a Poisson network have a density with respect to these simulated ones; the
+factor for a count $j\ge1$ is
+\[
+  \Big(\frac x{\bar\lambda_I}\Big)^j\,\frac{e^{\bar\lambda_I}-1}{e^x-1}\le\frac{e^{\bar\lambda_I}-1}{\bar\lambda_I}\le e^{\bar\lambda_I}.
+\]
+There are $O(n)$ relations except with exponentially small probability, and $\bar\lambda_I=O(1/n)$, so the product of these factors is bounded. Apply the given estimator to the network with simulated multiplicities and use (ii).
+\end{proof}
+
+With this lemma all statements of the introduction pass from Poisson networks to simple ones. Part (i) of Theorem~\ref{thm:window} and the existence and the value of the limit $F$ follow from (i). Convergence in probability, bounds
+$O_{\P}(n^{-1/2})$ and all statements that a probability tends to one follow from (iii), where the same estimator is used for both networks, also if it is randomised or knows the model. The statements that an optimal probability is bounded away from zero follow from the
+first part of (iv), and all impossibility statements from its second part. Mutual contiguity and convergence of total variation distances follow from (ii), because the indicators are a function of the Poisson network.
+
+\begin{remark}[Other conventions]\label{rem:conventions}
+The estimate \eqref{eq:edit} holds for Poisson variables as well, and for null rates that vary along the path. So the divergence and the mutual information change by $O(1)$ if the absolute changes of the null rates and of the true rates, summed over all
+tuples, are $O(1)$ and all ratios of true and null rates stay in a fixed compact subset of $(0,\infty)$. For example, one may replace $\binom{n-1}{k-1}$ by $n^{k-1}/(k-1)!$, or admit relations on all $n^{k_b}$ ordered tuples, including those with repeated
+vertices, with means $n^{1-k_b}tc_bW_b(\sigma_I)$. In the latter case the additional tuples have total null intensity $O(1)$. This is the convention of \cite{Eri26}.
+\end{remark}

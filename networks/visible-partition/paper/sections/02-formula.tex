@@ -1,0 +1,333 @@
+\section{One vertex at a time: the scalar formula}\label{sec:formula}
+
+This section defines the function $F$ and the canonical law of posterior vectors from which
+both visible partitions are read. The only result whose proof is postponed is the limit theorem,
+Theorem~\ref{thm:limit}; it is proved in Appendix~\ref{app:limit}.
+
+\subsection{Networks with roles and marks}\label{subsec:marks}
+
+We carry out all proofs for a Poisson version of the model in which the slots of a relation may
+play different roles. Fix the label law $p$ on $[q]$, $p_a>0$, and a finite set $\Types$ of types.
+A type $b$ has an arity $k_b\ge2$, a coefficient $c_b>0$ and a table
+$W_b:[q]^{k_b}\to(0,\infty)$, not necessarily symmetric. Write $(n)_k=n(n-1)\cdots(n-k+1)$. In the
+\emph{Poisson network} of density $t\ge0$ every type $b$ and every ordered $k_b$-tuple
+$I=(i_1,\dots,i_{k_b})$ of distinct vertices carries, given the labels, an independent count
+\begin{equation}\label{eq:poisson}
+  Y_{b,I}\sim\Pois\Big(\frac{n\,t\,c_b}{(n)_{k_b}}\,W_b(\sigma_I)\Big).
+\end{equation}
+Each unit of a count is a \emph{relation} of type $b$, and $i_j$ fills its slot $j$. The symmetric
+network \eqref{eq:model} corresponds to $c_b=1/k_b$ and $W_b=B_b$, with the members of each relation
+listed in uniformly random order. Appendix~\ref{app:simple} shows that replacing Poisson counts by
+indicators changes the divergences below by $O(1)$ and affects none of the statements of the
+introduction. Until then, \emph{network} means Poisson network. The \emph{null model} has all tables
+equal to $1$.
+
+Fix $0<l<1<L$ such that all entries of all tables lie in the open interval $(l,L)$, and put
+$\Bx=[l,L]^q$. Let $y$ be a finite Borel measure on $\Bx$, of total mass $|y|$. In addition to the
+network we allow \emph{marks}: given the labels, vertex $i$ receives an independent Poisson process
+on $\Bx$ with intensity $w_{\sigma_i}\,y(dw)$; in the null model the intensity is $y(dw)$. We call $y$
+a \emph{field}. Marks are a device of proof and are always removed at the end. The box $\Bx$ may be
+enlarged when convenient.
+
+Let $\ell_n$ be the logarithm of the likelihood ratio of all data with respect to the null model and
+\[
+  f_n(t,y)=\tfrac1n\E\ell_n
+\]
+the divergence per vertex. Expectations without further specification refer to the true model.
+Sometimes each type is given its own density $t_b$; then $f_n$ is a function of $((t_b),y)$.
+
+\subsection{Message laws and their order}\label{subsec:order}
+
+Let $\Delta$ be the simplex of probability vectors on $[q]$, with vertices $e_a$. We write
+$\Pp$ for the set of Borel probability measures $\mu$ on $\Delta$ with $\int u\,\mu(du)=p$ and call
+its elements \emph{message laws}. If a vertex has label law $p$ and is observed through any
+experiment, the law of its posterior vector belongs to $\Pp$, and every $\mu\in\Pp$ arises in this
+way: given the label $a$, report $u$ with law $u_a\mu(du)/p_a$. The two extreme message laws are
+$\delta_p$ (no information) and $\pi=\sum_ap_a\delta_{e_a}$ (the label is revealed).
+
+For $\alpha,\beta\in\Pp$ we write $\alpha\pe\beta$ if there are $U\sim\alpha$, $V\sim\beta$ with
+$\E[V\mid U]=U$. By a theorem of Strassen \cite{Str65} this holds if and only if
+$\int g\,d\alpha\le\int g\,d\beta$ for every continuous convex $g$ on $\Delta$; so $\pe$ is the convex order. In terms
+of experiments it is the order of Blackwell \cite{Bla53}: $\alpha\pe\beta$ if and only if an experiment with message law
+$\alpha$ is a function, possibly randomised, of an experiment with message law $\beta$. The order is preserved by weak limits and by mixtures with common weights,
+$\delta_p\pe\mu\pe\pi$ for all $\mu\in\Pp$, and monotone sequences converge weakly, because
+differences of convex functions are dense in $C(\Delta)$.
+
+Put $\Lambda(x)=x\log x-x+1$ for $x\ge0$. Tables are extended to probability vectors multilinearly,
+\[
+  W_b(u_1,\dots,u_k)=\sum_{a_1,\dots,a_k}W_b(a_1,\dots,a_k)\prod_ju_{j,a_j}.
+\]
+For $\mu\in\Pp$, $h\in(0,\infty)^q$ and a finite measure $\gamma$ on $(0,\infty)^q$ let
+\begin{equation}\label{eq:energy}
+  \begin{gathered}
+  \Lambda_h(\mu)=\int\Lambda(h\cdot u)\,\mu(du),\qquad
+  \Lambda_\gamma(\mu)=\int\Lambda_h(\mu)\,\gamma(dh),\\
+  H_b(\mu)=\int\Lambda(W_b)\,d\mu^{\otimes k_b},\qquad
+  H(\mu)=\sum_bc_bH_b(\mu),\qquad H^*(\mu)=\sum_bc_b(k_b-1)H_b(\mu).
+  \end{gathered}
+\end{equation}
+We call $\Lambda_h$ a \emph{probe} and $H$ the \emph{energy}. Finally let $M_{bj}(\mu)$ be the law of
+the random vector
+\[
+  \big(W_b(u_1,\dots,e_a\text{ in slot }j,\dots,u_{k_b})\big)_{a\in[q]}
+\]
+when the other $k_b-1$ entries are independent with law $\mu$, and
+\begin{equation}\label{eq:M}
+  M(\mu)=\sum_bc_b\sum_{j=1}^{k_b}M_{bj}(\mu),\qquad R=|M(\mu)|=\sum_bc_bk_b .
+\end{equation}
+This is the intensity of the messages which a vertex receives from its relations when the other
+members report independently with law $\mu$. By definition
+\begin{equation}\label{eq:euler}
+  \Lambda_{M(\mu)}(\mu)=\sum_bc_bk_bH_b(\mu)=H(\mu)+H^*(\mu).
+\end{equation}
+
+\subsection{The root experiment and the limit theorem}
+
+Consider one vertex with label law $p$ that receives marks with field $\gamma$, where $\gamma$ is a
+finite measure on $\Bx$. Let $N$ be a Poisson process of intensity $\gamma$ under $\P_0$ and
+\begin{equation}\label{eq:root}
+  z_a=p_a\exp\Big\{-\int(w_a-1)\,\gamma(dw)\Big\}\prod_{w\in N}w_a,\qquad Z=\sum_az_a .
+\end{equation}
+Then $\E_0Z=1$. Let $\Rt(\gamma)\in\Pp$ be the law of the posterior $z/Z$ under the true measure
+$Z\,d\P_0$, and $\psi(\gamma)=\E_0\Lambda(Z)$ the divergence of the marks from the null. Both are
+weakly continuous in $\gamma$ on sets of bounded mass: for a fixed number of points the integrands
+are continuous, and the tails are controlled by exponential moments of Poisson variables. The belief
+propagation operator and the Bethe potential are
+\begin{equation}\label{eq:bp}
+  K_{t,y}\,\mu=\Rt\big(y+tM(\mu)\big),\qquad
+  \Phi_{t,y}(\mu)=\psi\big(y+tM(\mu)\big)-t\,H^*(\mu).
+\end{equation}
+The exponent in \eqref{eq:root} with $\gamma=y+tM(\mu)$ is the same for all $\mu\in\Pp$, because it depends on $\mu$ only
+through the mean.
+A \emph{fixed point} is a $\mu\in\Pp$ with $K_{t,y}\mu=\mu$. Put
+\begin{equation}\label{eq:F}
+  F(t,y)=\max\{\Phi_{t,y}(\mu):\ \mu\in\Pp,\ K_{t,y}\mu=\mu\},\qquad F(t)=F(t,0),
+\end{equation}
+and let $\Mx_{t,y}$ be the set of maximisers. Fixed points exist by Lemma~\ref{lem:ascent} below, the
+set of fixed points is compact and $\Phi_{t,y}$ is continuous, so the maximum is attained.
+
+\begin{theorem}\label{thm:limit}
+For all $t\ge0$ and all fields $y$, $\lim_nf_n(t,y)=F(t,y)$, uniformly for $t$ and $|y|$ bounded.
+The mutual information between the labels and all data satisfies, for every $n$,
+\begin{equation}\label{eq:mutual}
+  \tfrac1nI(\sigma;\text{data})
+    =t\,H(\pi)+\sum_ap_a\int\Lambda(w_a)\,y(dw)-f_n(t,y).
+\end{equation}
+\end{theorem}
+
+Formula \eqref{eq:mutual} is the chain rule: the divergence from the null given all labels is a sum
+over tuples and marks, and its mean is exactly $ntH(\pi)+n\sum_ap_a\int\Lambda(w_a)\,dy$; the number $h_\theta$ of
+Theorem~\ref{thm:window} is $H(\pi)$. For one
+type of relations the limit theorem is due independently to Erichsen \cite[Theorems~1 and~5]{Eri26}, for
+every field $y$ and for tables that need not be symmetric and may contain zeros; see
+Section~\ref{subsec:related}. Our proof in Appendix~\ref{app:limit} obtains the lower bound by spatial coupling, and the same construction is used again in
+Section~\ref{sec:partitions}.
+
+For pair interactions with a symmetric matrix $B$, normalised as in \eqref{eq:model}, we have
+$c=\tfrac12$ and
+\[
+  H(\mu)=H^*(\mu)=\tfrac12\iint\Lambda(u\T Bv)\,\mu(du)\mu(dv),
+\]
+and $M(\mu)$ is the law of $Bu$ with $u\sim\mu$. Then \eqref{eq:F} reads
+\begin{equation}\label{eq:pairF}
+  F(t)=\max_{\mu=K_t\mu}\Big\{\E_0\Lambda(Z)-\frac t2\iint\Lambda(u\T Bv)\,d\mu\,d\mu\Big\},\qquad
+  z_a=p_ae^{-t((Bp)_a-1)}\prod_{i=1}^{N}(Bu_i)_a,
+\end{equation}
+with $N\sim\Pois(t)$ and $u_i$ independent with law $\mu$: the offspring of a vertex in a Poisson
+Galton--Watson tree, each sending its posterior.
+
+\subsection{Derivatives}
+
+Let $\bra{\cdot}$ denote expectation under the posterior law of all labels given all data,
+$U_i=\bra{e_{\sigma_i}}$ the posterior vector of vertex $i$, and
+\begin{equation}\label{eq:emp}
+  \muh_n=\frac1n\sum_{i=1}^n\delta_{U_i},\qquad \mub_n=\E\muh_n\in\Pp .
+\end{equation}
+
+\begin{lemma}\label{lem:deriv}
+For finite measures $\gamma$ on $\Bx$ and with $I$ a uniformly random tuple of distinct vertices,
+\begin{gather}
+  \partial_\gamma\psi=\Lambda_\gamma(\Rt),\qquad
+  \frac{d}{ds}H(\mu+s\eta)\Big|_{s=0}=\Lambda_{M(\mu)}(\eta),\label{eq:d1}\\
+  \partial_\gamma f_n=\Lambda_\gamma(\mub_n),\qquad
+  \partial_{t_b}f_n=c_b\,\E\,\Lambda\big(\bra{W_b(\sigma_I)}\big),\label{eq:d2}
+\end{gather}
+where $\Rt$ is taken at the current field. The derivatives of $\psi$ and $f_n$ are non-decreasing in every density
+and every field. In particular $f_n$ and $\psi$ are convex in each non-negative direction, and their
+mixed second derivatives along non-negative directions are non-negative.
+\end{lemma}
+
+\begin{proof}
+Add to the data an independent count whose null mean is $\delta$ and whose true mean, given the
+labels, is $\delta\rho(\sigma)$. Given the old data the predicted mean is $\delta r$ with
+$r=\bra{\rho(\sigma)}$. The event of no occurrence contributes $(1-r)\delta$ to the divergence, one
+occurrence contributes $\delta r\log r$, and the rest is $O(\delta^2)$; the sum is
+$\delta\Lambda(r)+O(\delta^2)$. By the chain rule this is the increment of the total divergence. This
+proves \eqref{eq:d2} and the first formula in \eqref{eq:d1}; the second is the definition of $M$.
+Increasing a parameter means adding independent data, so every predicted ratio $r$ is a martingale,
+and $\Lambda$ is convex.
+\end{proof}
+
+Along a segment of fields $y_s=(1-s)y+sy'$ the derivative of $f_n$ is the linear functional
+$\int\Lambda_h(\mub_n)\,(y'-y)(dh)$. Since $h\mapsto\Lambda_h(\mu)$ is bounded and Lipschitz on $\Bx$,
+uniformly in $\mu$, the functions $f_n$ are equicontinuous in $y$ for the weak topology. This gives
+the uniformity in Theorem~\ref{thm:limit} once pointwise convergence is known.
+
+\subsection{Ordered messages and mixed differences}
+
+If $\alpha\pe\beta$ then $K_{t,y}\alpha\pe K_{t,y}\beta$, and $\Rt(\gamma)\pe\Rt(\gamma+\gamma')$.
+The second statement is clear. For the first, produce the reports of law $\beta$ in the root
+experiment and degrade each of them independently by the reversed martingale coupling. By
+multilinearity the degraded messages have exactly the intensities of the experiment with law
+$\alpha$.
+
+Expanding \eqref{eq:energy}, for signed measures $\eta,\eta'$ of mass zero and mean zero,
+\begin{equation}\label{eq:H2}
+  H''(\rho)[\eta,\eta']=\sum_bc_b\sum_{i\ne j}\int\Lambda(W_b)\;
+     \eta(du_i)\,\eta'(du_j)\prod_{r\ne i,j}\rho(du_r).
+\end{equation}
+
+\begin{lemma}[Mixed differences]\label{lem:mixed}
+Let $S(u,v)=u\T Av$ with a matrix $A$ whose entries lie in $[l,L]$, and let $(U,U')$ and $(V,V')$ be
+independent pairs of random elements of\/ $\Delta$ with $\E[U'\mid U]=U$ and $\E[V'\mid V]=V$. Write
+$S_{00}=S(U,V)$, $S_{10}=S(U',V)$, $S_{01}=S(U,V')$, $S_{11}=S(U',V')$. Then
+\begin{equation}\label{eq:mixed}
+  \E\big[\Lambda(S_{11})-\Lambda(S_{10})-\Lambda(S_{01})+\Lambda(S_{00})\big]
+  =\E\Big[S_{11}\log\frac{S_{11}S_{00}}{S_{10}S_{01}}\Big]
+  \ \ge\ c\,\E\Big(S_{11}-\frac{S_{10}S_{01}}{S_{00}}\Big)^2
+\end{equation}
+with $c=c(l,L)>0$. Consequently $H''(\rho)[\beta-\alpha,\beta'-\alpha']\ge0$ whenever
+$\alpha\pe\beta$ and $\alpha'\pe\beta'$.
+\end{lemma}
+
+\begin{proof}
+The linear parts of $\Lambda$ cancel, and $\E[S_{11}\log S_{10}]=\E[S_{10}\log S_{10}]$, because
+$S_{10}$ is the conditional mean of $S_{11}$ given $(U',V)$; similarly for the other terms. This
+proves the identity. Given $(U,V)$ and relative to the product of the two conditional laws,
+$S_{11}/S_{00}$ and $S_{10}S_{01}/S_{00}^2$ are probability densities, the second being the product
+of the marginals of the first. The conditional expectation is therefore $S_{00}$ times a relative
+entropy of two densities with values in a fixed compact subinterval of $(0,\infty)$, and is bounded
+below by a multiple of their squared distance. The last claim follows by applying \eqref{eq:mixed} to
+each term of \eqref{eq:H2}, for fixed values of the other slots.
+\end{proof}
+
+So $H$ is convex along segments joining ordered laws and non-decreasing in the order; nothing of this
+kind is claimed for other segments. The derivative of the potential along $\mu_s=\mu+s\eta$ is
+\begin{equation}\label{eq:dPhi}
+  \frac{d}{ds}\Phi_{t,y}(\mu_s)=t\,H''(\mu_s)\big[K_{t,y}\mu_s-\mu_s,\ \eta\big],
+\end{equation}
+by \eqref{eq:d1}: the message intensity changes by replacing one report by $\eta$, which contributes
+$tH''(\mu_s)[K\mu_s,\eta]$, and the derivative of $tH^*$ is $tH''(\mu_s)[\mu_s,\eta]$.
+
+\begin{lemma}[Monotone iteration]\label{lem:ascent}
+If $\mu\pe K_{t,y}\mu$ or $K_{t,y}\mu\pe\mu$, then the iterates $K_{t,y}^j\mu$ converge monotonically
+to a fixed point and $\Phi_{t,y}(K_{t,y}^j\mu)$ is non-decreasing in $j$. In particular
+$\Phi_{t,y}(\mu)\le F(t,y)$.
+\end{lemma}
+
+\begin{proof}
+Write $K=K_{t,y}$. Let $\mu\pe K\mu$ and $\mu_s=\mu+s(K\mu-\mu)$. Then
+$\mu\pe\mu_s\pe K\mu\pe K\mu_s$, so both arguments in \eqref{eq:dPhi} are ordered differences and the
+derivative is non-negative by Lemma~\ref{lem:mixed}. In the other case both differences change sign.
+Iterate and use continuity.
+\end{proof}
+
+Applied to $\delta_p\pe K\delta_p$ the lemma produces a fixed point. We say that $\mu$ is a
+\emph{subsolution} or a \emph{supersolution} at $(t,y)$ in the two cases of the lemma. If $\mu$ is a
+fixed point at $(t,y)$, then for $s\ge0$ and $\gamma\ge0$ it is a subsolution at $(t+s,y+\gamma)$ and a supersolution at
+$(t-s,y-\gamma)$, as long as these parameters are non-negative.
+
+\subsection{The canonical law}\label{subsec:canonical}
+
+The maximum \eqref{eq:F} may be attained at several fixed points, and the symmetries of a model may
+hide the relevant one from the networks themselves. The following selection settles both problems.
+
+\begin{proposition}[Canonical law]\label{prop:canonical}
+For every $(t,y)$ there is a unique $\xi(t,y)\in\Mx_{t,y}$ with
+\[
+  \Lambda_h(\xi(t,y))=\max_{\mu\in\Mx_{t,y}}\Lambda_h(\mu)\qquad\text{for all }h\in(0,\infty)^q .
+\]
+\begin{enumerate}
+\item $\xi(t,y)$ is non-decreasing for $\pe$ and right-continuous in $t$ and along every non-negative
+  field direction.
+\item For $\gamma\ge0$ the right derivative of $F$ in direction $\gamma$ is $\Lambda_\gamma(\xi(t,y))$.
+\item If $t>0$ and $\xi_-(t,y)=\lim_{s\uparrow t}\xi(s,y)$, then $\xi_-(t,y)\in\Mx_{t,y}$ and
+\begin{equation}\label{eq:slopes}
+  \partial_{t}^-F(t,y)=H(\xi_-(t,y))\le H(\mu)\le H(\xi(t,y))=\partial_{t}^+F(t,y)
+  \qquad(\mu\in\Mx_{t,y}).
+\end{equation}
+\item Let $\mathfrak m$ be a probability measure on $\Bx$ whose atoms are dense in a neighbourhood of\/ $\one$.
+  Then $\mub_n(t,y+s\mathfrak m)\to\xi(t,y)$ weakly when first $n\to\infty$ and then $s\downarrow0$.
+\end{enumerate}
+\end{proposition}
+
+We write $\xi_t=\xi(t,0)$ and $\xi_{t-}=\xi_-(t,0)$. For one type of relations the existence of a maximiser that is largest for all probes is also proved in \cite{Eri26}, as are Lemmas~\ref{lem:mixed} and \ref{lem:ascent}.
+
+\begin{proof}
+Two facts are used repeatedly. First, if $\mu_j$ are maximisers at parameters converging to $(t,y)$,
+then every weak limit of $\mu_j$ belongs to $\Mx_{t,y}$, by continuity of $K$, $\Phi$ and $F$; the function $F$ is continuous as
+a locally uniform limit of the equicontinuous functions $f_n$. Second,
+$h\mapsto\Lambda_h(\mu)$ for $h$ near $\one$ determines $\mu\in\Pp$: for small $s$,
+\begin{equation}\label{eq:moments}
+  \Lambda_{\one+sv}(\mu)=\sum_{m\ge2}\frac{(-s)^m}{m(m-1)}\int(v\cdot u)^m\mu(du),
+\end{equation}
+so all moments are determined.
+
+\step{Field derivatives.} Let $\gamma\ge0$ be a field and $\mu\in\Mx_{t,y}$. At $(t,y+s\gamma)$ the
+law $\mu$ is a subsolution, so by Lemma~\ref{lem:ascent}, \eqref{eq:d1} and convexity
+\begin{equation}\label{eq:support}
+  F(t,y+s\gamma)\ge\Phi_{t,y+s\gamma}(\mu)\ge F(t,y)+s\Lambda_\gamma(\mu).
+\end{equation}
+If $\mu^s\in\Mx_{t,y+s\gamma}$, then $\mu^s$ is a supersolution at $(t,y)$ and
+$F(t,y)\ge\Phi_{t,y}(\mu^s)\ge F(t,y+s\gamma)-s\Lambda_\gamma(\mu^s)$, because the derivative of
+$\psi$ along the ray is largest at its end point, where it equals $\Lambda_\gamma(\mu^s)$. Letting
+$s\downarrow0$ we get
+\begin{equation}\label{eq:maxprobe}
+  \partial^+_\gamma F(t,y)=\max_{\mu\in\Mx_{t,y}}\Lambda_\gamma(\mu).
+\end{equation}
+
+\step{Simultaneous maximisation.} Let $\mathfrak m=\sum_i\mathfrak m_i\delta_{h_i}$ with $\mathfrak m_i>0$, $\sum_i\mathfrak m_i=1$ and
+$(h_i)$ dense in the interior of $\Bx$. For $s>0$ let $\mu^s\in\Mx_{t,y+s\mathfrak m}$. The field $y+s\mathfrak m$ has an
+atom at $h_i$, so it may be decreased in this direction. As in \eqref{eq:support}, with $\mu^s$ now a
+supersolution, for small $r>0$
+\[
+  \Lambda_{h_i}(\mu^s)\ge\frac{F(t,y+s\mathfrak m)-F(t,y+s\mathfrak m-r\delta_{h_i})}{r}
+  \ge\frac{F(t,y+r\delta_{h_i})-F(t,y)}{r}\ge\partial^+_{\delta_{h_i}}F(t,y).
+\]
+The middle inequality holds because increments of $f_n$ in one field direction are non-decreasing in
+the field, by Lemma~\ref{lem:deriv}, and $f_n\to F$. Let $s\downarrow0$ along a sequence for which
+$\mu^s$ converges to some $\xi$. Then $\xi\in\Mx_{t,y}$ and
+$\Lambda_{h_i}(\xi)\ge\max_{\Mx_{t,y}}\Lambda_{h_i}$ for all $i$. By continuity in $h$ the law $\xi$
+maximises all probes in $\Bx$ simultaneously, and by \eqref{eq:moments} it is the only one that does.
+Enlarging $\Bx$ does not change it, so it maximises $\Lambda_h$ for all $h\in(0,\infty)^q$. Now (ii)
+is \eqref{eq:maxprobe}.
+
+\step{Finite networks, monotonicity, continuity.} By Lemma~\ref{lem:deriv},
+$\Lambda_{h_i}(\mub_n(t,y+s\mathfrak m))=\partial_{\delta_{h_i}}f_n$ lies between backward and forward difference
+quotients of $f_n$ at $y+s\mathfrak m$, and these converge to those of $F$. Let $n\to\infty$, then the increment
+to zero, then $s\downarrow0$; by the previous step every limit point $\mu$ of $\mub_n(t,y+s\mathfrak m)$
+satisfies $\Lambda_{h_i}(\mu)=\max_{\Mx_{t,y}}\Lambda_{h_i}$: the lower bound was just shown, and
+the upper bound follows from \eqref{eq:maxprobe} and closedness. This proves (iv) for this $\mathfrak m$, and
+the argument uses only density of the atoms near $\one$. For each $n$ the law $\mub_n$ is
+non-decreasing in $t$ and in the field, since more data produce larger message laws; hence so is
+$\xi$. If $(t_j,y_j)\downarrow(t,y)$ along such a direction, a limit point $\xi'$ of $\xi(t_j,y_j)$
+lies in $\Mx_{t,y}$ and dominates $\xi(t,y)$. Its probes are at least those of $\xi(t,y)$, which are
+maximal, so $\xi'=\xi(t,y)$.
+
+\step{Time derivatives.} For $\mu\in\Mx_{t,y}$, \eqref{eq:d1} and \eqref{eq:euler} give
+\[
+  \frac{\partial}{\partial t'}\Phi_{t',y}(\mu)\Big|_{t'=t}
+   =\Lambda_{M(\mu)}(\mu)-H^*(\mu)=H(\mu),
+\]
+and $t'\mapsto\Phi_{t',y}(\mu)$ is convex. Since $\mu$ is a subsolution for $t'>t$ and a
+supersolution for $t'<t$, Lemma~\ref{lem:ascent} gives
+\begin{equation}\label{eq:supportt}
+  F(t',y)\ge F(t,y)+(t'-t)H(\mu)\qquad(t'\ge0).
+\end{equation}
+Hence $\partial_t^-F\le H(\mu)\le\partial_t^+F$. As $F$ is convex in $t$ and $\xi$ is right-continuous,
+\begin{align*}
+  \partial_t^+F(t,y)&=\lim_{s\downarrow t}\partial_t^-F(s,y)\le\lim_{s\downarrow t}H(\xi(s,y))=H(\xi(t,y)),\\
+  \partial_t^-F(t,y)&=\lim_{s\uparrow t}\partial_t^+F(s,y)\ge\lim_{s\uparrow t}H(\xi(s,y))=H(\xi_-(t,y)).
+\end{align*}
+The limit $\xi_-$ exists by monotonicity and belongs to $\Mx_{t,y}$.
+\end{proof}

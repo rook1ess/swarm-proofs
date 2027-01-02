@@ -1,0 +1,306 @@
+\section{Learning the visible quotient from one network}\label{sec:learning}
+
+In this section the model is unknown. We construct a procedure that, from one network, finds the number of
+classes of $\V_{t-}$, consistent estimates of all parameters of the quotient $\theta/\V_{t-}$, and a class
+probability vector for every vertex. The rate $n^{-1/2}$ for the parameters is obtained in
+Section~\ref{sec:rootn} by a second procedure that uses the output of this one.
+
+Only the products $tc_bW_b$ influence the law of a network. In this section and in
+Section~\ref{sec:rootn} we absorb $t$ and $c_b$ in the tables, writing $D_b=tc_bW_b$ and taking the density
+equal to $1$. Changing the null model in this way adds to $F$ a function that is linear in the density and is
+the same for a model and its quotients, so the partitions do not change. For the networks of the introduction $c_b=1/k_b$ and
+$W_b=B_b$; so the tables in Theorem~\ref{thm:learning} are $k_b$ times those constructed here. Write $\xi_-=\xi_{1-}$, and let
+$\J,\Pj$ and $\bar D_b$ belong to the partition $\V_{1-}$, which has $m$ classes. Let
+\begin{equation}\label{eq:nu}
+  \nu=\Pj_\#\xi_-,\qquad\mathsf C=\int vv\T\,\nu(dv),
+\end{equation}
+a law on the simplex $\Delta_m$ of class probabilities and its second moment matrix, which is positive definite by
+Lemma~\ref{lem:support}.
+
+\begin{theorem}\label{thm:soft}
+There is a sequence of deterministic maps, depending on $n$ only, which assign to every network of $n$ vertices an
+integer $\hat m$, a probability vector $\hat p$ on $[\hat m]$, tables $\hat D_b$ on $[\hat m]^{k_b}$ and vectors
+$V_1,\dots,V_n\in\Delta_{\hat m}$, such that the following holds for every fixed model. With probability tending to
+one $\hat m=m$, and after a suitable permutation of the classes $\hat p\to\bar p$ and $\hat D_b\to\bar D_b$ in
+probability. Moreover, for the same permutation, every class $A$, every $a\in A$ and every continuous $g$ on
+$\Delta_m$,
+\begin{equation}\label{eq:soft}
+  \frac1n\sum_{i=1}^n\one_{\{\sigma_i=a\}}\,g(V_i)\ \longrightarrow\
+  \frac{p_a}{\bar p_A}\int v_A\,g(v)\,\nu(dv)\quad\text{in probability.}
+\end{equation}
+\end{theorem}
+
+The model ranges over all numbers of labels, all label laws, all finite sets of types and all positive tables; the
+list of the types that occur is read from the data. Statement \eqref{eq:soft} says that the pairs
+$(\sigma_i,V_i)$ behave as if $V_i$ were the class posterior of $i$ under the law $\xi_-$.
+
+The idea is to hide a small fraction of the relations and to predict them. Given the training network, the hidden
+relations at a random vertex $i$ form a Poisson star whose intensity depends on the unknown label of $i$. Averaging
+over that label produces a mixture of exponentials. Labels in the same class contribute the same exponent
+asymptotically, and different classes contribute different exponents. So the number of classes is the number of atoms
+of this mixture, and it can be found by fitting predictions with as few atoms as possible. The predictions themselves
+are made by a Bayesian mixture over all small models. Its cumulative regret is $O(\log n)$, which is negligible
+because we predict $n^{7/8}$ stars.
+
+\subsection{Training network, hidden stars, and posteriors slightly below the density}\label{subsec:train}
+
+Put $\mathsf L=\lfloor\log_2n\rfloor$ and
+\[
+  s=1-\tfrac1{\mathsf L},\quad\delta=\tfrac1{2\mathsf L},\quad m_0=\lfloor n^{7/8}\rfloor,\quad z_0=n^{-1/4},\quad
+  y_0=n^{-1/16}.
+\]
+Each relation is kept in the training network with probability $s$. Otherwise it is \emph{spare}, and one of its slots
+is chosen uniformly; the vertex in this slot is its centre. In the Poisson model, given the labels, the training
+network and the spare stars of different centres are independent; the spare relations of type $b$ whose centre fills a
+given slot have null rate $1/(k_b\mathsf L)$. Choose $m_0$ distinct centres in random order and a uniform
+$J'\in\{1,\dots,m_0\}$. Let $\mathcal H$ consist of the training network, the first $J'-1$ centres with their complete
+spare stars, and $J'$; the identity of the other centres is not disclosed. Let $R_0$ be the set of the vertices that
+may still be the next centre.
+
+For the analysis only, every vertex receives in addition marks $\mathcal Z$ with field $z\nse$, where $z$ is uniform in
+$[z_0,2z_0]$ and known. Let $U_i$ be the posterior vector of $i$ given $\mathcal H$, $z$ and $\mathcal Z$, and let
+$\muh^+$ be the empirical law of the $U_i$. Put $E=I-\J\Pj$.
+
+\begin{lemma}\label{lem:train}
+For every fixed model, $\muh^+\to\xi_-$ in probability and
+\begin{equation}\label{eq:Eu}
+  \E\int|Eu|_2^2\,\muh^+(du)\le C\Big(\sqrt{y_0/\delta}+y_0+\frac{z_0+m_0/n+n^{-1/2}}{y_0}\Big)
+  \le C\,n^{-1/33}.
+\end{equation}
+Moreover $\E\Er(\bra\cdot)\le C/(nz_0)$, and for arbitrary random vectors $a_i$ with $|a_i|\le1$ that are functions of
+$\mathcal H,z,\mathcal Z$ and of independent randomness,
+\begin{equation}\label{eq:lln}
+  \frac1n\sum_{i=1}^na_i\cdot(e_{\sigma_i}-U_i)\to0\quad\text{in probability.}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integrate the second derivative of the divergence in $z$ over $[z_0,2z_0]$; the first derivative is bounded, so
+Lemma~\ref{lem:second} gives the bound for $\Er$. The conditional variance of the sum in \eqref{eq:lln} is at most
+$\big(n^{-2}\sum_{i,j}\norm{\bra{X_i\otimes X_j}}_F^2\big)^{1/2}=\Er(\bra\cdot)^{1/2}$.
+
+Let $h$ be close to $\one$. Since the vectors $w^{(j)}$ in \eqref{eq:noise} are a basis and $\one$ is a combination with
+positive coefficients, so is $h$; by thinning the marks according to their types one can produce from a field $z\nse$ a
+field $c_*z\,\delta_h$ with a fixed $c_*>0$. The data contain the training network, of density $s$. By monotonicity of
+message laws and convexity in the field,
+\begin{equation}\label{eq:lowprobe}
+  \E\Lambda_h(\muh^+)\ge\frac{f_n(s,c_*z_0\delta_h)-f_n(s,0)}{c_*z_0}\ge\Lambda_h(\xi(s,0))-\frac{C}{n^{1/2}z_0}.
+\end{equation}
+In the second inequality we used Theorem~\ref{thm:rate} and $F(s,x\delta_h)-F(s,0)\ge x\Lambda_h(\xi(s,0))$. On the other
+hand $\E\Lambda_h(\muh^+)$ is the derivative, at zero, of the divergence per vertex when a field $x\delta_h$ is added,
+so it is at most the difference quotient with $x=y_0$. The marks $\mathcal Z$ and the spare stars in $\mathcal H$ change
+total divergences by at most $C(nz_0+m_0)$, by the chain rule and the bound given all labels. So
+\begin{equation}\label{eq:highprobe}
+  \E\Lambda_h(\muh^+)\le\frac{F(s,y_0\delta_h)-F(s,0)}{y_0}+\varepsilon_h
+  \le\Lambda_h(\xi(s,y_0\delta_h))+\varepsilon_h,\qquad\varepsilon_h=C\,\frac{z_0+m_0/n+n^{-1/2}}{y_0}.
+\end{equation}
+
+To compare $\xi(s,y_0\delta_h)$ with canonical laws without field, integrate \eqref{eq:slopes} over densities $a$ in
+$[s,s+\delta]$:
+\[
+  \int_s^{s+\delta}\big[H(\xi(a,y_0\delta_h))-H(\xi(a,0))\big]da\le F(s+\delta,y_0\delta_h)-F(s+\delta,0)\le Cy_0 .
+\]
+The integrand is non-negative, so it is at most $Cy_0/\delta$ for some $a$. The two laws are ordered, and as an approximate
+fixed point for the field $0$ the larger one has residual $O(y_0)$. The midpoint gap is at most half the difference of
+the energies. By Lemma~\ref{lem:gap} their distance is at most $C(\sqrt{y_0/\delta}+y_0)$. Since $\Lambda_h$ of canonical
+laws is non-decreasing in the density,
+\[
+  \Lambda_h(\xi(s,y_0\delta_h))\le\Lambda_h(\xi(a,y_0\delta_h))
+  \le\Lambda_h(\xi(s+\delta,0))+C\big(\sqrt{y_0/\delta}+y_0\big).
+\]
+For large $n$ the densities $s$ and $s+\delta<1$ are so close to $1$ that $\V_{s+\delta}=\V_{1-}$. Hence $Eu=0$ almost
+surely under $\xi(s+\delta,0)$. Take $h=\one+c'E\T e_j$ with small $c'>0$, so that $h\cdot u=1+c'(Eu)_j$. Then
+$\Lambda_h(\xi(s+\delta,0))=\Lambda(1)=0$, and as $\Lambda(1+x)\ge cx^2$ on bounded sets, summing over $j$ gives
+\eqref{eq:Eu}.
+
+For general $h$ near $\one$ both bounds converge to $\Lambda_h(\xi_-)$, so $\E\Lambda_h(\muh^+)\to\Lambda_h(\xi_-)$. To
+pass to the random law $\muh^+$, add a field $y_0\delta_h$. By \eqref{eq:forward}, applied to these data, the conditional
+mean of the increment of the log-likelihood ratio is at least $ny_0\Lambda_h(\muh^+)$. Given $J'$, the centres and $z$, the mean
+of this increment is at most $ny_0$ times the right side of \eqref{eq:highprobe}, and its variance is $O(n)$ by the
+Efron--Stein bound \eqref{eq:varn} of Appendix~\ref{app:limit}, which applies to each of the finitely many batches of
+data. Dividing by $ny_0$ we see that $\E(\Lambda_h(\muh^+)-\Lambda_h(\xi_-))_+\to0$. Together with the convergence of the
+mean this implies convergence in $L^1$. The same holds for the mean vector of $\muh^+$ by the law of large numbers. Use a
+countable dense set of $h$ near $\one$.
+\end{proof}
+
+\subsection{Predicting the next star}\label{subsec:predict}
+
+Let $Q^{\rm mix}_i$ be the predictive law of the spare star of a vertex $i\in R_0$ given $\mathcal H$ and the event that $i$
+is the next centre, when the model is itself random with the following law: the number of labels is uniform in
+$\{1,\dots,\mathsf L\}$; given this number, the label law and all entries of the tables are uniform on grids of mesh
+$n^{-2}$, with entries at most $\mathsf L$; the list of types is that of the true model. The estimator below uses the list of the types
+that occur in the network; the two lists agree except with exponentially small probability. Let $Q^+_i$ be the predictive
+law of the same star under the true model, given $\mathcal H$, $z$ and $\mathcal Z$.
+
+\begin{lemma}\label{lem:regret}
+For every fixed model there is a constant $C$ with
+\begin{equation}\label{eq:regret}
+  \E\,\frac1{|R_0|}\sum_{i\in R_0}\KL{Q_i^+}{Q_i^{\rm mix}}\le C\,\frac{nz_0+\log n}{m_0}\le C'n^{-1/8}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The mixture gives weight $n^{-C}$ to some model whose parameters differ from the true ones by $O(n^{-2})$.
+Given the labels, the divergence of the true model from this one is $O(1)$. So the divergence of the joint law of the training
+network and all $m_0$ stars under the true model from its law under the mixture is at most $C\log n$. By the chain rule
+the sum over the $m_0$ stars of the expected divergences of the one-step predictions is at most $C\log n$. Disclosing
+$\mathcal Z$ increases the sum by the mutual information between $\mathcal Z$ and the stars, which is at most the mutual
+information between $\mathcal Z$ and the labels, hence at most $2nz_0\log q$. Since $J'$ is uniform, division by $m_0$
+gives the average over steps. The next centre is uniform in $R_0$, independently of everything else.
+\end{proof}
+
+We describe a star through its generating function. For numbers $x=(x_{b,j,\bm l})\in[0,1]$, indexed by a type $b$, a slot
+$j$ of the centre and the tuple $\bm l$ of the vertices in the other slots, let
+\[
+  \mathsf T_i(x)=\int\prod(1-x_{b,j,\bm l})^{N_{b,j,\bm l}}\,dQ^{\rm mix}_i ,
+\]
+where $N_{b,j,\bm l}$ are the numbers of spare relations. For a candidate consisting of a number $K$ of classes, tables
+$D'_b$ on $[K]^{k_b}$ and vectors $V=(V_1,\dots,V_n)$ in $\Delta_K$, let
+\begin{equation}\label{eq:model-T}
+\begin{split}
+  \lambda_A(D',V,x)&=\sum_{b,j}\frac1{k_bn^{k_b-1}}\sum_{\bm l}x_{b,j,\bm l}\,
+        D'_b(V_{l_1},\dots,e_A\text{ in slot }j,\dots,V_{l_{k_b-1}}),\\
+  \mathsf T'_i(x)&=\sum_{A=1}^KV_{i,A}\,\exp\{-\lambda_A(D',V,x)/\mathsf L\}.
+\end{split}
+\end{equation}
+This is the prediction that one would make if vertex $i$ had class probabilities $V_i$ and the members of its relations
+reported the vectors $V_l$. The sum over $\bm l$ includes repetitions and the centre, so that $\lambda_A$ does not
+depend on $i$.
+
+\begin{definition}[The estimator]\label{def:estimator}
+Let $\tau=n^{-1/128}$. Go through the pairs $(K,H')$ with $1\le K,H'\le\mathsf L$ in lexicographic order. Stop at the first
+pair for which there is a candidate with $K$ classes and table entries in $[0,H']$ such that
+\begin{equation}\label{eq:fit}
+  \sup_x\frac1n\sum_{i\in R_0}|\mathsf T_i(x)-\mathsf T_i'(x)|\le\tau .
+\end{equation}
+Return $\hat m=K$, $\hat D=D'$, the vectors $V_i$, and $\hat p=n^{-1}\sum_iV_i$. If no pair passes, return a single class and tables
+that vanish.
+\end{definition}
+
+The test can be carried out in finitely many steps: candidates are restricted to a fine rational grid, the error in
+\eqref{eq:fit} is computed up to a factor two, and ties are broken by a fixed rule.
+
+\begin{lemma}\label{lem:passes}
+With probability tending to one the true quotient passes the test \eqref{eq:fit}: it is satisfied, with $\tau/2$ in place of
+$\tau$, by $K=m$, $D'=\bar D$ and $V_i=U_i^*:=\Pj U_i$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:regret} and Pinsker's inequality we may replace $Q_i^{\rm mix}$ by $Q_i^+$ at an expected cost of
+$O(n^{-1/16})$. Under the true model the generating function is the posterior mean of
+\begin{equation}\label{eq:trueexp}
+  \exp\Big\{-\frac1{\mathsf L}\sum_{b,j}\frac1{k_b}\avg_{\bm l}\,x_{b,j,\bm l}\,
+     D_b(\sigma_{\bm l};\sigma_i,j)\Big\},
+\end{equation}
+where the average is over tuples of distinct vertices different from $i$. By Lemma~\ref{lem:slots} the first two
+posterior moments of each average differ from the values obtained by inserting $U_l$ for $e_{\sigma_l}$ by at most
+$C(\Er(\bra\cdot)^{1/2}+1/n)$. This bound holds simultaneously for all $x$, because we may estimate the average over
+$\bm l$ of the absolute errors. So in \eqref{eq:trueexp} the labels of the other vertices can be replaced by $U_l$ with a
+mean error $C(\Er(\bra\cdot)^{1/4}+n^{-1/2})$, also after multiplication with $\one_{\{\sigma_i=a\}}$, whose posterior mean is
+$U_{i,a}$. Next replace $U_l$ by $\J\Pj U_l$, which costs $C\int|Eu|\,\muh^+(du)$. Because $\V_{1-}$ is equitable,
+\[
+  D_b(\J\Pj U_{\bm l};e_a,j)=\bar D_b(\Pj U_{\bm l};e_A,j)\qquad(a\in A),
+\]
+and we arrive at $\mathsf T'_i(x)$ for the candidate in the statement. The total error has expectation
+$O(n^{-1/66}+n^{-3/16})=o(\tau)$ by Lemma~\ref{lem:train}.
+\end{proof}
+
+\subsection{Identification}\label{subsec:identify}
+
+\begin{proof}[Proof of Theorem~\ref{thm:soft} for a randomised estimator]
+On an event of probability tending to one the returned candidate and the true quotient both satisfy \eqref{eq:fit} up to a
+factor two, and $(\hat m,H')\le(m,H_0)$ lexicographically with a constant $H_0$.
+
+\step{Moments of the exponents.} Insert $rx$ for $x$, $0\le r\le1$, and apply the forward difference of order $\alpha$ with step
+$\tau^{1/(\alpha+1)}$ at $r=0$. The derivative of $r\mapsto\mathsf T'_i(rx)$ of order $\alpha$ at $0$ is
+$(-\mathsf L)^{-\alpha}\sum_AV_{i,A}\lambda_A^\alpha$, and since table entries are at most $\mathsf L$ all derivatives are bounded.
+Multiplying by $\mathsf L^\alpha$ we get, for every fixed $\alpha$,
+\begin{equation}\label{eq:moms}
+  \sup_x\frac1n\sum_{i\in R_0}\Big|\sum_{A\le\hat m}V_{i,A}\,\lambda_A(\hat D,V,x)^\alpha
+     -\sum_{A\le m}U^*_{i,A}\,\lambda_A(\bar D,U^*,x)^\alpha\Big|
+  \le C_\alpha\,\mathsf L^\alpha\,\tau^{1/(\alpha+1)}\to0 .
+\end{equation}
+
+\step{The number of classes.} For $\eta=(\eta_{b,j})$ with $\eta_{b,j}\in[0,1]^{[m]^{k_b-1}}$ take the weights
+$x_{b,j,\bm l}=\eta_{b,j}\cdot\bigotimes_{l\in\bm l}U^*_l\in[0,1]$. Since $\muh^+\to\xi_-$, the exponents of the true
+quotient converge to $\eta\cdot\bm d_A$ with
+\begin{equation}\label{eq:dA}
+  \bm d_A=\Big(\frac1{k_b}\,\bar D_b(e_A\text{ in slot }j,\ \mathsf C,\dots,\mathsf C)\Big)_{b,j},
+\end{equation}
+where a matrix in a slot means that each of its columns is inserted. The vectors $\bm d_A$ are distinct. Otherwise, since
+$\mathsf C$ is invertible, two classes would have identical slices in all tables $\bar D_b$, and no vector in
+$\supp M(\xi_-)$ would separate them. Choose $\eta$ such that the $m$ numbers $\eta\cdot\bm d_A$ are distinct. Averaged over
+$i$, the second sum in \eqref{eq:moms} converges to the moment of order $\alpha$ of $\sum_A\bar p_A\delta_{\eta\cdot\bm d_A}$; the
+$m\times m$ Hankel matrix of the moments of orders $0,\dots,2m-2$ is positive definite. The first sum gives moments of a measure
+with at most $\hat m$ atoms, whose Hankel matrix has rank at most $\hat m$. So $\hat m<m$ has probability tending to zero.
+Hence $\hat m=m$, and then $H'\le H_0$.
+
+\step{Matching vertex by vertex.} Consider the joint empirical law of the pairs $(U_i^*,V_i)$ and the tables $\hat D$. Along
+any subsequence there is a further subsequence along which they converge in distribution, to a random law $\lambda$ on
+$\Delta_m^2$ and random tables $D^\infty$. In \eqref{eq:moms} use the weights
+$x_{b,j,\bm l}=\eta_{b,j}\cdot\bigotimes_l(U^*_l,V_l)$, where now $\eta_{b,j}$ has small non-negative entries indexed by
+$[2m]^{k_b-1}$. Taking a countable dense set of $\eta$, we find that for $\lambda$-almost all $(u,v)$ and all $\alpha$
+\[
+  \sum_{A}v_A\,(\eta\cdot\bm d'_A)^\alpha=\sum_{A}u_A\,(\eta\cdot\tilde{\bm d}_A)^\alpha .
+\]
+Here $\tilde{\bm d}_A$ and $\bm d'_A$ are the slopes \eqref{eq:dA} of $\bar D$ and $D^\infty$ with the leaf matrix replaced
+by $\int u\otimes(u,v)\,d\lambda$ and $\int v\otimes(u,v)\,d\lambda$. Therefore the discrete measures
+$\sum_Av_A\delta_{\bm d'_A}$ and $\sum_Au_A\delta_{\tilde{\bm d}_A}$ coincide. The components of $\tilde{\bm d}_A$ that
+involve only $u$ are those of $\bm d_A$, so the $\tilde{\bm d}_A$ are distinct. Since $\int u_A\,d\lambda=\bar p_A>0$,
+every $\tilde{\bm d}_A$ occurs among the $m$ vectors $\bm d'_{A'}$. Hence there is a permutation $\varpi$ with
+$\bm d'_{\varpi(A)}=\tilde{\bm d}_A$ and $v_{\varpi(A)}=u_A$ for $\lambda$-almost all $(u,v)$. After relabelling,
+$v=u$ almost surely; then all leaf matrices equal $\mathsf C$, and inverting $\mathsf C$ in every leaf slot gives
+$D^\infty=\bar D$.
+
+This shows that $\min_\varpi\big(n^{-1}\sum_i|V_{i,\varpi(\cdot)}-U_i^*|+\norm{\hat D_\varpi-\bar D}\big)\to0$ in
+probability. The vectors $V_i$ are functions of $\mathcal H$ and independent randomness. Apply \eqref{eq:lln} to the
+finitely many choices $a_i=g(V_{i,\varpi(\cdot)})e_a$, then replace $V_i$ by $U_i^*$ and use \eqref{eq:Eu},
+which gives $n^{-1}\sum_i|U_{i,a}-(p_a/\bar p_A)U^*_{i,A}|\to0$. Since $\muh^+\to\xi_-$, we get \eqref{eq:soft}, and
+$\hat p\to\bar p$ is the case $g(v)=v$.
+\end{proof}
+
+\subsection{Removing the randomness}\label{subsec:derandom}
+
+The estimator uses randomness for the choice of spare relations and centres. If the relations are unordered sets, as in the
+introduction, it also lists the members of each relation in random order. Conditionally on the isomorphism class of
+the network, its labelling by $1,\dots,n$ is uniform, and this can serve as the source of randomness.
+
+Order the distinct labelled networks in the isomorphism class of $G$ and let $G$ be the one with index
+$\mathsf j\in\{0,\dots,\mathsf N-1\}$. By exchangeability $\mathsf j$ is uniform given the class. Fix for each labelled
+network a permutation that carries a canonical representative to it. The labels $\sigma$, pulled back to the
+representative, are independent of $\mathsf j$ given the class, again by exchangeability. With high probability
+$\log\mathsf N\ge cn\log n$. Indeed, for a fixed type the number $d$ of components that consist of a single relation of this
+type has mean at least $cn$ and, by the Efron--Stein inequality, variance $O(n)$; if we fix one vertex in each of these
+components and permute the vertices in a second slot among them, we obtain at least $d!$ distinct networks in the same
+class.
+
+The number of possible outcomes of all random choices, made on the canonical representative, is at most
+$C^{|G|}m_0n^{m_0}$, whose logarithm is $O(n)+n^{7/8}\log n=o(n\log n)$ since $|G|=O(n)$ with high probability. Divide
+$[0,1]$ into intervals according to the desired law of the outcomes, and select the outcome whose interval contains
+$(\mathsf j+\frac12)/\mathsf N$. Its conditional law given the class differs from the desired one in total variation by at
+most the number of outcomes divided by $\mathsf N$, which tends to zero. Carry the resulting output back to $G$. All criteria
+above are invariant under renumbering, and the proof applied to every candidate that passes the test, so the output has the
+asserted properties. This completes the proof of Theorem~\ref{thm:soft} for Poisson networks; the transfer to simple networks is
+Lemma~\ref{lem:simple}(iii) in Appendix~\ref{app:simple}.\qed
+
+\begin{remark}\label{rem:arrays}
+Theorem~\ref{thm:soft} remains true if in the network with $n$ vertices the tables are $\varkappa_b^{(n)}D_b$ with factors $\varkappa_b^{(n)}\le1$ that tend to one. In
+Lemma~\ref{lem:train} the upper bound \eqref{eq:highprobe} does not change, because the increments of the divergence in a field direction are non-decreasing in every density. In
+\eqref{eq:lowprobe} replace $s$ by $s\min_b\varkappa_b^{(n)}$, which still tends to $1$ from below. The partition $\V_{1-}$ is equitable for the rescaled tables too, and the rest of the proof
+is the same.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:recovery}\textup{(a)}]
+Let $\bar f_A=\sum_{a\in A}(p_a/\bar p_A)f(a)$ for the classes $A$ of $\V_{t-}$ and suppose $\bar f\ne0$. By \eqref{eq:soft}
+with $g(v)=v$, $n^{-1}\sum_if(\sigma_i)V_i\to\mathsf C\bar f\ne0$ after a permutation of the classes. Choose $d\in[0,1]^m$
+outside the finitely many hyperplanes $\{d:d\cdot\varpi(\mathsf C\bar f)=0\}$, where $\varpi$ runs through the
+permutations of coordinates, and let $x_i=d\cdot V_i\in[0,1]$. Then $S_n(x)>\eps$ with probability tending to one for every
+$\eps<\min_\varpi|d\cdot\varpi(\mathsf C\bar f)|$.
+
+If $t_n\to t$, choose a fixed $a<t$ with $\V_{a-}=\V_{t-}$ and keep each relation with probability $a/t_n$; the result is a
+network of density $a$, to which the argument applies.
+\end{proof}
+
+The vectors $\mathsf C_{A,\cdot}/\bar p_A$, which by \eqref{eq:soft} are the mean values of $V_i$ over the vertices of class
+$A$, are distinct for distinct classes, because $\mathsf C$ is invertible. So for almost every $d$ a single score
+$x_i=d\cdot V_i$ separates all classes at the same time.

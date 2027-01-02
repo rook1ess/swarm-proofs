@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "VisiblePartition.visible_partitions",
+    "VisiblePartition.splitting_densities",
+    "VisiblePartition.entropy_rate",
+    "VisiblePartition.recovery",
+    "VisiblePartition.told_apart",
+    "VisiblePartition.learning",
+    "VisiblePartition.learning_rate",
+    "VisiblePartition.contiguity"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

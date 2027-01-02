@@ -1,0 +1,394 @@
+\section{Laws that are not ordered: cancellation along paths}\label{sec:paths}
+
+At a critical density the message law of a finite network and the canonical law of the limit cannot be
+compared in convex order. What one does obtain, from first-order conditions, is an inequality between
+all probes. For $\alpha,\beta\in\Pp$ write
+\[
+  \alpha\lep\beta\qquad\Longleftrightarrow\qquad
+  \Lambda_h(\alpha)\le\Lambda_h(\beta)\ \text{ for all }h\in\Bx .
+\]
+This is weaker than $\alpha\pe\beta$, and mixed differences of probe-ordered laws have no sign. The
+main result of this section, Proposition~\ref{prop:equal}, nevertheless separates two fixed points
+that are probe-ordered and have the same energy and the same potential, provided that one of them is a
+limit of canonical laws. Lemma~\ref{lem:near} is a quantitative version for approximate fixed points.
+
+The idea is as follows. The difference $\eta$ of the two laws is reproduced by the linearised
+recursion, and the equalities of energy and potential force
+$\iint\Lambda(u\T Mv)\,\eta(du)\eta(dv)=0$ for every matrix $M$ that describes a path in the recursion.
+Long products $M$ of positive matrices are nearly of rank one, so a single identity carries little
+information. But a path followed by its own reversal is again a path, and for such palindromes the
+quadratic part of the identity is a sum of squares. This gains a factor which, by the stability of
+canonical laws, beats the growth of the number of paths.
+
+\subsection{Second-order stability}\label{subsec:stability}
+
+Let $t>0$. For $\rho\in\Pp$ let $\Gamma_\rho(dw,dA)=t\,K_{t,y}\rho(dw)\,\A_\rho(dA)$ be the
+\emph{step measure}, and for a measure $\Gamma$ on pairs $(w,A)$ let
+$\mathcal S_\Gamma g=\int T_{D_wA}g\,d\Gamma$, acting on functions, with adjoint $\mathcal S_\Gamma^*$
+on distributions. For a non-negative matrix $C\ne0$ put
+\begin{equation}\label{eq:omega}
+  \omega(C)=\frac{\norm{\wedge^2C}_F^2}{|C|^3},
+\end{equation}
+where $\wedge^2C$ is the matrix of $2\times2$ minors. It measures the distance of $C$ from rank one
+and has the homogeneity of $|C|$. We say that $\Gamma$ is \emph{second-order stable} if
+\begin{equation}\label{eq:stable}
+  \limsup_{m\to\infty}\Big(\int\omega(D_{w_m}A_m\cdots D_{w_1}A_1)\,d\Gamma^{\otimes m}\Big)^{1/m}
+  \le1 .
+\end{equation}
+The measure $\Gamma^{\otimes m}$ is not normalised; \eqref{eq:stable} compares the growth of the number
+of paths with the loss along each path. The condition is preserved if a fixed matrix with entries
+in a compact subset of $(0,\infty)$ is multiplied from the left or from the right, since
+$\norm{\wedge^2(EC)}_F\le\norm{\wedge^2E}\,\norm{\wedge^2C}_F$ and $|EC|\ge c_E|C|$.
+
+\begin{lemma}\label{lem:stable}
+If $\xi$ is a canonical law at $(t,y)$, $t>0$, then $\Gamma_\xi$ is second-order stable. The same holds
+if $\xi$ is a weak limit of canonical laws at parameters converging to $(t,y)$.
+\end{lemma}
+
+\begin{proof}
+Choose a \emph{noise measure}: for a fixed $\varsigma\in(0,1)$ let
+\begin{equation}\label{eq:noise}
+  \nse=\frac1q\sum_{j=1}^q\delta_{w^{(j)}},\qquad w^{(j)}=\one+\varsigma(qe_j-\one).
+\end{equation}
+Its mean is $\one$, so the number of $\nse$-marks is independent of the label, and the vectors
+$w^{(j)}$ span $\R^q$. Let $\xi=\xi(t,y)$ and $\xi^s=\xi(t,y+s\nse)$ for $s>0$. By
+Proposition~\ref{prop:canonical}, $\xi\pe\xi^s$ and $\xi^s\to\xi$. By \eqref{eq:Kdiff},
+\begin{equation}\label{eq:recur}
+  \eta^s:=\xi^s-\xi=\mathcal S^*_{\Gamma(s)}\eta^s+\big(K_{t,y+s\nse}\xi^s-K_{t,y}\xi^s\big),\qquad
+  \Gamma(s)=\int_0^1\Gamma_{(1-r)\xi+r\xi^s}\,dr .
+\end{equation}
+Both terms on the right are non-negative on convex functions. Moreover the second term dominates, on
+convex functions, a multiple $c_s>0$ of
+\[
+  \Xi=\sum_ja_j\delta_{r_j}-\delta_r .
+\]
+Here $r\in\Delta$ is the posterior of a root that has received nothing, $r_j$ is its posterior after
+exactly one mark $w^{(j)}$, and $a_j>0$ are the predicted probabilities of the types, so that
+$\sum_ja_jr_j=r$. Indeed it suffices to use the new marks only if there is exactly one of them and no
+other observation. The vectors $r_j-r$ span $\{v:\sum_av_a=0\}$.
+
+Iterate \eqref{eq:recur} and test with the convex function $g(v)=|v|_2^2$. For each product of the form
+$C=D_{w_m}A_m\cdots D_{w_1}A_1$ we have
+\begin{equation}\label{eq:XiT}
+  \int T_Cg\,d\Xi=\sum_ja_j\frac{|QC(r_j-r)|_2^2}{|Cr_j|}\ \ge\ c\,\frac{\norm{QC}^2}{|C|}\ \ge\
+  c'\,\omega(C),\qquad Q=I-\frac{Cr}{|Cr|}\one\T .
+\end{equation}
+The equality holds because $\sum_ja_j|Cr_j|\,x_C(r_j)=|Cr|\,x_C(r)$ and $QCr=0$. The first inequality
+uses that the $r_j-r$ span and $QCr=0$; the second that $C-QC$ has rank one, whence
+$\norm{\wedge^2C}\le C''|C|\norm{QC}$. Since $\int g\,d\eta^s<\infty$ we conclude that
+\[
+  \sup_m\int\omega(C_m)\,d\Gamma(s)^{\otimes m}<\infty,\qquad C_m=D_{w_m}A_m\cdots D_{w_1}A_1,
+\]
+with a bound depending on $s$.
+
+To let $s\downarrow0$, fix a block length $m$ and consider, for any $\Gamma$, the positive linear map
+\[
+  \mathcal D_\Gamma(X)=\int(\wedge^2C_m)\,X\,(\wedge^2C_m)\T\,|C_m|^{-3}\,d\Gamma^{\otimes m}
+\]
+on symmetric matrices. From $|CC'|\le|C||C'|$ we get
+$\tr\mathcal D_\Gamma^j(I)\le\int\omega(C_{jm})\,d\Gamma^{\otimes jm}$, so for $\Gamma=\Gamma(s)$ the
+spectral radius of $\mathcal D_\Gamma$ is at most $1$. For fixed $m$ the map depends continuously on
+$\Gamma$, hence its spectral radius is at most $1$ also for $\Gamma_\xi$, and for the step measure of any
+limit of canonical laws. Conversely, the rightmost factor $A_1$ of a product has positive entries, so its
+column sums are comparable and $|CC'|\ge c_0|C||C'|$. Therefore
+$\int\omega(C_{jm})\,d\Gamma^{\otimes jm}\le c_0^{-3(j-1)}\tr\mathcal D_\Gamma^j(I)$. Taking roots and letting
+$j\to\infty$, the left side of \eqref{eq:stable} is at most $c_0^{-3/m}$ (lengths that are not multiples
+of $m$ cost a bounded factor). Let $m\to\infty$.
+\end{proof}
+
+\subsection{The palindrome lemma}\label{subsec:palindrome}
+
+\begin{lemma}\label{lem:palin}
+Let $\mathsf A$ be a family of $q\times q$ matrices with entries in a fixed compact subset of
+$(0,\infty)$, closed under transposition, and let $\mathsf S\subset\Delta$ contain an interior point
+$w_0$. Let $\Gamma$ be a finite measure on $\mathsf S\times\mathsf A$. Let $\eta$ be a distribution of finite order on $\Delta$ that vanishes on affine
+functions, and suppose that
+\begin{equation}\label{eq:palin}
+  \eta=\mathcal S_\Gamma^*\eta,\qquad
+  \iint\Lambda(u\T Mv)\,\eta(du)\,\eta(dv)=0
+\end{equation}
+for all $M=A_0D_{w_1}A_1\cdots D_{w_m}A_m$ with $m\ge0$, $A_i\in\mathsf A$ and $w_i\in\mathsf S$. If for
+every fixed $A_0\in\mathsf A$
+\begin{equation}\label{eq:growth}
+  \limsup_{m\to\infty}\Big(\int\omega(A_0D_{w_1}A_1\cdots D_{w_m}A_m)\,d\Gamma^{\otimes m}\Big)^{1/m}\le1,
+\end{equation}
+then $\eta=0$.
+\end{lemma}
+
+\begin{proof}
+For $h\in(0,\infty)^q$ put $g(h)=\int\Lambda(u\cdot h)\,\eta(du)$. Since
+$\Lambda(sx)-s\Lambda(x)$ is affine in $x$, the function $g$ is homogeneous of degree one. Let
+$Q(h)=\nabla^2g(h)=\int\frac{uu\T}{u\cdot h}\,\eta(du)$; then $Q(h)h=0$.
+
+\step{Step 1: a palindrome.} Fix $M$ as in \eqref{eq:palin} and normalise $N=M/|M|$. The entries of $N$ are
+bounded above and below, and $\varrho:=\norm{\wedge^2N}_F\le C\chi^m$ for some $\chi<1$: each
+positive matrix contracts the oscillation of logarithmic ratios by a factor bounded away from one,
+and multiplication by $D_w$ with a positive $w$ does not increase it; for $w$ with zero entries the bound follows by continuity. The matrix $ND_{w_0}N\T$ is, up to a scalar, a path
+followed by its reversal, hence again a matrix as in \eqref{eq:palin}; scalars only add terms that are
+affine in one variable. Put
+\[
+  E=ND_{w_0}N\T,\qquad z=\frac{E\one}{\sqrt{\one\T E\one}},\qquad R=E-zz\T .
+\]
+Then $z$ has entries bounded below. If $N_j$ denotes the $j$th column and $s_j=|N_j|$, then
+$R=\sum_jw_{0,j}(N_j-s_jz')(N_j-s_jz')\T$, where $z'$ is the multiple of $z$ with $|z'|=1$: indeed
+$z'=\sum_iw_{0,i}s_iN_i\big/\sum_iw_{0,i}s_i^2$. Every $N_j-s_jz'$ is a combination of the vectors
+$s_iN_j-s_jN_i$, whose entries are sums of minors. So $R\succeq0$ and $\norm R\le C\varrho^2$.
+
+Insert $u\T Ev=(u\cdot z)(v\cdot z)+u\T Rv$ in \eqref{eq:palin} and expand $\Lambda$ around
+$X=(u\cdot z)(v\cdot z)$. The terms $\Lambda(X)$ and $u\T Rv\log X$ are sums of products in which one
+factor is affine in $u$ or in $v$, and vanish. The quadratic term $(u\T Rv)^2/(2X)$ gives
+$\frac12\tr(Q(z)RQ(z)R)$, and the remainder is $O(\norm R^3)$. Since $Q(z)z=0$ we may replace $R$ by $E$:
+\begin{equation}\label{eq:square}
+  \big\lVert D_{w_0}^{1/2}N\T Q(z)N\,D_{w_0}^{1/2}\big\rVert_F^2=\tr\big(Q(z)EQ(z)E\big)=O(\varrho^6).
+\end{equation}
+As $w_0$ is an interior point, $\norm{N\T Q(z)N}\le C\varrho^3$.
+
+\step{Step 2: all base points.} Let $v\in\Delta$ and let $\bar z$ be the multiple of $z$ with
+$|\bar z|=|Nv|$. Then $|\bar z-Nv|\le C\varrho$, and $\norm{N\T Q(\bar z)N}\le C\varrho^3$ by homogeneity.
+Put $\tilde N=N-Nv\,\one\T N/|Nv|$; its columns are $O(\varrho)$. Since $Q(Nv)Nv=0$,
+\[
+  N\T Q(Nv)N=\tilde N\T Q(Nv)\tilde N=\tilde N\T Q(\bar z)\tilde N+O(\varrho^3)=O(\varrho^3);
+\]
+in the last step expand $\tilde N$ and note that $N\T Q(\bar z)Nv=O(\varrho^3)$ as well. Returning to
+$M=|M|N$ and using $\omega(M)=|M|\varrho^2$,
+\begin{equation}\label{eq:hess}
+  \sup_{v\in\Delta}\norm{\nabla_v^2\,g(Mv)}\le C|M|\varrho^3\le C\chi^m\,\omega(M).
+\end{equation}
+
+\step{Step 3: iteration.} Let $A\in\mathsf A$. By the first equation in \eqref{eq:palin} and the identity
+$a\Lambda(x/a)=\Lambda(x)-x\log a+a-1$, $g(Av)=\int g(B\T D_wAv)\,d\Gamma(w,B)$ up to a function affine in
+$v$. Iterating,
+\[
+  g(Av)=\int g\big(B_m\T D_{w_m}\cdots B_1\T D_{w_1}Av\big)\,d\Gamma^{\otimes m}+\text{affine}.
+\]
+The transpose of the matrix on the right is $A\T D_{w_1}B_1\cdots D_{w_m}B_m$, and $\omega$ is invariant
+under transposition. By \eqref{eq:hess} and \eqref{eq:growth} the Hessian of $v\mapsto g(Av)$ is bounded by
+$C\chi^m(1+o(1))^m\to0$. Hence $g(Av)$ is affine in $v$ for every $A\in\mathsf A$.
+
+Evaluate the derivatives of order $j\ge2$ of this function at $v=\one/q$ in a direction $e$ with
+$\sum_ae_a=0$. Writing $u\T Av=|A\T u|\,x_{A\T}(u)\cdot v$ we find that
+$\int|A\T u|\,(x_{A\T}(u)\cdot e)^j\,\eta(du)=0$; for $j=0,1$ this is true because $\eta$ kills affine
+functions. So the image of $|A\T u|\,\eta(du)$ under $x_{A\T}$ vanishes on polynomials, hence on smooth
+functions, and in particular $\int T_{D_wA\T}f\,d\eta=0$ for all smooth $f$ and all $w$. As $\mathsf A$ is
+closed under transposition, the first equation in \eqref{eq:palin} gives $\eta=0$.
+\end{proof}
+
+\subsection{Fixed points of equal energy and potential}\label{subsec:equal}
+
+\begin{proposition}\label{prop:equal}
+Let $t>0$ and let $\mu,\nu$ be fixed points at $(t,y)$ with $\mu\lep\nu$, $H(\mu)=H(\nu)$ and
+$\Phi_{t,y}(\mu)=\Phi_{t,y}(\nu)$. If $\Gamma_\mu$ or $\Gamma_\nu$ is second-order stable, then $\mu=\nu$.
+\end{proposition}
+
+\begin{proof}
+The equalities of energy and potential will show that the probes of $\mu$ and $\nu$ agree at many points, and
+Lemma~\ref{lem:palin} then gives $\mu=\nu$. Steps~2 and~4 are needed only because the laws on the segment between $\mu$ and
+$\nu$ are in general not fixed points. Step~2 shows that the difference of the probes vanishes at every vector that a path
+built from these laws can reach, and Step~4 carries the growth bound \eqref{eq:growth} from the step measure of $\mu$ or
+$\nu$ over to the segment. In Lemma~\ref{lem:near}, where both laws are close to one fixed point, neither step is needed.
+
+Let $\eta=\nu-\mu$ and $g(h)=\Lambda_h(\eta)$, so $g\ge0$ on $\Bx$. Write
+$\mathcal I=\{\rho\in\Pp:\mu\lep\rho\lep\nu\}$, a convex set, and
+\[
+  \mathsf S=\overline{\bigcup\nolimits_{\rho\in\mathcal I}\supp K\rho},\qquad K=K_{t,y}.
+\]
+Let $\mathsf A$ be the set of all matrices that arise from a type $b$ and an ordered pair of slots when the
+other slots are filled with arbitrary elements of $\mathsf S$. It is closed under transposition.
+
+\step{Step 1: probes and the recursion on $\mathcal I$.} Replace the slots in $H_b(\mu)$ one after the other
+by $\nu$. Each step adds an average of $g$ over points of $\Bx$, which is non-negative. Since
+$H(\mu)=H(\nu)$, all these averages vanish. So $H_b(\mu)=H_b(\nu)$ for every $b$, and therefore $H^*$ and
+$\psi(y+tM(\,\cdot\,))$ also take the same values at $\mu$ and $\nu$. If $\alpha\lep\beta$ are in $\mathcal I$, $\rho_s=(1-s)\alpha+s\beta$ and
+$g_{\alpha\beta}(h)=\Lambda_h(\beta-\alpha)$, then by \eqref{eq:d1}
+\begin{equation}\label{eq:psiline}
+  \frac d{ds}\psi(y+tM(\rho_s))=t\iint g_{\alpha\beta}(A\T w)\,K\rho_s(dw)\,\A_{\rho_s}(dA)\ge0,
+\end{equation}
+because $A\T w\in\Bx$. Since $\psi(y+tM(\cdot))$ takes the same value at both ends of $\mathcal I$, it is
+constant on $\mathcal I$, and $g_{\alpha\beta}(A\T w)=0$ on the support of the integrating measure, for
+every $s\in[0,1]$ by continuity. All entries of tables lie in the open interval $(l,L)$, so $A\T w$ is an
+interior point of $\Bx$ and $\nabla g_{\alpha\beta}(A\T w)=0$ as well. Put $w\ast h=D_wh/(w\cdot h)$. For
+$h\in(0,\infty)^q$, \eqref{eq:Kdiff} applied to $\Lambda(h\cdot u)$ gives
+\begin{equation}\label{eq:Kprobe}
+  \Lambda_h(K\beta-K\alpha)
+   =t\int_0^1\!\!\iint(w\cdot h)\,g_{\alpha\beta}\big(A\T(w\ast h)\big)\,K\rho_s(dw)\,\A_{\rho_s}(dA)\,ds\ \ge0 .
+\end{equation}
+Indeed $a\Lambda(x/a)=\Lambda(x)-x\log a+a-1$ with $a=w\T Au$ and $x=(D_wh)\T Au$, and the term with the
+logarithm is $-\nabla g_{\alpha\beta}(A\T w)\cdot A\T D_wh=0$. So $K\mathcal I\subset\mathcal I$, and the
+differences $K\beta-K\alpha$ are non-negative on \emph{all} positive $h$. In particular
+$g=\Lambda_{\,\cdot}(K\nu-K\mu)\ge0$ on $(0,\infty)^q$.
+
+\step{Step 2: closure properties.} For $w,v\in\mathsf S$ and $A\in\mathsf A$,
+\begin{equation}\label{eq:closure}
+  w\ast(Av)\in\mathsf S,\qquad g(Av)=0,\qquad
+  \big(h>0,\ g(h)=0\big)\Longrightarrow g\big(A(w\ast h)\big)=0 .
+\end{equation}
+The support of $K\rho$ is the closure of all normalised products of the posterior without observations and
+finitely many vectors from $\supp y$ and $\supp M(\rho)$. Given finitely many elements of $\mathcal I$, the
+average $\lambda\in\mathcal I$ of them and of their images under $K$ has a support containing theirs, and
+$\supp K\lambda$ contains the supports of their images. Adding one more message to a configuration
+gives the first claim. For the second, use \eqref{eq:psiline} on the two segments from $\mu$ to
+$\lambda$ and from $\lambda$ to $\nu$, both at their common end $\lambda$, and add: $g(A\T w)=0$ for
+$w\in\supp K\lambda$ and side slots in $\supp\lambda$. For the third, if $g(h)=0$ then both
+$\Lambda_h(K\lambda-K\mu)$ and $\Lambda_h(K\nu-K\lambda)$ vanish, and \eqref{eq:Kprobe} at the common end
+gives the claim in the same way. Pass to closures.
+
+We also need, for all $A\in\mathsf A$ and $i\in[q]$,
+\begin{equation}\label{eq:corner}
+  g(Ae_i)=0 .
+\end{equation}
+Let $\mathsf L\subset\R^q$ be the span of all $\log(Bv)$, $B\in\mathsf A$, $v\in\mathsf S$, with a basis
+$x_1,\dots,x_d$ from this generating set, and let $r\in\mathsf S$ be the posterior without observations. By
+\eqref{eq:closure}, $g$ vanishes at $A$ applied to the normalisation of $r\had\exp(\sum_jn_jx_j)$ for all
+integers $n_j\ge0$. Consider this as a function of one variable $n_j=s$ with the others fixed. It is real
+analytic. Divide the exponentials by the largest one: for large $s$ it becomes an analytic function of finitely many variables
+$e^{-\kappa_is}$ with $\kappa_i>0$, hence an absolutely convergent series of exponentials $e^{-\kappa s}$ with exponents $\kappa\ge0$ in a
+discrete set. If it did not vanish identically, the term with the smallest exponent
+would dominate, contradicting the zeros at large integers. So it vanishes for all real $s$, and
+successively in all variables. Now regard the coordinates as linear functionals
+$\epsilon_i:\mathsf L\to\R$, $x\mapsto x_i$. If $\epsilon_i$ is a vertex of the convex hull of
+$\{\epsilon_1,\dots,\epsilon_q\}$, let $x\in\mathsf L$ expose it; then the normalisation of
+$r\had\exp(sx)$ converges, as $s\to\infty$, to the restriction $r^{[i]}$ of $r$ to
+$\{j:\epsilon_j=\epsilon_i\}$, normalised. Hence $g(Ar^{[i]})=0$. Since $\log(A\T u)\in\mathsf L$ for
+$u\in\mathsf S$, the vector $A\T u$ is constant on this set of coordinates, so $u\cdot Ar^{[i]}=u\cdot Ae_i$
+for all $u\in\supp\mu\cup\supp\nu$, and $g(Ae_i)=0$. As $g\ge0$, also
+\begin{equation}\label{eq:corner2}
+  \nabla g(Ae_i)=\int u\,\log(A\T u)_i\,\eta(du)=0 .
+\end{equation}
+Any other $\epsilon_i$ is a convex combination of vertices, so \eqref{eq:corner2} holds for all $i$, and
+$g(Ae_i)=\int(A\T u)_i\log(A\T u)_i\,\eta(du)=0$.
+
+\step{Step 3: path identities.} Let $\lambda_s=(1-s)\mu+s\nu$ and
+$\Gamma=\int_0^1\Gamma_{\lambda_s}ds$, a measure on $\mathsf S\times\mathsf A$. By \eqref{eq:Kdiff},
+$\eta=K\nu-K\mu=\mathcal S_\Gamma^*\eta$. For a path $M=A_0D_{w_1}\cdots D_{w_m}A_m$ with letters from
+$\mathsf S$ and $\mathsf A$ and $v\in\mathsf S$, repeated use of the first claim in \eqref{eq:closure}
+shows that $Mv$ is a multiple of $A_0v'$ with $v'\in\mathsf S$, so $g(Mv)=0$. Integration over $v$ gives
+the second identity in \eqref{eq:palin}.
+
+\step{Step 4: transfer of stability.} Let $\zeta\in\{\mu,\nu\}$ be the end point whose step measure is
+second-order stable. We show that \eqref{eq:growth} holds for $\Gamma$ on the relevant subspace. This is not
+immediate, since $\Gamma$ is not the step measure of a fixed point. Fix $A_0\in\mathsf A$, and for each step
+fix a type, a pair of slots and a value $s$. Then the letters are independent, with $w_j$ of law
+$K\lambda_s$ and side slots of law $\lambda_s$. We claim that for $v\in\mathsf S$ and
+$e\in\mathsf S\cup\{e_1,\dots,e_q\}$ the quantities
+\begin{equation}\label{eq:replace}
+  \E\,\Lambda(e\T Mv)\quad\text{and}\quad\nabla_v\,\E\,\Lambda(e\T Mv)
+\end{equation}
+do not change when $\lambda_s$ and $K\lambda_s$ are replaced by $\zeta$ and $K\zeta=\zeta$ everywhere.
+Replace one variable at a time, the others being fixed. Put $v_m=v$, $v_{j-1}=w_j\ast(A_jv_j)$, and $u_0=e$,
+$u_j=w_j\ast(A_{j-1}\T u_{j-1})$; then $e\T Mv$ is a positive multiple of $u_j\T A_jv_j$ for every $j$. The vectors $v_j$, which arrive
+from the right, are in $\mathsf S$. The vectors $u=u_j$, which arrive from the left, have the property that $g(Cu)=0$ for all
+$C\in\mathsf A$: at the start by \eqref{eq:closure} and \eqref{eq:corner}, and then inductively by the third
+claim in \eqref{eq:closure}.
+\begin{itemize}
+\item Replacing a side slot: as a function of the vector in this slot, $e\T Mv$ is the scalar product with a
+  multiple of $Cu$ for some $C\in\mathsf A$. Now $\lambda_s-\zeta=\pm s'\eta$, and $g(Cu)=0$,
+  $\nabla g(Cu)=0$.
+\item Replacing $w_j$: here the test vector is a multiple of $h=(Cu)\had(Bv')$ with $B,C\in\mathsf A$,
+  $v'\in\mathsf S$; it may lie outside $\Bx$. For $w\in\mathsf S$ and $A\in\mathsf A$,
+  $w\ast h=w'\ast(Cu)$ with $w'=w\ast(Bv')\in\mathsf S$, so $g(A\T(w\ast h))=0$ by \eqref{eq:closure}. By
+  \eqref{eq:Kprobe} for the pair $\lambda_s,\zeta$ we get $\Lambda_h(K\lambda_s-K\zeta)=0$. Since this
+  difference has a constant sign on $(0,\infty)^q$, its gradient at $h$ vanishes too.
+\end{itemize}
+This proves the claim; afterwards one may integrate over the values of $s$.
+
+Let $\mathsf V=\spn\mathsf S$. For $\rho\in\mathcal I$ the expansion \eqref{eq:moments} to second order gives
+$\int uu\T d\rho\preceq\int uu\T d\nu$ as matrices, and $K\mathcal I\subset\mathcal I$, so $\mathsf V=\spn\supp\nu$. Call two
+coordinates equivalent if they agree on all vectors in $\supp y\cup\supp M(\nu)$. Products of these vectors
+span the algebra of all functions constant on classes, and the compensator in \eqref{eq:root} is such a
+function, so
+\[
+  \mathsf V=\im\J,\qquad \J e_A=p(\,\cdot\mid A),\quad \Pj u=\Big(\sum_{a\in A}u_a\Big)_A,\quad \Pj\J=I,
+\]
+where $A$ runs through the classes. By multilinearity $A\J=\Pj\T\bar A$ for every $A\in\mathsf A$, with
+$\bar A=\J\T A\J$, and $D_w\Pj\T=\J D_{\Pj w}$ for $w\in\mathsf V$. So $M\J=\Pj\T\bar M$, where $\bar M$ is the
+product of the projected letters. Choose an interior point $e_*\in\mathsf S$ and $v_0,v_1,\dots\in\mathsf S$
+such that the $\Pj v_j$, $j\ge1$, form a basis. With $d(x,x')=x\log(x/x')-x+x'$ put
+\[
+  \mathsf G(M)=\sum_{j\ge1}\Big[\sum_ie_{*,i}\,d\big((Mv_j)_i,(Mv_0)_i\big)
+     -d\big(e_*\T Mv_j,e_*\T Mv_0\big)\Big].
+\]
+Since $d(x,x')=\Lambda(x)-\Lambda(x')-(x-x')\log x'$, the expectation of $\mathsf G(M)$ is a combination
+of the quantities \eqref{eq:replace} and does not change under the replacement. Each bracket is
+$e_*\T Mv_j$ times the relative entropy between the normalised vectors $D_{e_*}Mv_j$ and $D_{e_*}Mv_0$.
+Exactly as for \eqref{eq:XiT}, and by cross multiplication for the upper bound,
+\begin{equation}\label{eq:Ibounds}
+  c\,\omega(\bar M)\le\mathsf G(M)\le C\,\omega(M).
+\end{equation}
+Therefore $\int\omega(\bar M)\,d\Gamma^{\otimes m}\le C\int\omega(M)\,d\Gamma_\zeta^{\otimes m}$, which grows
+at rate at most one.
+
+\step{Step 5: conclusion.} The measure $\bar\eta=\Pj_\#\eta$ on the simplex of classes satisfies both
+identities in \eqref{eq:palin} with the projected letters, because $D_wA\J=\J D_{\Pj w}\bar A$, and
+\eqref{eq:growth} was just shown. Lemma~\ref{lem:palin} gives $\bar\eta=0$. As $u=\J\Pj u$ on the supports of
+$\mu$ and $\nu$, $\eta=\J_\#\bar\eta=0$.
+\end{proof}
+
+For the symmetric block model there is another approach, due to Q.~Gu \cite{Gu27}. In that model the support of
+a fixed point consists of all posterior vectors that are constant on certain groups of labels
+\cite[Lemma~2.2]{Gu27}. So the identities $g(Av)=0$, $v\in\mathsf S$, from Step~2 already determine all moments of
+$\eta$, and palindromes are not needed. Moreover, any two different maximisers $\mu$ and $\nu$ satisfy
+$H(\mu-\nu)>0$, where $H$ is regarded as a quadratic form, without an inequality between their probes
+\cite[Proposition~2.3]{Gu27}. The proof compares the network with one that consists of two populations. For a general
+table the support of a fixed point can be small, for instance discrete, and for relations among more than two
+vertices $H$ is not a quadratic form.
+
+\subsection{Approximate fixed points}
+
+\begin{lemma}\label{lem:near}
+Let $(t_n,y_n)\to(t,y)$, and let $\mu_n,\nu_n\in\Pp$ converge weakly to the same law $\xi$, which is a fixed
+point at $(t,y)$. If $t>0$ assume that $\Gamma_\xi$ is second-order stable. Let $\eps_n\downarrow0$ and, with
+residuals computed at $(t_n,y_n)$,
+\begin{equation}\label{eq:nearhyp}
+  r(\mu_n)+r(\nu_n)=O(\eps_n),\quad
+  \Lambda_h(\nu_n-\mu_n)\ge-O(\eps_n^2)\ (h\in\Bx),\quad
+  H(\nu_n)-H(\mu_n)\le O(\eps_n^2).
+\end{equation}
+Then $\norm{\nu_n-\mu_n}=O(\eps_n)$.
+\end{lemma}
+
+\begin{proof}
+If $t=0$ the operators $K_{t_n,y_n}$ have Lipschitz constants $Ct_n\to0$ and the claim is immediate. Let
+$t>0$ and suppose that $a_n=\norm{\nu_n-\mu_n}$ satisfies $\eps_n=o(a_n)$ along a subsequence. Since
+$a_n\to0$ we may assume that $\eta_n=(\nu_n-\mu_n)/a_n$ converges, as a functional on $C^k$, to a
+distribution $\eta$ that vanishes on affine functions. By \eqref{eq:compress} below, whose proof does not use
+this section, finitely many probes control the norm up to residuals, so $\eta\ne0$. Passing to the limit in
+\eqref{eq:Kdiff} we get $\eta=\mathcal S_{\Gamma_\xi}^*\eta$: for fixed smooth $g$ the functions $T_{D_wA}g$ form
+a compact set in $C^k$.
+
+It remains to prove the second identity in \eqref{eq:palin} with letters from $\supp\xi$ and from matrices
+with side slots in $\supp\xi$. Put $g_n(h)=\Lambda_h(\nu_n-\mu_n)$. For a type $b$ and a slot $i$ consider
+\[
+  \varphi_n(v_{-i})=g_n\big((W_b(e_a\text{ in slot }i,v_{-i}))_a\big)+C\eps_n^2\ \ge0
+\]
+as a function of the other slots. Write $H_b(\nu_n)-H_b(\mu_n)$ as a telescoping sum in which slot $i$ is
+replaced first, or last. All terms are at least $-C\eps_n^2$ and their sum over $b$ and the slots is at most
+$C\eps_n^2$, so $\int\varphi_n=O(\eps_n^2)$ both when all other slots have law $\mu_n$ and when all have law
+$\nu_n$. The mixed derivatives of $\varphi_n$ of any fixed order are $O(a_n)$.
+
+Choose one other slot and replace its law by the output of $m$ iterations of $K_{t_n,y_n}$ started from
+$\mu_n$, respectively $\nu_n$. This changes the integrals by $O_m(a_n\eps_n)=o(a_n^2)$. Expand the iterates
+as a sum over the shapes of a tree of depth $m$, that is, over the numbers of messages and marks at each
+node, with the unnormalised weights \eqref{eq:root}. Each shape contributes a non-negative amount, so for
+each fixed shape
+\[
+  \int\tilde\varphi_n\prod_{\text{leaves}}d\mu_n=o(a_n^2),\qquad\int\tilde\varphi_n\prod_{\text{leaves}}d\nu_n=o(a_n^2),
+\]
+with a function $\tilde\varphi_n\ge0$ of the leaves whose mixed derivatives are $O_m(a_n)$. Expand the second integral with
+$\nu_n=\mu_n+(\nu_n-\mu_n)$ at every leaf. Terms with two or more differences are $O_m(a_n^3)$. A term with
+one difference is at least $-o(a_n^2)$, because replacing the law of a single leaf in the first integral
+keeps it non-negative. Since the sum is $o(a_n^2)$, every such term is $o(a_n^2)$. For a distinguished leaf
+at depth $m$ we moreover have
+\[
+  \int\Big|\int\tilde\varphi_n\,d(\nu_n-\mu_n)(\text{leaf})\Big|\prod_{\text{other leaves}}d\mu_n
+  \le\int\tilde\varphi_n\,d\nu_n(\text{leaf})\prod d\mu_n+\int\tilde\varphi_n\prod d\mu_n=o(a_n^2).
+\]
+Divide by $a_n^2$ and let $n\to\infty$. Slot $i$, through $g_n$, and the distinguished leaf each contribute a
+factor $\eta$; the other leaves and the marks converge weakly. Along the path from slot $i$ to the leaf, the
+side slots give matrices $A_0,\dots,A_m$ and the other observations at the nodes give vectors
+$w_1,\dots,w_m$. The normalising factors on the path are removed by
+$|Cv|\,\Lambda(u\T ACv/|Cv|)=\Lambda(u\T ACv)+(\text{affine in }u)$, and the remaining weights are positive.
+We obtain the second identity in \eqref{eq:palin} for almost all letters. Since all finite tree shapes are
+covered and $K\xi=\xi$, the $w_i$ and the side slots range over sets that are dense in $\supp\xi$; by
+continuity the identity holds on the supports. By \eqref{eq:stable} and the remark following it,
+\eqref{eq:growth} holds for $\Gamma_\xi$. Lemma~\ref{lem:palin} gives $\eta=0$, a contradiction.
+\end{proof}

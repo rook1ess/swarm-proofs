@@ -1,0 +1,304 @@
+\section{Symmetric models}\label{sec:symmetric}
+
+We specialise to models that are invariant under all permutations of the labels and prove Theorems~\ref{thm:sbm} and \ref{thm:higher}, except for the limit of large degrees,
+which is the subject of Section~\ref{sec:dense}. Let $o=(1/q,\dots,1/q)$ be the uniform label law and $\Pi=I-\one\one\T/q$. For each $r$ in a finite set of arities there is one type of
+relations; a set $I$ of $r$ vertices is joined with probability
+\begin{equation}\label{eq:samecolour}
+\begin{gathered}
+  t\,d_r\,W_r(\sigma_I)\Big/\binom{n-1}{r-1},\qquad d_r>0,\qquad-\frac1{q^{r-1}-1}<\lambda_r<1,\\
+  W_r(u_1,\dots,u_r)=1+\lambda_r\Big(q^{r-1}\sum_{a=1}^q\prod_{j=1}^ru_{j,a}-1\Big).
+\end{gathered}
+\end{equation}
+So the probability is $td_r(1+(q^{r-1}-1)\lambda_r)/\binom{n-1}{r-1}$ if all labels in $I$ agree and $td_r(1-\lambda_r)/\binom{n-1}{r-1}$ otherwise, and a vertex has on average $td_r$ relations of arity
+$r$, whatever its label. We normalise the null model in the same way, that is, $c_r=d_r/r$; compared with the null model of the introduction this changes $F$ by a linear function of $t$, which is the same for the model and its quotients, so the visible partitions do not change. The signs of the $\lambda_r$ may be different, and we assume that at least one of them is not zero. Put
+\begin{equation}\label{eq:DKS}
+  D_{\rm KS}=\sum_r(r-1)\,d_r\lambda_r^2,\qquad t_{\rm KS}=1/D_{\rm KS}.
+\end{equation}
+
+\subsection{One threshold}
+
+\begin{proposition}\label{prop:onethreshold}
+For the model \eqref{eq:samecolour} each of the partitions $\V_{t-}$, $\V_t$ consists either of one class or of $q$ classes. Moreover
+\begin{align*}
+  |\V_{t-}|=q&\iff F(t)>0,\\
+  |\V_t|=q&\iff F'(t+)>0\iff\text{there is a fixed point $\mu\ne\delta_o$ at $t$ with $\Phi_t(\mu)\ge0$.}
+\end{align*}
+The number $t_*=\inf\{t:F(t)>0\}$ is positive and finite.
+\end{proposition}
+
+\begin{proof}
+The canonical laws are unique, hence invariant under permutations of the labels, and so are the two partitions. This leaves only the two trivial partitions. The one-class
+partition is equitable, and its quotient has the tables $W_r(o,\dots,o)=1$, so its function $F$ vanishes identically. Now use Theorem~\ref{thm:partition}: the one-class partition is the coarsest one with the required property if and only if
+$F(t)=0$, respectively $F(t)=F'(t+)=0$. As $F$ is convex and non-negative with $F(0)=0$, the second condition is equivalent to $F'(t+)=0$.
+
+We have $H(\mu)>0$ for $\mu\ne\delta_o$. Indeed, averaging $W_r$ over all but two slots gives $1+\lambda_r(q\,u_1\cdot u_2-1)$, so for some $c>0$
+\begin{equation}\label{eq:Hlower}
+  H(\mu)\ge c\int\Big(u_1\cdot u_2-\frac1q\Big)^2\mu(du_1)\mu(du_2)=c\,\Big\lVert\int(u-o)(u-o)\T\mu(du)\Big\rVert_F^2 .
+\end{equation}
+If $F'(t+)=H(\xi_t)>0$, then $\xi_t\ne\delta_o$ is a fixed point with potential $F(t)\ge0$. Conversely let $\mu\ne\delta_o$ be a fixed point with $\Phi_t(\mu)\ge0$. As for \eqref{eq:supportt}, we get $F(s)\ge\Phi_t(\mu)+(s-t)H(\mu)$ for $s>t$. If $F(t)=0$ this implies
+$F'(t+)\ge H(\mu)>0$, and if $F(t)>0$ then $F'(t+)>0$ by convexity.
+
+For small $t$ the operator $K_t$ is a contraction by Lemma~\ref{lem:linear}, $\delta_o$ is its only fixed point and $F(t)=\Phi_t(\delta_o)=0$. By \eqref{eq:mutual}, $F(t)\ge tH(\pi)-\log q$, which is positive for large $t$.
+\end{proof}
+
+\subsection{Accuracy and overlaps}\label{subsec:overlap}
+
+The success of an estimator is usually measured by the \emph{accuracy}
+\begin{equation}\label{eq:An}
+  A_n=\max_{\varpi\in S_q}\frac1n\#\{i:\hat\sigma_i=\varpi(\sigma_i)\}
+\end{equation}
+of a labelling $\hat\sigma$. It carries the same information as the scores of Theorem~\ref{thm:recovery}.
+
+\begin{lemma}\label{lem:accuracy}
+Let $\hat R_{ab}=n^{-1}\#\{i:\sigma_i=a,\hat\sigma_i=b\}$. Then $c_q\norm{\Pi\hat R\Pi}_F\le A_n-\frac1q\le\sqrt q\,\norm{\Pi\hat R\Pi}_F$. If $x\in[-1,1]^n$ is a score with $S_n(x)>\eps$ for some centred $f$ with $|f|\le1$, and if, independently for all $i$,
+$\hat\sigma_i=1$ with probability $(1+x_i)/2$ and $\hat\sigma_i=2$ otherwise, then $\norm{\Pi\hat R\Pi}_F\ge c\,\eps-o_{\P}(1)$.
+\end{lemma}
+
+\begin{proof}
+Since the rows and columns of a permutation matrix $P$ have sum one, $A_n-\frac1q=\max_P\bra{P,\hat R}_F-\frac1q=\max_P\bra{P,\Pi\hat R\Pi}_F$. This gives the upper bound. The average of all permutation matrices is $\one\one\T/q$, which is
+orthogonal to $\Pi\hat R\Pi$; so the maximum is non-negative, and if it is zero then all products vanish. Exchanging two rows we see that then all alternating sums over $2\times2$ blocks are zero, and $\Pi\hat R\Pi=0$. The lower bound follows by
+compactness and homogeneity. For the last claim note that $f\T\hat R(e_1-e_2)=f\T\Pi\hat R\Pi(e_1-e_2)$ differs from $n^{-1}\sum_ix_if(\sigma_i)$ by $o_{\P}(1)$.
+\end{proof}
+
+The entries of $\Pi\hat R$ are of the form $n^{-1}\sum_if_a(\sigma_i)\one_{\{\hat\sigma_i=b\}}$ with $f_a=\one_a-\frac1q$. So $A_n>\frac1q+\eta$ implies that one of finitely many numbers $S_n$ exceeds a constant, and Proposition~\ref{prop:impossible} covers their maximum. Hence Theorems~\ref{thm:recovery} and \ref{thm:window} hold for symmetric models with
+the events $\{A_n>\frac1q+\eta\}$ in place of $\{S_n(x)>\eps\}$.
+
+The energy can also be expressed by overlaps. Let $\tau$ be a sample from the posterior law, independent of the true labels $\sigma$ given the network, let $R_{ab}=n^{-1}\#\{i:\sigma_i=a,\tau_i=b\}$, and let $\varrho_a$ and $\varrho_b'$ be the row and column sums of $R$. For a tuple $I$ of $r$ indices drawn with replacement, the mean
+of $\big(q^{r-1}\one_{\{\sigma\text{ constant on }I\}}-1\big)\big(q^{r-1}\one_{\{\tau\text{ constant on }I\}}-1\big)$ is
+\begin{equation}\label{eq:BRdef}
+  \mathsf Q_r(R)=q^{2r-2}\sum_{a,b}R_{ab}^r-q^{r-1}\Big(\sum_a\varrho_a^r+\sum_b\varrho_b'^{\,r}\Big)+1 .
+\end{equation}
+So $\E\big(\bra{W_r(\sigma_I)}-1\big)^2=\lambda_r^2\big(\E\,\mathsf Q_r(R)+O(1/n)\big)$ for a random tuple of distinct vertices, with a constant that depends only on $q$ and $r$. Let $R^0$ be the matrix with all entries $q^{-2}$. From $v^r-u^r-ru^{r-1}(v-u)\ge(r-1)u^{r-2}(v-u)^2$ and a Taylor expansion of the terms with the row and column sums
+\begin{equation}\label{eq:BR}
+  c\norm{R-R^0}^2-C\big(|\varrho-o|^2+|\varrho'-o|^2\big)\le\mathsf Q_r(R)\le C\norm{R-R^0}^2 ,
+\end{equation}
+where $\norm\cdot$ is the Frobenius norm.
+
+\begin{remark}\label{rem:direct}
+For symmetric models this gives a short way from Theorem~\ref{thm:rate} to the recovery threshold, in the sense of positive probability, and to its window; it avoids Section~\ref{sec:learning} and most of Section~\ref{sec:critical}. Put $\mathsf s_n=\E\norm{\Pi R\Pi}_F^2$. By \eqref{eq:d2} and \eqref{eq:BR} the slope $\partial_tf_n$ is comparable to $\mathsf s_n$ up to an error $O(1/n)$. If $\mathsf s_n\ge c$, then
+$\hat\sigma=\tau$ recovers a part of the labels with positive probability. Conversely, with $C_{ij}(\sigma)=q\one_{\{\sigma_i=\sigma_j\}}-1$, every estimator satisfies
+\[
+  q^2\,\E\norm{\Pi\hat R\Pi}_F^2=\frac1{n^2}\sum_{i,j}\E\big[\bra{C_{ij}}\,C_{ij}(\hat\sigma)\big]\le q\Big(\frac1{n^2}\sum_{i,j}\E\bra{C_{ij}}^2\Big)^{1/2}=q^2\,\mathsf s_n^{1/2} .
+\]
+Let $F'(t_*+)>0$. Since $f_n$ is convex, $F=0$ on $[0,t_*]$ and $|f_n-F|\le Cn^{-1/2}$, we have $\mathsf s_n\le C/A$ at the density $t_*-A/\sqrt n$ and $\mathsf s_n\ge c$ at $t_*+A/\sqrt n$, if $A$ is large. So at the first density every estimator satisfies $\norm{\Pi\hat R\Pi}_F\le\eps$ with probability at least $\frac12$, if $A\ge A(\eps)$, and at the second one $\hat\sigma=\tau$ satisfies
+$\norm{\Pi R\Pi}_F\ge c$ with probability at least $c$. By Lemma~\ref{lem:transfer} these events, with the same estimators, also have probabilities bounded below at $t_*$.
+\end{remark}
+
+\subsection{The expansion near the trivial fixed point}\label{subsec:expansion}
+
+For a law $\mu$ that is invariant under permutations of the labels let
+\[
+  x(\mu)=\frac q{q-1}\int|u-o|_2^2\,\mu(du)\in[0,1],\qquad x_4(\mu)=\int|u-o|_2^4\,\mu(du).
+\]
+Its covariance matrix is $x(\mu)\,\Pi/q$. An expansion of the recursion in powers of $x(\mu)$ is a well-known tool, which goes back to Sly \cite{Sly11}; for $r=2$ the coefficient below is contained in \cite{MSS23}, and for $q=2$ in \cite{GP24}. There it decides about reconstruction on trees. To draw
+conclusions for networks we add a few marks. Let $\nse$ be the noise measure \eqref{eq:noise} with parameter $\varsigma$.
+
+\begin{lemma}\label{lem:expansion}
+Let $t$ be bounded and $0\le\vartheta\le1$. Put $x=x(\mu)$, $x_4=x_4(\mu)$, and let $x',x_4'$ be the same quantities for $K_{t,\vartheta\nse}\,\mu$. Then, with $D_4=\sum_r(r-1)d_r\lambda_r^4$ and
+\begin{equation}\label{eq:B2}
+  B_2(t)=\frac{q-4}2\,(tD_{\rm KS})^2+t\sum_rd_r\binom{r-1}2\lambda_r^2\,(q-2-2\lambda_r),
+\end{equation}
+we have
+\begin{equation}\label{eq:expansion}
+\begin{split}
+  x_4'&=tD_4\,x_4+O(x^2+\vartheta),\\
+  x'&=tD_{\rm KS}\,x+\varsigma^2\vartheta+B_2(t)\,x^2+O\big(x^3+x\sqrt{x\,x_4}+x\vartheta+\vartheta^2\big).
+\end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let first $\vartheta=0$. Fix the numbers of relations of the root under the null measure, and let $m$ be the total number of other members. Then $x'$ and $x_4'$ are expectations of functions $G(u_1,\dots,u_m)$ of independent reports, namely of $Z$ times a polynomial in $z/Z$.
+All derivatives of $G$ up to order six are at most $C^{1+m}$. Write the law of each report as $\mu=\delta_o+(\mu-\delta_o)$ and expand. Since $\mu-\delta_o$ has mass zero and mean zero, a term with $j$ factors $\mu-\delta_o$ is at most
+$C^{1+m}x^j$. The term without such a factor vanishes. If only one report differs from $o$, say $u_1=o+v$ in a relation of arity $r$, then $Z=1$ and the posterior is $o+\lambda_rv$. Summing over all slots we obtain the linear terms.
+
+Let two reports $o+v$ and $o+v'$ differ from $o$. If they belong to different relations, of arities $r$ and $r'$, put $a=\lambda_r$, $a'=\lambda_{r'}$ and $c_*=aa'$; if they belong to the same relation, put $a=a'=c_*=\lambda_r$. A computation gives in both cases
+\[
+  Z=1+qc_*\,v\cdot v',\qquad z-Zo=av+a'v'+qc_*\,\Pi(v\had v').
+\]
+In the expectation of $\frac q{q-1}|z-Zo|^2/Z$ with respect to two factors $\mu-\delta_o$ only terms of degree at least two in both $v$ and $v'$ survive. Those of degree exactly two in both are
+\[
+  \frac q{q-1}\,\E\big[q^2c_*^2\,|\Pi(v\had v')|^2-2qc_*aa'(v\cdot v')^2\big]=\big[(q-2)c_*^2-2c_*aa'\big]x^2 ,
+\]
+because $\E(v\cdot v')^2=(q-1)x^2/q^2$ and $\E|\Pi(v\had v')|^2=(q-1)(q-2)x^2/q^3$. The other terms are $O(x\,\E|v|^3)=O(x\sqrt{x\,x_4})$. The mean number of unordered pairs in different relations, weighted with $a^2a'^2$, is $\frac12(tD_{\rm KS})^2$, and pairs in the same relation contribute the second term
+of \eqref{eq:B2}. Terms with three or more factors are $O(x^3)$. For the fourth power all terms with two or more factors are $O(x^2)$.
+
+Finally, without marks the previous computation applies. One mark and no informative report contribute $x'=\varsigma^2$, one mark together with the reports changes the result by $O(x\vartheta)$, and two or more marks have probability $O(\vartheta^2)$.
+\end{proof}
+
+\begin{proposition}\label{prop:KS}
+\begin{enumerate}
+\item We have $t_*\le t_{\rm KS}$. If $t_*<t_{\rm KS}$, then $F'(t_*+)>0$.
+\item If
+\begin{equation}\label{eq:strict}
+  q-4+\frac1{D_{\rm KS}}\sum_r(r-1)(r-2)\,d_r\lambda_r^2\,(q-2-2\lambda_r)>0,
+\end{equation}
+  then $t_*<t_{\rm KS}$. This is the case for $q\ge5$, whatever the arities and the signs, and for $q=4$ if some $\lambda_r$ with $r\ge3$ is not zero.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $s>t_{\rm KS}$. For $\vartheta>0$ the canonical law at $(s,\vartheta\nse)$ has $x>0$, and \eqref{eq:expansion} gives
+\[
+  0=(sD_{\rm KS}-1)x+\varsigma^2\vartheta+O\big((x+\vartheta)^2\big).
+\]
+So $x$ cannot tend to zero as $\vartheta\downarrow0$. By right-continuity of the canonical law, $\xi_s\ne\delta_o$, and $F'(s+)=H(\xi_s)>0$. Hence $F>0$ on $(s,\infty)$, and $t_*\le t_{\rm KS}$. Let $t_*<t_{\rm KS}$ and $s\downarrow t_*$. The laws $\xi_s$ are not trivial, and
+\eqref{eq:expansion} with $\vartheta=0$ gives $1-sD_{\rm KS}=O(x(\xi_s))$. So $x(\xi_s)$ is bounded below, $\xi_{t_*}\ne\delta_o$ and $F'(t_*+)=H(\xi_{t_*})>0$.
+
+(ii) The left side of \eqref{eq:strict} is $2B_2(t_{\rm KS})$; let $2g=B_2(t_{\rm KS})>0$. For small $\epsilon>0$ let
+\[
+  s=(1-2\epsilon)\,t_{\rm KS},\qquad T=(1-\epsilon)\,t_{\rm KS},\qquad\vartheta=C_*\epsilon^2,
+\]
+and let $\mu$ be the canonical law at $(s,\vartheta\nse)$, $x=x(\mu)$. Since $|\lambda_r|<1$, $D_4<D_{\rm KS}$, and the first line of \eqref{eq:expansion} gives $x_4(\mu)\le C(x^2+\vartheta)$. So the error in the second line is $o(x^2+\vartheta)$ when $x\to0$ and $\epsilon\to0$, and
+\[
+  0\ge gx^2-2\epsilon x+\tfrac12\varsigma^2C_*\epsilon^2 .
+\]
+If $C_*>2/(g\varsigma^2)$ this is impossible. Hence $x$ stays above a positive constant as $\epsilon\downarrow0$, and so does $H(\mu)$ by \eqref{eq:Hlower}. Removing the marks changes $F$ by at most $C\vartheta$, and by \eqref{eq:supportt}
+\[
+  F(T)\ge F(T,\vartheta\nse)-C\vartheta\ge(T-s)H(\mu)-C\vartheta\ge c\,\epsilon-C\,C_*\epsilon^2>0
+\]
+for small $\epsilon$. So $t_*<T<t_{\rm KS}$. For $q\ge5$ we have $q-2-2\lambda_r>0$. For $q=4$ the factors $q-2-2\lambda_r=2(1-\lambda_r)$ are positive.
+\end{proof}
+
+For the block model the inequality $d_*<\lambda^{-2}$, $q\ge5$, was proved independently in \cite[Corollary~1.2]{Gu27}.
+
+If $r\ge2$ is the only arity, \eqref{eq:strict} reads $q-4+(r-2)(q-2-2\lambda)>0$. For $q=3$ it holds if $\lambda<\frac{r-3}{2(r-2)}$, $r\ge3$, and for $q=2$ it never holds.
+
+\subsection{Comparison with the Poisson tree}\label{subsec:trees}
+
+The fixed points are bounded from above by the law of the posterior of the root of a Poisson tree when the labels at a large distance are revealed. Therefore known theorems on reconstruction on trees exclude non-trivial fixed points. That non-reconstruction on the Poisson tree excludes recovery in the network was proved in \cite{MNS15} for two communities and in
+\cite[Theorem~2.1]{MSS23} for $q$ communities; for relations of one arity $r\ge3$ see \cite[Section~1.2]{GP24} and the thesis of Y.~Gu cited there. The following short argument covers several arities at the same time and shows that there is only one fixed point.
+
+\begin{proposition}\label{prop:trees}
+For the model \eqref{eq:samecolour} consider the Poisson tree in which the root has label law $o$, each vertex is the parent in a $\Pois(td_r)$ number of relations of each arity $r$, and the labels of the other $r-1$ members of a relation whose parent has label $a$ have the
+joint law $q^{1-r}W_r(e_a,\cdot,\dots,\cdot)$.
+\begin{enumerate}
+\item If the labels at distance $j$ give no information on the label of the root in the limit $j\to\infty$, then $\delta_o$ is the only fixed point at $t$; in particular $F(t)=F'(t+)=0$, and $t\le t_*$.
+\item This is the case if $t\sum_r(r-1)d_r|\lambda_r|\le1$. Hence $t_*\ge\big(\sum_r(r-1)d_r|\lambda_r|\big)^{-1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Given the tree and the labels at distance $j$, the posterior vector of the root has law $K_t^j\pi$. For a fixed point $\mu$ we have $\mu=K_t^j\mu\pe K_t^j\pi$, and the right side tends to $\delta_o$.
+
+(ii) If the parent of a relation of arity $r$ has the label $a$, the joint law of the labels of the other $r-1$ members is $(1-\lambda_r)q^{1-r}+\lambda_r\one_{\{\text{all labels equal }a\}}$. For two labels $a\ne a'$ of the parent these laws have total variation distance $|\lambda_r|$. So they can be coupled such that the labels of the members coincide with probability
+$1-|\lambda_r|$, and otherwise one copy has the label $a$ at all $r-1$ members and the other copy the label $a'$. Now take two copies of the process on the same tree with different labels at the root. Below each vertex at which the copies differ use this coupling, independently for its relations; below each vertex at which they agree let them agree. The vertices at which
+the copies differ form a Galton--Watson tree, in which the number of offspring has mean $t\sum_r(r-1)d_r|\lambda_r|\le1$ and is not constant. This tree is finite almost surely. So the two joint laws of the tree and the labels at distance $j$, given different labels at the root, have total variation distance tending to zero as $j\to\infty$.
+\end{proof}
+
+The coupling in (ii) is a standard tool for reconstruction on trees. For graphs the bound $d_*\ge1/|\lambda|$ is derived in this way in the working paper \cite{PL26}; for $\lambda>0$ and relations of one arity another proof is in \cite{ITC26}. For graphs it is weaker than a theorem of Y.~Gu and Polyanskiy \cite[Theorem~7]{GuP23c}: for both signs of $\lambda$ nothing can be recovered if the
+product of $d$ and the contraction coefficient of the relative entropy for one edge is less than one, and this coefficient is smaller than $|\lambda|$. For a further improvement see \cite{ITC26b}.
+
+\begin{corollary}\label{cor:qsmall}
+Let $r=2$ be the only arity and $d_2=1$, so that $t_{\rm KS}=\lambda^{-2}$. In each of the following cases $t_*=t_{\rm KS}$ and $F'(t_*+)=0$: $q=2$; $q=3$; $q=4$ and $\lambda>0$; $q=4$, $\lambda<0$ and $\lambda^{-2}\ge d_0$ with a universal constant $d_0$.
+\end{corollary}
+
+\begin{proof}
+For $q=2$ the table is $1+\lambda xy$ with $x,y\in\{-1,1\}$, and the claim is Proposition~\ref{prop:doubling} with $r=1$. In the other cases there is no reconstruction on the Poisson tree of mean degree $t$ if $t\lambda^2\le1$. This was proved for $q=3$ in \cite[Theorem~1.1]{OpenAI3} and for $q=4$, $\lambda>0$ in
+\cite[Theorem~1.1]{OpenAI4}; for large $t$ and $q\in\{3,4\}$, both signs, it is due to Mossel, Sly and Sohn \cite[Theorem~1.12]{MSS23}. Now $t_*\ge t_{\rm KS}$ follows from Proposition~\ref{prop:trees}(i), and $t_*\le t_{\rm KS}$ from Proposition~\ref{prop:KS}.
+\end{proof}
+
+For $q=4$ and $\lambda<0$ the threshold can be smaller than $t_{\rm KS}$ when the degree is small \cite{AS18}.
+
+\begin{proof}[Proof of Theorems~\ref{thm:sbm} and \ref{thm:higher}]
+Let $|\V_{t-}|$ and $|\V_t|$ be given by Proposition~\ref{prop:onethreshold} and combine Theorems~\ref{thm:recovery} and \ref{thm:window} with Lemma~\ref{lem:accuracy}. For $t>t_*$ both partitions separate all labels. For $t<t_*$ they have one class. At $t=t_*$ we have $F(t_*)=0$ by continuity, and
+$|\V_{t_*}|=q$ if and only if $F'(t_*+)>0$; by Proposition~\ref{prop:KS} this is so if $t_*<t_{\rm KS}$. The statements about $t_{\rm KS}$ are contained in Proposition~\ref{prop:KS} and Corollary~\ref{cor:qsmall}, the lower bounds for $d_*$ and $t_*$ in Proposition~\ref{prop:trees}(ii), and the limits for
+$\lambda\to0$ in Theorem~\ref{thm:dense} and Theorem~\ref{thm:arity}.
+\end{proof}
+
+\subsection{Balanced communities}\label{subsec:balanced}
+
+Many authors prefer communities of equal size to independent labels. For symmetric models all results carry over. The reason is that a sparse network has many isolated vertices, and these can absorb deviations of order $\sqrt n$ of the community sizes. We state this fact for an arbitrary model, because it is used again in Section~\ref{sec:contiguity}.
+
+Let $N$ be the vector of the numbers of vertices with the labels $1,\dots,q$ in a model with label law $p$. Let $C_1$ exceed all entries of the tables $tW_b$, and generate the Poisson network of density $t$ as follows. Let $G^+$ be the network whose counts at all tuples have the means $nc_bC_1/(n)_{k_b}$; it is independent of the labels. Keep each relation of $G^+$ at a tuple $I$ with probability
+$tW_b(\sigma_I)/C_1$. If $\mathsf U$ is the set of the vertices that belong to relations of $G^+$, then the network depends on the labels only through $\sigma_{\mathsf U}=(\sigma_i)_{i\in\mathsf U}$.
+
+\begin{lemma}\label{lem:sizes}
+There is a $c_2>0$ with $\P\big(|\mathsf U|\le(1-c_2)n\big)\to1$. Let $|\mathsf U|\le(1-c_2)n$ and $|N^0-np|\le\mathsf R\sqrt n$. Given $G^+$, the law of $\sigma_{\mathsf U}$ conditioned on $N=N^0$ has a density $\mathsf g$ with respect to the law of $\sigma_{\mathsf U}$ for independent labels. For large $n$ we have $\mathsf g\le C(\mathsf R)$, and $\mathsf g\ge c(\mathsf R,\mathsf R')>0$ whenever the vector
+$N^{\mathsf U}$ of the label counts in $\mathsf U$ satisfies $\big|N^{\mathsf U}-|\mathsf U|\,p\big|\le\mathsf R'\sqrt n$. The constants are uniform for bounded $t$.
+\end{lemma}
+
+\begin{proof}
+The number of isolated vertices of $G^+$ has a mean of order $n$ and, by the Efron--Stein inequality, variance $O(n)$. With $k=|\mathsf U|$ the density is
+\[
+  \mathsf g=\P\big({\rm Mult}(n-k,p)=N^0-N^{\mathsf U}\big)\big/\P\big({\rm Mult}(n,p)=N^0\big).
+\]
+By the local limit theorem the denominator is at least $c(\mathsf R)\,n^{-(q-1)/2}$ and the numerator at most $C\,n^{-(q-1)/2}$. Under the last condition $|N^0-N^{\mathsf U}-(n-k)p|\le(\mathsf R+\mathsf R')\sqrt n$, and the numerator is at least $c(\mathsf R,\mathsf R')\,n^{-(q-1)/2}$; the denominator is at most $C\,n^{-(q-1)/2}$.
+\end{proof}
+
+\begin{theorem}\label{thm:balanced}
+Let the label vector of the model \eqref{eq:samecolour} be random with a law that is invariant under permutations of the vertices, and suppose that the vector $N$ of community sizes satisfies
+\begin{equation}\label{eq:balanced}
+  \E\,|N-n\,o|=O(\sqrt n).
+\end{equation}
+Then Theorems~\ref{thm:sbm}, \ref{thm:higher} and \ref{thm:window} hold for this model, with the same function $F$ and the same number $t_*$.
+\end{theorem}
+
+This includes the uniform distribution on all label vectors whose community sizes differ by at most one.
+
+\begin{proof}
+By Lemma~\ref{lem:simple}, whose proof is conditional on the labels, we may consider Poisson networks. Quantities without a prime refer to independent labels, those with a prime to the new label law.
+
+\step{Divergences.} Choose $N$ and $N'$ independently, match as many vertices as possible within each community, match the others arbitrarily, and apply a random permutation of the vertices. This couples the two label vectors so that the expected number of vertices with different labels is $O(\sqrt n)$, and then
+the networks so that the expected number of differing relations is $O(\sqrt n)$. Let $\ell,\ell'$ be the logarithms of the two likelihood ratios with respect to the same null model. Adding or removing one relation changes each of them by at most a constant. Since
+$\E'\ell=\E'\ell'-D(\P'\,\Vert\,\P)\le\E'\ell'$, we get $\E\ell\le\E'\ell+C\sqrt n\le\E'\ell'+C\sqrt n$, and by symmetry
+\begin{equation}\label{eq:divclose}
+  |nf_n'(t)-nf_n(t)|\le C\sqrt n .
+\end{equation}
+The divergences given the labels also change by $O(\sqrt n)$ only. So Theorem~\ref{thm:window}(i) carries over.
+
+\step{Recovery.} Let $x$ be a score and let $|N^0-n\,o|\le\mathsf R\sqrt n$. Given $G^+$, the network, $\sigma_{\mathsf U}$ and $x$, the labels outside $\mathsf U$ are independent with law $o$; if we condition on $N=N^0$, they are a uniformly random arrangement of the labels counted by $N^0-N^{\mathsf U}$. In both cases the conditional variance of
+$n^{-1}\sum_{i\notin\mathsf U}x_if(\sigma_i)$ is $O(1/n)$. Its conditional mean is zero, respectively at most $Cn^{-1}\big|N^0-N^{\mathsf U}-(n-|\mathsf U|)\,o\big|=O_{\P}(n^{-1/2})$, by Lemma~\ref{lem:sizes}. So under both laws $S_n(x)$ differs by $o_{\P}(1)$, uniformly in $x$, from a function of $G^+$, the network, $\sigma_{\mathsf U}$ and $x$ alone, to which Lemma~\ref{lem:sizes}
+applies. Let $0<\eps_1<\eps_2$. We obtain
+\[
+  \P\big(S_n(x)>\eps_2\mid N=N^0\big)\le C(\mathsf R)\,\P\big(S_n(x)>\eps_1\big)+o(1),
+\]
+and if $\P(S_n(x)>\eps_2)\ge c_0>0$, then $\P(S_n(x)>\eps_1\mid N=N^0)\ge c(\mathsf R,c_0)>0$ for large $n$. The same is true for the events $\{S_n(x)\le\eps_1\}$ and $\{S_n(x)\le\eps_2\}$ with the roles of $\eps_1$ and $\eps_2$ exchanged. Given $N'=N^0$ the new label vector has the law of independent labels conditioned on $N=N^0$, and by \eqref{eq:balanced} $|N'-n\,o|\le\mathsf R\sqrt n$ with probability at least $1-C/\mathsf R$.
+So probabilities that tend to zero or to one, or stay away from zero or from one, for all small $\eps$ and independent labels, have the same property for the new label law. This applies to finitely many scores at the same time and hence to the events $\{A_n>\frac1q+\eta\}$.
+\end{proof}
+
+\subsection{The threshold curve of the block model}\label{subsec:curve}
+
+Let $r=2$ be the only arity, $d_2=1$, and write $d$ for the density and $d_*(q,\lambda)$ for $t_*$. Edges have the probabilities $a/(n-1)$ inside and $b/(n-1)$ between communities, where
+\begin{equation}\label{eq:ab}
+  d=\frac{a+(q-1)b}q,\qquad\lambda=\frac{a-b}{a+(q-1)b},\qquad\lambda d=\frac{a-b}q .
+\end{equation}
+For $\lambda>0$ two simple operations order the models: superposition of independent edges, and thinning.
+
+\begin{proposition}\label{prop:curve}
+Let $q\ge2$ and $0<\lambda<1$.
+\begin{enumerate}
+\item The function $\lambda\mapsto d_*(q,\lambda)$ is continuous, $\lambda\mapsto\lambda d_*(q,\lambda)$ is non-increasing, and $1/\lambda\le d_*(q,\lambda)\le1/\lambda^2$.
+\item For $b>0$ let $a_*(b)$ be the infimum of all $a>b$ with $F>0$. Then $F>0$ if and only if $a>a_*(b)$, and for $0<b<b'$
+\begin{equation}\label{eq:curve}
+  a_*(b)+(b'-b)\le a_*(b')\le\frac{b'}b\,a_*(b),\qquad b+q\le a_*(b)\le b+\frac q2\big(1+\sqrt{1+4b}\big).
+\end{equation}
+  In particular $a_*(b)\to q$ as $b\downarrow0$.
+\end{enumerate}
+\end{proposition}
+
+The bound $d_*\ge1/\lambda$ has a simple meaning: if two communities can be recognised, then the excess degree $\lambda d=(a-b)/q$ towards the own community is at least one. The bound is sharp as $b\to0$, when the network becomes a union of $q$ independent random graphs of mean degree $a/q$.
+
+\begin{proof}
+The bounds for $d_*$ are Propositions~\ref{prop:trees}(ii) and \ref{prop:KS}(i). Let $D_n(a,b)$ be the divergence of the Poisson network from the null model with the same mean degree. Adding to both independent edges with mean $\gamma/(n-1)$ for every pair, or deleting edges independently with probability $1-\theta$ in both, does not increase the divergence. So
+\begin{equation}\label{eq:processing}
+  D_n(a+\gamma,b+\gamma)\le D_n(a,b),\qquad D_n(\theta a,\theta b)\le D_n(a,b)\qquad(\gamma\ge0,\ 0\le\theta\le1).
+\end{equation}
+The first operation preserves $\lambda d$ and decreases $\lambda$. Hence $F_{\lambda'}(d')\le F_\lambda(d)$ if $\lambda'<\lambda$ and $\lambda'd'=\lambda d$, where $F_\lambda$ is the function $F$ of the model with parameter $\lambda$, and $\lambda d_*(q,\lambda)$ is non-increasing. For $a'>a>b$ the choice $\theta=(a-b)/(a'-b)$, $\gamma=(1-\theta)b$ leads from $(a',b)$ to
+$(a,b)$; so for fixed $b$ the function $F$ is non-decreasing in $a$. The first two inequalities in \eqref{eq:curve} follow from \eqref{eq:processing} with $\gamma=b'-b$ and $\theta=b/b'$.
+
+\step{Continuity.} Let $\lambda_k\to\lambda$. As $F$ depends continuously on all parameters, $\limsup d_*(q,\lambda_k)\le d_*(q,\lambda)$. Suppose that $d_*(q,\lambda_k)\to\delta<d_*(q,\lambda)\le\lambda^{-2}$. Then there are fixed points $\mu_k\ne\delta_o$ with non-negative potential at $\lambda_k$ and densities converging to $\delta$. By
+\eqref{eq:expansion}, $x(\mu_k)$ is bounded below. A limit point is a non-trivial fixed point with non-negative potential at $(\lambda,\delta)$, so $d_*(q,\lambda)\le\delta$ by Proposition~\ref{prop:onethreshold}, a contradiction.
+
+\step{Bounds for $a_*$.} By continuity the pair $(a_*(b),b)$ corresponds to parameters with $d=d_*(q,\lambda)$. Now $\lambda d_*\ge1$ means $a_*(b)-b\ge q$, and $\lambda^2d_*\le1$ means $(a_*-b)^2\le q(a_*+(q-1)b)$; solve the quadratic inequality for $a_*-b$.
+\end{proof}
+
+\begin{remark}[Formal verification]\label{rem:lean}
+For simple graphs with one type of edge, that is, for a single symmetric table $B$ of arity two with positive entries, the main theorems have been formally verified in Lean~4 with the library Mathlib.
+For an arbitrary model of this kind the following statements are covered: the limit formula for the divergence (the first statement of Theorem~\ref{thm:limit}, without fields); the existence of the partitions $\V_{t-}$ and $\V_t$, the chain \eqref{eq:chainV} and the finite number of splitting densities (Theorem~\ref{thm:partition}); all parts of Theorem~\ref{thm:recovery}; Theorem~\ref{thm:learning}(i), including the optimality of the rate; the estimate of the divergence with the uniform error $O(n^{-1/2})$ in Theorem~\ref{thm:window}(i); and Theorem~\ref{thm:contig}.
+For the symmetric block model with $q\ge5$ and $\lambda>0$ Theorem~\ref{thm:sbm} is covered, including the strict inequality $d_*<\lambda^{-2}$, the lower bound $d_*\ge1/\lambda$ and the statement about the critical point. The development shows that $\lambda^2d_*(q,\lambda)$ has a limit in $(0,1)$ as $\lambda\downarrow0$, but it does not identify this limit with the Gaussian variational problem of Section~\ref{sec:dense}.
+
+Of the theorems of the introduction the following parts have not been formalised: everything about relations of several types or among more than two vertices; the values of $\V_{t-}$ and $\V_t$ for small and for large $t$ in Theorem~\ref{thm:partition}, and the bound $|\Tw|-|\mathcal P_0|$ that follows from them (the development proves that there are fewer splitting densities than labels); Theorem~\ref{thm:learning}(ii); the estimate of the mutual information in Theorem~\ref{thm:window}(i); Theorem~\ref{thm:window}(ii); and the cases $q\le4$ or $\lambda<0$ of Theorem~\ref{thm:sbm}, as well as communities of equal size.
+
+The formal proof follows a different route in several places; in particular it replaces the smoothing of \S\ref{subsec:contact} by a comparison of discrete experiments. The limit formula for a general table and a single arity has been formalised independently in \cite{Eri26}. So has the recovery threshold of the symmetric block model for all $q\ge2$, without the critical density; there the impossibility below the threshold is derived from a theorem of \cite{MSS25}, which enters as a hypothesis. The results of \cite{ITC26} have been checked in Lean by their authors, with two theorems and the numerical inequalities as hypotheses. Our code is available at \url{https://github.com/rook1ess/swarm-proofs}, in the directory \path{networks/visible-partition}. Two short files there state the theorems listed above together with all definitions, apart from the limit formula for an arbitrary model. The proofs are checked by Lean~4.36.0 and use no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{remark}

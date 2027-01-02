@@ -7,14 +7,25 @@ authors:
   - family-names: Huang
     given-names: Tianhao
     orcid: "https://orcid.org/0009-0001-1221-3172"
-preferred-citation:
-  type: generic
-  title: "Least-Squares Ultrametric Fitting within a Constant Factor"
-  authors:
-    - family-names: Huang
-      given-names: Tianhao
-      orcid: "https://orcid.org/0009-0001-1221-3172"
-  year: 2027
-  month: 1
-  url: "https://hexagonmath.org/2701.00254"
-  notes: "Hexagon preprint hexagon:2701.00254"
+url: "https://github.com/rook1ess/swarm-proofs"
+references:
+  - type: generic
+    title: "Least-Squares Ultrametric Fitting within a Constant Factor"
+    authors:
+      - family-names: Huang
+        given-names: Tianhao
+        orcid: "https://orcid.org/0009-0001-1221-3172"
+    year: 2027
+    month: 1
+    url: "https://hexagonmath.org/2701.00254"
+    notes: "Hexagon preprint hexagon:2701.00254"
+  - type: generic
+    title: "The Finest Visible Partition of a Sparse Network"
+    authors:
+      - family-names: Huang
+        given-names: Tianhao
+        orcid: "https://orcid.org/0009-0001-1221-3172"
+    year: 2027
+    month: 1
+    url: "https://hexagonmath.org/HEXAGON_ID"
+    notes: "Hexagon preprint hexagon:HEXAGON_ID"

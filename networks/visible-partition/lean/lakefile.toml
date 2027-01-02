@@ -1,0 +1,38 @@
+name = "visibility"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution", "BlockModel", "VisiblePartition", "Visibility", "Astra"]
+
+[leanOptions]
+autoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# The statements of the general theorems, and their proofs.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+# The statements on the symmetric block model, and their proofs.
+[[lean_lib]]
+name = "BlockModel"
+globs = ["BlockModel.+"]
+
+# The derivation of the general statements from the library.
+[[lean_lib]]
+name = "VisiblePartition"
+globs = ["VisiblePartition.+"]
+
+# The library: general networks, and the symmetric block model.
+[[lean_lib]]
+name = "Visibility"
+globs = ["Visibility.+"]
+
+[[lean_lib]]
+name = "Astra"
+globs = ["Astra.+"]

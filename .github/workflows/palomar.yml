@@ -2,12 +2,46 @@ name: Palomar preflight
 
 on:
   workflow_dispatch:
+    inputs:
+      entry:
+        description: Entry to check
+        type: choice
+        required: true
+        options:
+          - visible-partition
+          - block-model
+          - ultrametric-fitting
 
 permissions:
   contents: read
 
 jobs:
+  visible-partition:
+    if: inputs.entry == 'visible-partition'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: visible00001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"networks/visible-partition/lean","comparator_config_path":"networks/visible-partition/lean/comparator.json","formalization_metadata_path":"networks/visible-partition/lean/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  block-model:
+    if: inputs.entry == 'block-model'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: blockmodel01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"networks/visible-partition/lean","comparator_config_path":"networks/visible-partition/lean/BlockModel/comparator.json","formalization_metadata_path":"networks/visible-partition/lean/BlockModel/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
   ultrametric-fitting:
+    if: inputs.entry == 'ultrametric-fitting'
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}
