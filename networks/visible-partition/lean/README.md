@@ -102,7 +102,7 @@ The only axioms are `propext`, `Classical.choice` and `Quot.sound`. There is no 
 
 ## Origin and review
 
-The theorems are those of the paper, [hexagon:HEXAGON_ID](https://hexagonmath.org/HEXAGON_ID). The recovery problem comes from Decelle, Krzakala, Moore and Zdeborová ([arXiv:1109.3041](https://arxiv.org/abs/1109.3041)).
+The theorems are those of the paper, [hexagon:2701.01528](https://hexagonmath.org/2701.01528). The recovery problem comes from Decelle, Krzakala, Moore and Zdeborová ([arXiv:1109.3041](https://arxiv.org/abs/1109.3041)).
 
 The lower bound `1 / lam ≤ d_*` is weaker than a theorem of Y. Gu and Polyanskiy ([Comm. Math. Phys. 404, 2023](https://doi.org/10.1007/s00220-023-04851-1), Theorem 7). Other statements were found independently, and we claim no priority for them:
 

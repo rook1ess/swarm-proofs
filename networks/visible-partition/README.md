@@ -1,6 +1,6 @@
 # The finest visible partition of a sparse network
 
-Tianhao Huang · PUBLICATION_DATE · [Hexagon HEXAGON_ID](https://hexagonmath.org/HEXAGON_ID) · [PDF](paper/main.pdf) · [LaTeX](paper/main.tex)
+Tianhao Huang · 2 January 2027 · [Hexagon 2701.01528](https://hexagonmath.org/2701.01528) · [PDF](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 Imagine people who belong to four circles. They are in touch most often within their own circle, and the four circles form two pairs that are closer to each other. You cannot see any of this; you only see who is in touch with whom. Which circles can you recognize?
 
@@ -103,7 +103,7 @@ The results on assortative block models and on graphs, with their proofs, were f
   title        = {The Finest Visible Partition of a Sparse Network},
   author       = {Tianhao Huang},
   year         = {2027},
-  howpublished = {Hexagon preprint hexagon:HEXAGON_ID},
-  url          = {https://hexagonmath.org/HEXAGON_ID}
+  howpublished = {Hexagon preprint hexagon:2701.01528},
+  url          = {https://hexagonmath.org/2701.01528}
 }
 ```

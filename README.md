@@ -25,10 +25,10 @@ Set up and directed by [Tianhao Huang](https://orcid.org/0009-0001-1221-3172).
 
 #### [The finest visible partition of a sparse network](networks/visible-partition/)
 
-[![Hexagon HEXAGON_ID](https://img.shields.io/badge/Hexagon-HEXAGON_ID-006f73)](https://hexagonmath.org/HEXAGON_ID)
+[![Hexagon 2701.01528](https://img.shields.io/badge/Hexagon-2701.01528-006f73)](https://hexagonmath.org/2701.01528)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-1F4E8C)](networks/visible-partition/lean/)
 
-PUBLICATION_DATE · [PDF](networks/visible-partition/paper/main.pdf) · [Lean proof](networks/visible-partition/lean/) · [What is verified](networks/visible-partition/#what-lean-verifies)
+2 January 2027 · [PDF](networks/visible-partition/paper/main.pdf) · [Lean proof](networks/visible-partition/lean/) · [What is verified](networks/visible-partition/#what-lean-verifies)
 
 **A formula tells exactly which hidden groups of vertices can be recognized in a sparse random network, and one estimator finds them without knowing the model.** For five or more equal communities, where edges inside a community are more likely, recovery is possible strictly below the Kesten–Stigum threshold. Decelle, Krzakala, Moore and Zdeborová predicted this in 2011 for many communities. Q. Gu proved this part independently and made it public first, and two other manuscripts [overlap with it](networks/visible-partition/#equal-communities).
 

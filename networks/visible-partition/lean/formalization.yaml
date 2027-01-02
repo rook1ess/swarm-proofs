@@ -39,9 +39,9 @@ sources:
   - title: "The finest visible partition of a sparse network"
     authors:
       - "Tianhao Huang"
-    id: "hexagon:HEXAGON_IDv1"
+    id: "hexagon:2701.01528v1"
     type: paper
-    location: "https://hexagonmath.org/HEXAGON_IDv1"
+    location: "https://hexagonmath.org/2701.01528v1"
     relationship: formalizes
     note: >-
       Preprint, not peer reviewed. The formalization covers Theorems 1.1, 1.4, 1.5 (i),
